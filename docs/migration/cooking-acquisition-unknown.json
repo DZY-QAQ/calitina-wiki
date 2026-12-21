@@ -1,53 +1,5 @@
 [
   {
-    "id": "crabbersdelight:signed_note",
-    "name": "签名便笺",
-    "pack": "蟹农乐事",
-    "category": "食材与材料"
-  },
-  {
-    "id": "crabbersdelight:worm",
-    "name": "蚯蚓",
-    "pack": "蟹农乐事",
-    "category": "食材与材料"
-  },
-  {
-    "id": "crabbersdelight:message_bottle",
-    "name": "瓶中信",
-    "pack": "蟹农乐事",
-    "category": "食材与材料"
-  },
-  {
-    "id": "crabbersdelight:bottled_note",
-    "name": "瓶中便笺",
-    "pack": "蟹农乐事",
-    "category": "食材与材料"
-  },
-  {
-    "id": "crabbersdelight:palm_log",
-    "name": "棕榈木原木",
-    "pack": "蟹农乐事",
-    "category": "建筑与装饰"
-  },
-  {
-    "id": "crabbersdelight:palm_leaves",
-    "name": "棕榈树叶",
-    "pack": "蟹农乐事",
-    "category": "建筑与装饰"
-  },
-  {
-    "id": "crabbersdelight:palm_sapling",
-    "name": "棕榈树苗",
-    "pack": "蟹农乐事",
-    "category": "作物与种子"
-  },
-  {
-    "id": "crabbersdelight:conch",
-    "name": "海螺",
-    "pack": "蟹农乐事",
-    "category": "食材与材料"
-  },
-  {
     "id": "farmersdelight:pumpkin_pie_slice",
     "name": "南瓜派切片",
     "pack": "农夫乐事",

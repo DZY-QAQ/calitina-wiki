@@ -128,8 +128,10 @@ test('MC Encyclopedia recipes lead, and items without tables expose acquisition 
   assert.ok(braisedFish.recipes.every((r) => r.source === 'mcmod' && !r.notes.some((n) => /移除/.test(n))));
 
   const beer = items.find((item) => item.id === 'brewinandchewin:beer')!;
-  assert.equal(beer.recipes.length, 0);
-  assert.equal(beer.acquisitionStatus, 'found');
+  assert.equal(beer.recipes.length, 1);
+  assert.equal(beer.recipes[0].method, '酒桶发酵');
+  assert.equal(beer.recipes[0].temperature, '常温');
+  assert.equal(beer.acquisitionStatus, 'recipe');
   assert.ok(beer.acquisition.some((line) => /小麦/.test(line) && /常温/.test(line)));
 
   const crayfishClaw = items.find((item) => item.id === 'crabbersdelight:crab_claw')!;
@@ -139,5 +141,35 @@ test('MC Encyclopedia recipes lead, and items without tables expose acquisition 
 
   for (const item of items.filter((x) => !x.recipes.length && x.acquisitionStatus === 'found')) {
     assert.ok(item.acquisition.length > 0, item.id);
+  }
+
+  for (const id of [
+    'crabbersdelight:signed_note', 'crabbersdelight:worm', 'crabbersdelight:message_bottle',
+    'crabbersdelight:bottled_note', 'crabbersdelight:conch', 'crabbersdelight:palm_log',
+    'crabbersdelight:palm_leaves', 'crabbersdelight:palm_sapling',
+  ]) {
+    const item = items.find((x) => x.id === id)!;
+    assert.equal(item.acquisitionStatus, 'found', id);
+    assert.ok(item.acquisition.length > 0, id);
+  }
+  assert.match(items.find((x) => x.id === 'crabbersdelight:palm_sapling')!.acquisition.join(' '), /海边/);
+});
+
+test('all displayed recipe fields are localized Chinese without raw tag strings', () => {
+  for (const item of catalog.cooking.items) {
+    for (const recipe of item.recipes) {
+      const refs = [...recipe.ingredients, recipe.tool, recipe.container, ...Object.values(recipe.patternIngredients || {})].filter(Boolean);
+      const checkRef = (ref: any) => {
+        if (ref.options?.length) return ref.options.forEach(checkRef);
+        assert.doesNotMatch(ref.name || '', /[A-Za-z#:]|（标签）/, `${item.id} / ${recipe.id}`);
+      };
+      refs.forEach(checkRef);
+      for (const text of [...recipe.notes, ...recipe.steps]) {
+        assert.doesNotMatch(text, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b/i, item.id);
+      }
+    }
+    for (const line of item.acquisition) {
+      assert.doesNotMatch(line, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b/i, item.id);
+    }
   }
 });

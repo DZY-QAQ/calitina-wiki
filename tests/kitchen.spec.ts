@@ -5,7 +5,7 @@ test('kitchen library browses by category and pack, searches, loads more and res
   await page.goto('./topic/cooking/');
   await expect(page.locator('article h1')).toHaveText('厨房与料理');
   await expect(page.locator('[data-kitchen-count]')).toContainText('639 件物品');
-  await expect(page.locator('[data-kitchen-count]')).toContainText('619 条做法');
+  await expect(page.locator('[data-kitchen-count]')).toContainText('713 条做法');
   const visibleCards = page.locator('.dishCard:visible');
   await expect(visibleCards).toHaveCount(24);
 
@@ -60,9 +60,10 @@ test('global search reaches items through names, ingredients, methods and notes'
   await page.getByRole('combobox', { name: '关键词' }).fill('小麦 常温');
   await page.locator('#search-options a[href*="brewinandchewin-beer"]').click();
   await expect(page.locator('h1')).toHaveText('啤酒');
-  await expect(page.locator('.acquisitionCard')).toContainText('3份小麦用水在常温制作而成');
-  await expect(page.locator('.acquisitionCard')).toContainText('MC 百科资料');
-  await expect(page.locator('#recipes .recipeCard')).toHaveCount(0);
+  await expect(page.locator('.textureScene.scene-keg')).toBeVisible();
+  await expect(page.locator('.scene-keg .recipeSceneBg')).toHaveAttribute('src', /brewinandchewin-keg\.png$/);
+  await expect(page.locator('#recipes .recipeMaterials')).toContainText('小麦');
+  await expect(page.locator('#recipes .recipeHead')).toContainText('酒桶发酵');
 
   await page.goto('./');
   await page.locator('[data-find]:visible').first().click();
@@ -92,13 +93,38 @@ test('item details link related items and external-reference recipes are clearly
   await expect(page.locator('.recipeCard .recipeMaterials')).toContainText('小麦');
   await expect(page.locator('.recipeCard .recipeMaterials')).toContainText('苹果');
 
+  await page.goto('./cooking/item/farmersdelight-fried-rice/');
+  await expect(page.locator('.textureScene.scene-cooking-pot')).toBeVisible();
+  await expect(page.locator('.scene-cooking-pot .recipeSceneBg')).toHaveAttribute('src', /farmersdelight-cooking-pot\.png$/);
+  await expect(page.locator('.scene-cooking-pot .recipeSceneInputs .sceneSlot')).toHaveCount(4);
+  await expect(page.locator('.scene-cooking-pot .recipeSceneOutput .resultSlot img')).toBeVisible();
+  await expect(page.locator('#recipes')).toContainText('稻米类');
+  await expect(page.locator('#recipes')).not.toContainText('#');
+  await expect(page.locator('#recipes')).not.toContainText('标签');
+
+  await page.goto('./cooking/item/barbequesdelight-raw-cod-skewer/');
+  await expect(page.locator('.textureScene.scene-skewering')).toBeVisible();
+  await page.goto('./cooking/item/barbequesdelight-grilled-cod-skewer/');
+  await expect(page.locator('.textureScene.scene-grill')).toBeVisible();
+  await page.goto('./cooking/item/crabbersdelight-stripped-palm-log/');
+  await expect(page.locator('.textureScene.scene-cutting-board')).toBeVisible();
+
   await page.goto('./cooking/item/brewinandchewin-kimchi/');
-  await expect(page.locator('.acquisitionCard')).toContainText('本服 CraftEngine 配置');
-  await expect(page.locator('.acquisitionCard')).toContainText('酒桶发酵');
+  await expect(page.locator('.textureScene.scene-keg')).toBeVisible();
+  await expect(page.locator('#recipes .recipeMaterials')).toContainText('卷心菜类');
+  await expect(page.locator('#recipes .recipeMaterials')).toContainText('蔬菜类');
+  await expect(page.locator('#recipes')).not.toContainText('#');
 
   await page.goto('./cooking/item/crabbersdelight-crab-claw/');
   await expect(page.locator('.acquisitionCard.acquisitionNone')).toContainText('当前服务器暂无获取途径');
   await expect(page.locator('#usage')).toContainText('当前服务器暂无获取方式');
+
+  await page.goto('./cooking/item/crabbersdelight-signed-note/');
+  await expect(page.locator('.acquisitionCard')).toContainText('空白便笺');
+  await expect(page.locator('.acquisitionCard')).toContainText('副本');
+
+  await page.goto('./cooking/item/crabbersdelight-palm-sapling/');
+  await expect(page.locator('.acquisitionCard')).toContainText('海边');
 });
 
 test('kitchen library remains readable without JavaScript and fits mobile', async ({ browser, baseURL }) => {

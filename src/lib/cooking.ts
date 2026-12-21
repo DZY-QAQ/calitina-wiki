@@ -89,7 +89,7 @@ export function loadCookingLibrary(root: string): CookingLibrary {
 export function searchableCookingText(item: CookingItem): string {
   const recipeText = item.recipes.map((recipe) => {
     const refName = (ref?: CookingRef): string =>
-      !ref ? '' : ref.options?.length ? ref.options.map(refName).join(' ') : `${ref.name}${ref.raw ? ` ${ref.raw}` : ''}`;
+      !ref ? '' : ref.options?.length ? ref.options.map(refName).join(' ') : ref.name;
     return [
       recipe.method,
       recipe.outputCount > 1 ? `产出 ${recipe.outputCount}` : '',

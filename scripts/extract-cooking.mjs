@@ -58,11 +58,86 @@ const norm = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\s·・'’"“”《》【】\[\]()（）.,，。:：/\\_-]/g, '');
+
+const mcmodTagNames = {
+  'barbequesdelight:skewers': '烤串类',
+  'brewinandchewin:foods/cheese_wedge': '奶酪块类',
+  'c:berries': '浆果类', 'c:bread': '面包类', 'c:cobblestone': '圆石类',
+  'c:cooked_beef': '熟牛肉类', 'c:cooked_chicken': '熟鸡肉类', 'c:cooked_eggs': '熟蛋类',
+  'c:cooked_fishes/salmon': '熟鲑鱼类', 'c:cooked_mutton': '熟羊肉类', 'c:cooked_pork': '熟猪肉类',
+  'c:crops/beetroot': '甜菜根类', 'c:crops/cabbage': '卷心菜类', 'c:crops/carrot': '胡萝卜类',
+  'c:crops/chilipepper': '辣椒类', 'c:crops/corn': '玉米类', 'c:crops/lettuce': '生菜类',
+  'c:crops/onion': '洋葱类', 'c:crops/potato': '马铃薯类', 'c:crops/rice': '稻米类', 'c:crops/tomato': '番茄类',
+  'c:dough': '面团类', 'c:dough/wheat': '小麦面团类', 'c:drinks/milk': '奶类饮品', 'c:eggs': '蛋类',
+  'c:foods/bread': '面包类', 'c:foods/cabbage': '卷心菜类', 'c:foods/cooked_bacon': '熟培根类',
+  'c:foods/cooked_beef': '熟牛肉类', 'c:foods/cooked_chicken': '熟鸡肉类', 'c:foods/cooked_cod': '熟鳕鱼类',
+  'c:foods/cooked_fish': '熟鱼类', 'c:foods/cooked_mutton': '熟羊肉类', 'c:foods/cooked_pork': '熟猪肉类',
+  'c:foods/cooked_rice': '米饭类', 'c:foods/dough': '面团类', 'c:foods/leafy_green': '绿叶菜类',
+  'c:foods/onion': '洋葱类', 'c:foods/pasta': '面食类', 'c:foods/popcorn': '爆米花类',
+  'c:foods/raw_bacon': '生培根类', 'c:foods/raw_beef': '生牛肉类', 'c:foods/raw_chicken': '生鸡肉类',
+  'c:foods/raw_cod': '生鳕鱼类', 'c:foods/raw_dragon_meat': '生龙肉类', 'c:foods/raw_fish': '生鱼类',
+  'c:foods/raw_meat': '生肉类', 'c:foods/raw_meats': '生肉类', 'c:foods/raw_mutton': '生羊肉类',
+  'c:foods/raw_pork': '生猪肉类', 'c:foods/raw_rabbit': '生兔肉类', 'c:foods/raw_salmon': '生鲑鱼类',
+  'c:foods/safe_raw_fish': '安全生鱼类', 'c:foods/shulker_meat': '潜影贝肉类', 'c:foods/tomato': '番茄类',
+  'c:foods/tortilla': '玉米饼类', 'c:foods/vegetable': '蔬菜类', 'c:grain/rice': '稻米类',
+  'c:ingots/iron': '铁锭类', 'c:liquid_dragon_egg': '龙蛋液类', 'c:milk': '奶类',
+  'c:mushrooms': '蘑菇类', 'c:pasta': '面食类', 'c:raw_beef': '生牛肉类', 'c:raw_chicken': '生鸡肉类',
+  'c:raw_dragon_meat': '生龙肉类', 'c:raw_fishes': '生鱼类', 'c:raw_fishes/cod': '生鳕鱼类',
+  'c:raw_fishes/salmon': '生鲑鱼类', 'c:raw_meats': '生肉类', 'c:raw_mutton': '生羊肉类',
+  'c:raw_pork': '生猪肉类', 'c:roasted_dragon_meat': '烤龙肉类', 'c:roasted_shulker_meat': '烤潜影贝肉类',
+  'c:salad_ingredients': '沙拉食材类', 'c:salad_ingredients/cabbage': '卷心菜类', 'c:seeds': '种子类',
+  'c:seeds/corn': '玉米种子类', 'c:seeds/rice': '稻米种子类', 'c:shulker_meat': '潜影贝肉类',
+  'c:tortilla': '玉米饼类', 'c:tools/knives': '刀具', 'c:vegetables': '蔬菜类',
+  'c:vegetables/onion': '洋葱类', 'c:vegetables/potato': '马铃薯类', 'c:vegetables/tomato': '番茄类',
+  'farmersdelight:cabbage_roll_ingredients': '卷心菜卷食材', 'farmersdelight:leafs': '叶菜类',
+  'farmersdelight:straw_harvesters': '割草工具', 'farmersdelight:tools/knives': '农夫乐事刀具',
+  'farmersdelight:wolf_prey': '狼的猎物',
+  'kaleidoscopecookery:straw_hat': '草帽类',
+  'minecraft:axes': '斧类', 'minecraft:eggs': '蛋类', 'minecraft:flowers': '花类', 'minecraft:logs': '原木类',
+  'minecraft:planks': '木板类', 'minecraft:wooden_fences': '木栅栏类',
+  'minecraft:wooden_pressure_plates': '木压力板类', 'minecraft:wooden_slabs': '木台阶类', 'minecraft:wool': '羊毛类',
+};
+const oreDictNames = {
+  '矿词: toolAxe': '斧类工具', '矿词: craftingToolAxe': '斧类工具',
+  '矿词: listAllmuttonraw': '生羊肉类', '矿词: listAllmuttoncooked': '熟羊肉类',
+};
+const extraVanillaNames = {
+  'minecraft:pale_oak_slab': '苍白橡木台阶',
+  'minecraft:pale_oak_trapdoor': '苍白橡木活板门',
+  'minecraft:enchanted_golden_apple': '附魔金苹果',
+};
+const toolAliases = {
+  'farmersdelight:axe_strip': '斧（去皮）',
+  'farmersdelight:axe_dig': '斧',
+};
+function mcmodTagLabel(name) {
+  const raw = name.replace(/（标签）$/, '').replace(/^#/, '');
+  if (oreDictNames[raw]) return oreDictNames[raw];
+  const normalized = raw.replace(/^forge:/, 'c:').replace(/^kaleidoscope_cookery:/, 'kaleidoscopecookery:');
+  return mcmodTagNames[raw] || mcmodTagNames[normalized] || '同类材料';
+}
+function mcmodIngredientName(name) {
+  const raw = collapse(name);
+  if (/（标签）$/.test(raw) || raw.startsWith('矿词:') || raw.startsWith('#')) return mcmodTagLabel(raw);
+  if (/^[a-z0-9_-]+:[a-z0-9_/.-]+$/.test(raw)) {
+    const custom = canon.find((item) => item.id === raw);
+    if (custom) return custom.name;
+    return extraVanillaNames[raw] || vanillaName(raw) || '游戏材料';
+  }
+  return raw;
+}
+function localizeMixedText(text) {
+  return String(text)
+    .replace(/#?(?:forge|c):[a-z0-9_./-]+/gi, (match) => mcmodTagLabel(match.replace(/^#/, '') + '（标签）'))
+    .replace(/#?minecraft:[a-z0-9_./-]+/gi, (match) => mcmodIngredientName(match.replace(/^#/, '')));
+}
 const cleanMcmod = (s) =>
-  collapse(s)
-    .replace(/（）/g, '')
-    .replace(/\(\s*\)/g, '')
-    .replace(/\s+([，。；：、])/g, '$1');
+  localizeMixedText(
+    collapse(s)
+      .replace(/（）/g, '')
+      .replace(/\(\s*\)/g, '')
+      .replace(/\s+([，。；：、])/g, '$1'),
+  );
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 function merge(base, over) {
@@ -817,6 +892,7 @@ const tagNames = {
   'barbequesdelight:skewer_fruits': '可穿串水果类',
 };
 function vanillaName(id) {
+  if (extraVanillaNames[id]) return extraVanillaNames[id];
   const [ns, path] = id.split(':');
   if (ns !== 'minecraft') return undefined;
   const raw = path.replace(/\/.*$/, '');
@@ -834,14 +910,13 @@ function refInfo(r) {
   }
   if (r.tag) {
     const raw = r.raw || `#${r.tag}`;
-    const leaf = r.tag.split('/').pop()?.split(':').pop()?.replace(/_/g, ' ') || '材料';
-    return { count: r.count || 1, name: tagNames[r.tag] || `${leaf}（标签）`, raw, tag: r.tag };
+    return { count: r.count || 1, name: tagNames[r.tag] || mcmodTagLabel(r.tag), raw, tag: r.tag };
   }
   if (!r.id) return r.raw ? { count: r.count || 1, name: r.raw } : undefined;
   const custom = byId.get(r.id);
   const anyNamed = records.find((x) => x.id === r.id);
   const specialName = { 'minecraft:water': '水', 'minecraft:lava': '熔岩', 'minecraft:milk': '奶' }[r.id];
-  const name = custom?.name || anyNamed?.name || specialName || vanillaName(r.id) || r.id;
+  const name = custom?.name || anyNamed?.name || specialName || toolAliases[r.id] || vanillaName(r.id) || '专用材料';
   const icon = custom ? customIconPath(custom) : r.id.startsWith('minecraft:') ? vanillaIconPath(r.id) : anyNamed && iconForItem(anyNamed) ? vanillaIconPath(r.id) : undefined;
   return { id: r.id, count: r.count || 1, name, icon, customSlug: custom?.slug };
 }
@@ -887,6 +962,11 @@ function methodSteps(r, item, ingredients) {
     case 'skillet': steps.push(`把 ${ingredients[0]?.name || '原料'} 放入煎锅，并用热源加热。`, `翻面煎至熟透后取出 ${output}。`); break;
     case 'trade': steps.push(`准备 ${ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, `与流浪商人交易，换取 ${output}。`); break;
     case 'mcmod_workbench': steps.push(`按资料配方准备 ${ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, '在工作台合成并取出成品。'); break;
+    case 'interact': {
+      const vessel = ingredients.find((x) => /碗|盘|瓶/.test(x.name));
+      const targetRef = ingredients.find((x) => x !== vessel);
+      steps.push(`准备 ${targetRef?.name || '对应方块'}${vessel ? `和${vessel.name}${vessel.count > 1 ? ` ×${vessel.count}` : ''}` : ''}。`, `手持${vessel?.name || '容器'}右击${targetRef?.name || '对应方块'}进行盛取或交互。`, `取得 ${output}。`); break;
+    }
     default: steps.push(`准备材料：${inputNames}。`, `按对应设备处理并取得 ${output}。`);
   }
   return steps;
@@ -956,49 +1036,47 @@ for (const [key, value] of Object.entries(vanillaTranslations)) {
 }
 const methodByUse = [
   [/^工作台/, 'mcmod_workbench', '工作台合成'], [/^厨锅/, 'cooking_pot', '厨锅烹煮'],
-  [/^(?:砧板|切菜板)/, 'cutting_board', '砧板切配'], [/^(?:熔炉|烧炼)/, 'smelting', '熔炉烧制'],
+  [/^菜板/, 'kaleido_board', '菜板切配'], [/^(?:砧板|切菜板)/, 'cutting_board', '砧板切配'], [/^(?:熔炉|烧炼)/, 'smelting', '熔炉烧制'],
   [/^高炉/, 'blasting', '高炉烧炼'], [/^烟熏炉/, 'smoking', '烟熏炉熏制'],
   [/^营火/, 'campfire', '营火烹饪'], [/^切石机/, 'stonecutting', '切石机制作'],
   [/^煎锅/, 'skillet', '煎锅煎制'], [/^烤架/, 'grill', '烤架烤制'], [/^石磨/, 'millstone', '石磨研磨'],
   [/^炒锅/, 'wok', '炒锅翻炒'], [/^汤锅/, 'stockpot', '汤锅炖煮'], [/^蒸笼/, 'steamer', '蒸笼蒸制'],
-  [/^茶壶/, 'teapot', '茶壶冲泡'], [/^酒桶/, 'keg', '酒桶发酵'], [/交易/, 'trade', '商人交易'],
+  [/^(?:茶壶|水壶)/, 'teapot', '茶壶冲泡'], [/^酒桶/, 'keg', '酒桶发酵'], [/^锻造台/, 'smithing', '锻造台升级'],
+  [/^交互/, 'interact', '交互盛取'],
 ];
-const mcmodTagNames = {
-  'forge:raw_beef': '生牛肉类', 'forge:crops/rice': '稻米类', 'forge:eggs': '蛋类',
-  'forge:crops/onion': '洋葱类', 'forge:raw_fishes/cod': '生鳕鱼类', 'forge:raw_fishes/salmon': '生鲑鱼类',
-  'forge:crops/tomato': '番茄类', 'forge:crops/cabbage': '卷心菜类', 'forge:crops/potato': '马铃薯类',
-  'forge:raw_pork': '生猪肉类', 'forge:raw_chicken': '生鸡肉类', 'forge:raw_mutton': '生羊肉类',
-  'forge:raw_rabbit': '生兔肉类', 'forge:cooked_beef': '熟牛肉类', 'forge:cooked_pork': '熟猪肉类',
-  'forge:cooked_chicken': '熟鸡肉类', 'forge:cooked_mutton': '熟羊肉类', 'forge:cooked_fish': '熟鱼类',
-  'forge:safe_raw_fish': '安全生鱼类', 'forge:tools/knives': '农夫乐事刀具', 'forge:drinks/milk': '奶类饮品',
-  'forge:crops/carrot': '胡萝卜类', 'forge:crops/beetroot': '甜菜根类', 'forge:crops/corn': '玉米类',
-};
-const mcmodTagLabel = (name) => {
-  const raw = name.replace(/（标签）$/, '');
-  if (mcmodTagNames[raw]) return mcmodTagNames[raw];
-  return tagNames[raw.replace(/^forge:/, 'c:')] || `${raw.split(/[\/:]/).pop()?.replace(/_/g, ' ') || '材料'}（标签）`;
-};
 const instructionIngredient = /^(?:至少|需要|注意|等待|翻炒|烤制|烧制|炖煮|蒸制|并|且)/;
+const allowedMcmodUse = /^(?:工作台|厨锅|菜板|砧板|切菜板|熔炉|烧炼|高炉|烟熏炉|营火|切石机|煎锅|烤架|石磨|炒锅|汤锅|蒸笼|茶壶|水壶|酒桶|锻造台|交互)/;
+const mcmodRowAcquisitions = new Map();
 for (const record of Object.values(mcmodRecipes)) {
   if (!record?.itemId || !byId.has(record.itemId) || !record.rows?.length) continue;
   const target = byId.get(record.itemId);
   const targetNames = new Set([target.name, target.mcmod?.name].filter(Boolean).map(norm));
-  const matchingRows = record.rows.filter((row) => {
-    if (/移除/.test(row.remark || '')) return false;
-    return (row.outputs || []).some((x) => targetNames.has(norm(x.name)));
-  });
+  const targetRows = record.rows.filter((row) =>
+    !/移除/.test(row.remark || '') && (row.outputs || []).some((x) => targetNames.has(norm(x.name))),
+  );
+  for (const row of targetRows) {
+    if (/交易/.test(row.use || '')) {
+      if (!mcmodRowAcquisitions.has(target.id)) mcmodRowAcquisitions.set(target.id, []);
+      mcmodRowAcquisitions.get(target.id).push(`可通过${row.use}获得${target.name}。`);
+    } else if (/生物常见掉落物/.test(row.use || '') && row.remark) {
+      if (!mcmodRowAcquisitions.has(target.id)) mcmodRowAcquisitions.set(target.id, []);
+      mcmodRowAcquisitions.get(target.id).push(`生物掉落：${cleanMcmod(row.remark)}`);
+    }
+  }
+  const matchingRows = targetRows.filter((row) => allowedMcmodUse.test(row.use || ''));
   matchingRows.forEach((row, rowIndex) => {
     const mapped = methodByUse.find(([re]) => re.test(row.use || '')) || [];
     const instructionNotes = [];
     const ingredients = (row.ingredients || []).flatMap((x) => {
-      const isTag = /（标签）$/.test(x.name);
-      const cleanName = isTag ? mcmodTagLabel(x.name) : x.name;
+      const isTag = /（标签）$/.test(x.name) || x.name.startsWith('矿词:');
+      const rawId = !isTag && /^[a-z0-9_-]+:[a-z0-9_/.-]+$/.test(x.name) ? x.name : '';
+      const cleanName = mcmodIngredientName(x.name);
       if (!isTag && instructionIngredient.test(cleanName) && !vanillaByZh.has(norm(cleanName)) && !canon.some((it) => norm(it.name) === norm(cleanName))) {
         instructionNotes.push(cleanName);
         return [];
       }
-      const custom = canon.find((it) => norm(it.name) === norm(cleanName));
-      const vanillaId = !isTag ? vanillaByZh.get(norm(cleanName)) : undefined;
+      const custom = canon.find((it) => norm(it.name) === norm(cleanName)) || (rawId ? canon.find((it) => it.id === rawId) : undefined);
+      const vanillaId = !isTag ? rawId || vanillaByZh.get(norm(cleanName)) : undefined;
       return [{
         name: cleanName, count: x.count || 1,
         icon: custom ? customIconPath(custom) : vanillaId ? vanillaIconPath(vanillaId) : undefined,
@@ -1007,29 +1085,90 @@ for (const record of Object.values(mcmodRecipes)) {
       }];
     });
     if (!ingredients.length) return;
+    let preparedIngredients = ingredients;
+    let container;
+    if (mapped[1] === 'cooking_pot') {
+      container = ingredients.find((x) => /^(?:碗|玻璃瓶|桶|花盆)$/.test(x.name));
+      if (container) preparedIngredients = ingredients.filter((x) => x !== container);
+    }
+    if (mapped[1] === 'wok' || mapped[1] === 'stockpot') {
+      const carrier = ingredients.find((x) => /^(?:碗|盘|花盆)$/.test(x.name));
+      if (carrier) carrier.role = 'carrier';
+    }
     const outputCount = row.outputs?.find((x) => targetNames.has(norm(x.name)))?.count || 1;
     const seconds = row.time ? (/分钟/.test(row.time) ? parseFloat(row.time) * 60 : parseFloat(row.time)) : undefined;
     const r = {
       id: `mcmod:${record.itemId}:${rowIndex}`, methodId: mapped[1] || 'mcmod_recipe', method: mapped[2] || '资料配方',
-      outputId: target.id, outputCount, ingredients, pattern: [], patternIngredients: {},
+      outputId: target.id, outputCount, ingredients: preparedIngredients, pattern: [], patternIngredients: {},
+      container,
       timeSeconds: Number.isFinite(seconds) ? seconds : undefined, experience: row.experience,
       temperature: undefined,
       notes: [
         '此配方来自 MC 百科资料合成表；实际版本与材料请以游戏内配方书为准。',
-        ...(row.remark && !/是由另一个模组提供的/.test(row.remark) ? [`资料备注：${row.remark}`] : []),
+        ...(row.remark && !/是由另一个模组提供的/.test(row.remark) ? [`资料备注：${cleanMcmod(row.remark)}`] : []),
         ...(instructionNotes.length ? [`操作提示：${instructionNotes.join('；')}。`] : []),
       ],
       source: 'mcmod',
     };
-    r.steps = methodSteps(r, target, ingredients);
+    r.steps = methodSteps(r, target, preparedIngredients);
     if (!recipesByOutput.has(target.id)) recipesByOutput.set(target.id, []);
     recipesByOutput.get(target.id).push(r);
   });
 }
 
+// If MC Encyclopedia has no recipe table for an item, use its server-side CraftEngine recipe.
+for (const [targetId, localRecipes] of localRecipesByOutput) {
+  if (recipesByOutput.has(targetId)) continue;
+  recipesByOutput.set(targetId, localRecipes);
+}
+
 // Acquisition text shown when MC Encyclopedia has no recipe table for an item.
 const acquisitionOverrides = {
   'crabbersdelight:crab_claw': { status: 'none', source: 'server', lines: [], note: '当前服务器暂无获取方式。' },
+  'crabbersdelight:signed_note': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '用纸、墨囊和羽毛合成空白便笺，放置并书写署名后获得签名便笺。',
+      '已有签名便笺时，可与空白便笺一起合成复制；原件保留，每张空白便笺变成一份副本，副本的副本不能继续复制。',
+    ],
+  },
+  'crabbersdelight:worm': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '自然生成的含蚯蚓泥土在不使用精准采集破坏时会掉落蚯蚓。',
+      '向蚯蚓箱投入任意可堆肥物品，蚯蚓箱会随时间持续产出蚯蚓。',
+    ],
+  },
+  'crabbersdelight:message_bottle': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '在捕蟹笼中放入蚯蚓、鳕鱼、鲑鱼、河豚或热带鱼等饵料并等待，有概率获得瓶中信。',
+      '使用带饵钓具钓鱼时，也有概率将渔获替换为瓶中信。',
+    ],
+  },
+  'crabbersdelight:bottled_note': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '将签名便笺、1 个玻璃瓶以及任意一种奖励物品一起放入合成格，可得到装有该奖励的瓶中便笺。',
+      '不放入额外奖励物品时，只生成普通瓶中便笺。',
+    ],
+  },
+  'crabbersdelight:conch': {
+    status: 'found', source: 'craftengine',
+    lines: ['在藏宝图指向的埋藏宝藏箱子中有概率找到海螺。'],
+  },
+  'crabbersdelight:palm_log': {
+    status: 'found', source: 'server',
+    lines: ['海边会自然生成棕榈树；砍伐棕榈树获得棕榈木原木。'],
+  },
+  'crabbersdelight:palm_leaves': {
+    status: 'found', source: 'server',
+    lines: ['海边自然生成的棕榈树带有棕榈树叶；使用剪刀或带精准采集的工具破坏树叶可获得树叶方块。'],
+  },
+  'crabbersdelight:palm_sapling': {
+    status: 'found', source: 'server',
+    lines: ['海边会自然生成棕榈树；破坏棕榈树叶时有概率掉落棕榈树苗，时运附魔可提高概率。'],
+  },
   'kaleidoscopecookery:raw_donkey_meat': {
     status: 'found', source: 'craftengine',
     lines: ['击杀驴或骡时掉落 1–3 个生驴肉（未着火）；若目标处于着火状态则掉落熟驴肉。掉落数量受抢夺附魔影响。'],
@@ -1128,6 +1267,10 @@ const items = canon.map((it) => {
   });
   const acquisitionLines = override?.lines || (it.mcmod ? acquisitionCandidates(descriptionParts) : []);
   let acquisitionSource = override ? override.source || 'server' : acquisitionLines.length ? 'mcmod' : '';
+  if (!override && !acquisitionLines.length && mcmodRowAcquisitions.has(it.id)) {
+    acquisitionLines.push(...mcmodRowAcquisitions.get(it.id));
+    acquisitionSource = 'mcmod';
+  }
   if (!acquisitionLines.length && it.mcmod && !attachedRecipes.length && it.id.startsWith('barbequesdelight:grilled_')) {
     const suffix = it.id.match(/^barbequesdelight:grilled_(.+)_skewer$/)?.[1];
     const raw = suffix ? byId.get(`barbequesdelight:raw_${suffix}_skewer`) : undefined;

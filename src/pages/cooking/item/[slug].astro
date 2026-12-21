@@ -1,6 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Icon from '../../../components/Icon.astro';
+import RecipeScene from '../../../components/RecipeScene.astro';
 import { cookingLibrary, link } from '../../../lib/site';
 import { relatedCookingItems, type CookingRef } from '../../../lib/cooking';
 
@@ -71,6 +72,8 @@ const methodSummary = item.recipes.length
                     {recipe.temperature && <span class="recipeTemp">温度：{recipe.temperature}</span>}
                   </header>
 
+                  <RecipeScene recipe={recipe} item={item}/>
+
                   {recipe.pattern && recipe.pattern.length > 0 && columns > 0 && (
                     <div class="craftWrap">
                       <div class="craftGrid" style={`--cols:${columns}`} role="img" aria-label={`${item.name}的${recipe.method}摆放图`}>
@@ -96,7 +99,7 @@ const methodSummary = item.recipes.length
                         {recipe.ingredients.map((ref) => (
                           <li>
                             <span class="ingredientIcon">{ref.icon ? <img src={link(ref.icon)} alt="" width="28" height="28" loading="lazy"/> : <b>料</b>}</span>
-                            <span>{ref.customSlug ? <a href={link(`/cooking/item/${ref.customSlug}/`)}><strong>{refLabel(ref)}</strong></a> : <strong>{refLabel(ref)}</strong>}{ref.count > 1 && <em> × {ref.count}</em>}{ref.raw && <code title={ref.raw}>#{ref.tag}</code>}{ref.tag && ref.raw && <small class="tagNote">标签材料，可使用任意符合条件的物品</small>}</span>
+                            <span>{ref.customSlug ? <a href={link(`/cooking/item/${ref.customSlug}/`)}><strong>{refLabel(ref)}</strong></a> : <strong>{refLabel(ref)}</strong>}{ref.count > 1 && <em> × {ref.count}</em>}</span>
                           </li>
                         ))}
                         {recipe.tool && (
