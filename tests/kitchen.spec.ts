@@ -5,7 +5,7 @@ test('kitchen library browses by category and pack, searches, loads more and res
   await page.goto('./topic/cooking/');
   await expect(page.locator('article h1')).toHaveText('厨房与料理');
   await expect(page.locator('[data-kitchen-count]')).toContainText('639 件物品');
-  await expect(page.locator('[data-kitchen-count]')).toContainText('713 条做法');
+  await expect(page.locator('[data-kitchen-count]')).toContainText('696 条做法');
   const visibleCards = page.locator('.dishCard:visible');
   await expect(visibleCards).toHaveCount(24);
 
@@ -60,10 +60,11 @@ test('global search reaches items through names, ingredients, methods and notes'
   await page.getByRole('combobox', { name: '关键词' }).fill('小麦 常温');
   await page.locator('#search-options a[href*="brewinandchewin-beer"]').click();
   await expect(page.locator('h1')).toHaveText('啤酒');
-  await expect(page.locator('.textureScene.scene-keg')).toBeVisible();
-  await expect(page.locator('.scene-keg .recipeSceneBg')).toHaveAttribute('src', /brewinandchewin-keg\.png$/);
+  await expect(page.locator('.recipeScene')).toHaveCount(0);
   await expect(page.locator('#recipes .recipeMaterials')).toContainText('小麦');
   await expect(page.locator('#recipes .recipeHead')).toContainText('酒桶发酵');
+  await expect(page.locator('#recipes .recipeSteps')).toContainText('倒入 水');
+  await expect(page.locator('#recipes .recipeNotes')).toContainText('常温');
 
   await page.goto('./');
   await page.locator('[data-find]:visible').first().click();
@@ -72,20 +73,23 @@ test('global search reaches items through names, ingredients, methods and notes'
   await expect(page.locator('#usage')).toContainText('水下呼吸');
 });
 
-test('item details link related items and external-reference recipes are clearly labelled', async ({ page }) => {
+test('item details keep workbench grids, use text for other methods and omit source labels', async ({ page }) => {
   await page.goto('./cooking/item/kaleidoscopecookery-braised-fish/');
   await expect(page.locator('h1')).toHaveText('红烧鱼');
   await expect(page.locator('#recipes .recipeCard')).toHaveCount(2);
-  await expect(page.locator('#recipes .recipeCard').first()).toContainText('此配方来自 MC 百科资料合成表');
+  await expect(page.locator('.recipeScene')).toHaveCount(0);
+  await expect(page.locator('#recipes')).not.toContainText('MC 百科');
+  await expect(page.locator('#recipes')).not.toContainText('CraftEngine');
   const related = page.locator('#related .relatedItem').first();
   await expect(related).toBeVisible();
   await related.click();
   await expect(page.locator('h1')).not.toHaveText('红烧鱼');
 
   await page.goto('./cooking/item/farmersdelight-beef-stew/');
-  await expect(page.locator('#recipes .referenceRecipe')).toHaveCount(1);
-  await expect(page.locator('#recipes .referenceRecipe')).toContainText('MC 百科资料配方');
-  await expect(page.locator('#recipes .referenceRecipe')).toContainText('此配方来自 MC 百科资料合成表');
+  await expect(page.locator('#recipes .recipeCard')).toHaveCount(1);
+  await expect(page.locator('#recipes')).not.toContainText('来源');
+  await expect(page.locator('#recipes')).not.toContainText('MC 百科');
+  await expect(page.locator('#recipes')).not.toContainText('CraftEngine');
 
   await page.goto('./cooking/item/farmersdelight-apple-pie/');
   await expect(page.locator('.recipeCard')).toHaveCount(1);
@@ -94,26 +98,40 @@ test('item details link related items and external-reference recipes are clearly
   await expect(page.locator('.recipeCard .recipeMaterials')).toContainText('苹果');
 
   await page.goto('./cooking/item/farmersdelight-fried-rice/');
-  await expect(page.locator('.textureScene.scene-cooking-pot')).toBeVisible();
-  await expect(page.locator('.scene-cooking-pot .recipeSceneBg')).toHaveAttribute('src', /farmersdelight-cooking-pot\.png$/);
-  await expect(page.locator('.scene-cooking-pot .recipeSceneInputs .sceneSlot')).toHaveCount(4);
-  await expect(page.locator('.scene-cooking-pot .recipeSceneOutput .resultSlot img')).toBeVisible();
+  await expect(page.locator('.recipeScene')).toHaveCount(0);
+  await expect(page.locator('#recipes .recipeHead')).toContainText('厨锅烹煮');
   await expect(page.locator('#recipes')).toContainText('稻米类');
   await expect(page.locator('#recipes')).not.toContainText('#');
   await expect(page.locator('#recipes')).not.toContainText('标签');
 
   await page.goto('./cooking/item/barbequesdelight-raw-cod-skewer/');
-  await expect(page.locator('.textureScene.scene-skewering')).toBeVisible();
+  await expect(page.locator('#recipes .recipeHead')).toContainText('食材盆穿串');
   await page.goto('./cooking/item/barbequesdelight-grilled-cod-skewer/');
-  await expect(page.locator('.textureScene.scene-grill')).toBeVisible();
+  await expect(page.locator('#recipes .recipeHead').filter({ hasText: '烤架烤制' })).toHaveCount(1);
   await page.goto('./cooking/item/crabbersdelight-stripped-palm-log/');
-  await expect(page.locator('.textureScene.scene-cutting-board')).toBeVisible();
+  await expect(page.locator('#recipes .recipeHead')).toContainText('砧板切配');
 
   await page.goto('./cooking/item/brewinandchewin-kimchi/');
-  await expect(page.locator('.textureScene.scene-keg')).toBeVisible();
+  await expect(page.locator('.recipeScene')).toHaveCount(0);
   await expect(page.locator('#recipes .recipeMaterials')).toContainText('卷心菜类');
   await expect(page.locator('#recipes .recipeMaterials')).toContainText('蔬菜类');
   await expect(page.locator('#recipes')).not.toContainText('#');
+
+  await page.goto('./cooking/item/farmersdelight-kelp-roll/');
+  await expect(page.locator('.craftWrap .craftGrid')).toBeVisible();
+  await expect(page.locator('.craftWrap .craftResult')).toContainText('海带寿司卷');
+
+  await page.goto('./cooking/item/farmersdelight-tree-bark/');
+  await expect(page.locator('#recipes .recipeCard')).toHaveCount(0);
+  await expect(page.locator('.acquisitionCard')).toContainText('原木');
+  await expect(page.locator('.acquisitionCard')).toContainText('斧');
+  await expect(page.locator('.acquisitionCard')).not.toContainText('MC 百科');
+  await expect(page.locator('.acquisitionCard')).not.toContainText('CraftEngine');
+
+  await page.goto('./cooking/item/farmersdelight-straw/');
+  await expect(page.locator('#recipes .recipeCard')).toHaveCount(0);
+  await expect(page.locator('.acquisitionCard')).toContainText('小麦');
+  await expect(page.locator('.acquisitionCard')).toContainText('玉米');
 
   await page.goto('./cooking/item/crabbersdelight-crab-claw/');
   await expect(page.locator('.acquisitionCard.acquisitionNone')).toContainText('当前服务器暂无获取途径');
@@ -125,6 +143,8 @@ test('item details link related items and external-reference recipes are clearly
 
   await page.goto('./cooking/item/crabbersdelight-palm-sapling/');
   await expect(page.locator('.acquisitionCard')).toContainText('海边');
+  await expect(page.locator('.acquisitionCard')).not.toContainText('MC 百科');
+  await expect(page.locator('.sideCard, .sourceCard').first()).not.toContainText('MC 百科资料');
 });
 
 test('kitchen library remains readable without JavaScript and fits mobile', async ({ browser, baseURL }) => {

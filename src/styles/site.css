@@ -2581,9 +2581,6 @@ html.night .methodBadge {
   border-radius: 14px;
   background: var(--card);
 }
-.recipeCard.referenceRecipe {
-  border-style: dashed;
-}
 .recipeHead {
   display: flex;
   align-items: center;
@@ -2695,212 +2692,6 @@ html.night .methodBadge {
   image-rendering: pixelated;
   width: 44px;
   height: 44px;
-}
-.recipeScene {
-  --scene-slot: 32px;
-  margin: 17px 0 3px;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
-}
-.recipeSceneCanvas {
-  position: relative;
-  width: min(100%, 420px);
-  aspect-ratio: var(--scene-w) / var(--scene-h);
-  overflow: hidden;
-  border-radius: 4px;
-  background: #c6c6c6;
-  box-shadow: 0 0 0 1px var(--line);
-  image-rendering: pixelated;
-}
-.recipeSceneBg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  user-select: none;
-}
-.recipeSceneInputs,
-.recipeSceneOutput {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  align-content: center;
-  justify-content: center;
-  gap: 3px;
-}
-.sceneSlot {
-  position: relative;
-  width: var(--scene-slot);
-  height: var(--scene-slot);
-  display: grid;
-  place-items: center;
-  border: 1px solid #8f8f8f;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.8);
-  image-rendering: pixelated;
-}
-.sceneSlot img {
-  width: calc(var(--scene-slot) - 6px);
-  height: calc(var(--scene-slot) - 6px);
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-.sceneSlot b {
-  color: #424242;
-  font-size: 11px;
-}
-.sceneSlot small {
-  position: absolute;
-  right: 1px;
-  bottom: 0;
-  padding: 0 2px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1c2b24;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-.resultSlot {
-  width: 38px;
-  height: 38px;
-  background: rgba(255, 255, 255, 0.94);
-}
-.resultSlot img {
-  width: 32px;
-  height: 32px;
-}
-.sceneMore {
-  display: grid;
-  place-items: center;
-  color: #3c4c45;
-  font-size: 10px;
-  font-weight: 750;
-}
-.scene-cooking-pot .recipeSceneInputs {
-  left: 10.5%;
-  top: 29%;
-  width: 37%;
-  height: 48%;
-  grid-template-columns: repeat(3, var(--scene-slot));
-}
-.scene-cooking-pot .recipeSceneOutput { right: 7.5%; bottom: 12%; }
-.scene-cutting-board .recipeSceneInputs {
-  left: 8%;
-  top: 35%;
-  width: 23%;
-  grid-template-columns: repeat(2, var(--scene-slot));
-}
-.scene-cutting-board .recipeSceneOutput { right: 18%; top: 24%; }
-.scene-keg .recipeSceneInputs {
-  left: 20%;
-  top: 24%;
-  width: 38%;
-  height: 45%;
-  grid-template-columns: repeat(3, var(--scene-slot));
-}
-.scene-keg .recipeSceneOutput { right: 7%; bottom: 12%; }
-.scene-grill .recipeSceneCanvas,
-.scene-skewering .recipeSceneCanvas,
-.scene-crab-trap .recipeSceneCanvas { width: min(100%, 390px); }
-.scene-grill .recipeSceneInputs {
-  left: 21.5%;
-  top: 18%;
-  width: 16%;
-  height: 48%;
-  grid-template-columns: 1fr;
-}
-.scene-grill .recipeSceneOutput { left: 65%; top: 18%; }
-.scene-skewering .recipeSceneInputs {
-  left: 21%;
-  top: 24%;
-  width: 24%;
-  height: 46%;
-  grid-template-columns: repeat(2, var(--scene-slot));
-}
-.scene-skewering .recipeSceneOutput { left: 65%; top: 24%; }
-.scene-crab-trap .recipeSceneInputs {
-  left: 10%;
-  top: 12%;
-  width: 32%;
-  height: 44%;
-  grid-template-columns: repeat(2, var(--scene-slot));
-}
-.scene-crab-trap .recipeSceneOutput { left: 70%; top: 12%; }
-.sceneCaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 9px;
-  color: var(--muted);
-  font-size: 11.5px;
-}
-.sceneCaption span { color: var(--green); font-weight: 650; }
-.machineSceneBody {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-}
-.machineSceneIcon {
-  min-width: 92px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
-}
-.machineSceneIcon img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-.machineSceneIcon span {
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 650;
-}
-.machineSceneFlow {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-.machineSceneInputs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.machineSceneArrow {
-  display: flex;
-  align-items: center;
-  color: var(--muted);
-}
-.machineSceneOutput {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 48px;
-  padding: 4px 9px 4px 5px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--card);
-  font-size: 12px;
-}
-.machineSceneOutput strong {
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .recipeColumns {
   display: grid;
@@ -3136,21 +2927,6 @@ html.night .methodBadge {
 .acquisitionCard.acquisitionNone .acquisitionNote {
   color: var(--ink);
   font-weight: 600;
-}
-.acquisitionSourceNote {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-.acquisitionSourceNote a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--green);
-  font-weight: 650;
 }
 .relatedGroup + .relatedGroup {
   margin-top: 18px;
@@ -3609,31 +3385,6 @@ html.night .methodBadge {
   .craftResult img {
     width: 38px;
     height: 38px;
-  }
-  .recipeScene {
-    --scene-slot: 28px;
-    padding: 10px;
-  }
-  .resultSlot {
-    width: 34px;
-    height: 34px;
-  }
-  .resultSlot img {
-    width: 28px;
-    height: 28px;
-  }
-  .sceneCaption {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .machineSceneBody {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .machineSceneIcon {
-    flex-direction: row;
-    justify-content: center;
   }
   .recipeColumns {
     grid-template-columns: 1fr;

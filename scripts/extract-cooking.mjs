@@ -72,6 +72,7 @@ const mcmodTagNames = {
   'c:foods/bread': '面包类', 'c:foods/cabbage': '卷心菜类', 'c:foods/cooked_bacon': '熟培根类',
   'c:foods/cooked_beef': '熟牛肉类', 'c:foods/cooked_chicken': '熟鸡肉类', 'c:foods/cooked_cod': '熟鳕鱼类',
   'c:foods/cooked_fish': '熟鱼类', 'c:foods/cooked_mutton': '熟羊肉类', 'c:foods/cooked_pork': '熟猪肉类',
+  'c:cooked_fishes': '熟鱼类', 'c:foods/cooked_fishes': '熟鱼类',
   'c:foods/cooked_rice': '米饭类', 'c:foods/dough': '面团类', 'c:foods/leafy_green': '绿叶菜类',
   'c:foods/onion': '洋葱类', 'c:foods/pasta': '面食类', 'c:foods/popcorn': '爆米花类',
   'c:foods/raw_bacon': '生培根类', 'c:foods/raw_beef': '生牛肉类', 'c:foods/raw_chicken': '生鸡肉类',
@@ -82,6 +83,7 @@ const mcmodTagNames = {
   'c:foods/tortilla': '玉米饼类', 'c:foods/vegetable': '蔬菜类', 'c:grain/rice': '稻米类',
   'c:ingots/iron': '铁锭类', 'c:liquid_dragon_egg': '龙蛋液类', 'c:milk': '奶类',
   'c:mushrooms': '蘑菇类', 'c:pasta': '面食类', 'c:raw_beef': '生牛肉类', 'c:raw_chicken': '生鸡肉类',
+  'c:rods/wooden': '木棍类', 'c:sugar': '糖类', 'c:foods/sugar': '糖类',
   'c:raw_dragon_meat': '生龙肉类', 'c:raw_fishes': '生鱼类', 'c:raw_fishes/cod': '生鳕鱼类',
   'c:raw_fishes/salmon': '生鲑鱼类', 'c:raw_meats': '生肉类', 'c:raw_mutton': '生羊肉类',
   'c:raw_pork': '生猪肉类', 'c:roasted_dragon_meat': '烤龙肉类', 'c:roasted_shulker_meat': '烤潜影贝肉类',
@@ -93,7 +95,8 @@ const mcmodTagNames = {
   'farmersdelight:straw_harvesters': '割草工具', 'farmersdelight:tools/knives': '农夫乐事刀具',
   'farmersdelight:wolf_prey': '狼的猎物',
   'kaleidoscopecookery:straw_hat': '草帽类',
-  'minecraft:axes': '斧类', 'minecraft:eggs': '蛋类', 'minecraft:flowers': '花类', 'minecraft:logs': '原木类',
+  'minecraft:axes': '斧类', 'minecraft:eggs': '蛋类', 'minecraft:flowers': '花类', 'minecraft:small_flowers': '小花类',
+  'minecraft:logs': '原木类',
   'minecraft:planks': '木板类', 'minecraft:wooden_fences': '木栅栏类',
   'minecraft:wooden_pressure_plates': '木压力板类', 'minecraft:wooden_slabs': '木台阶类', 'minecraft:wool': '羊毛类',
 };
@@ -114,7 +117,8 @@ function mcmodTagLabel(name) {
   const raw = name.replace(/（标签）$/, '').replace(/^#/, '');
   if (oreDictNames[raw]) return oreDictNames[raw];
   const normalized = raw.replace(/^forge:/, 'c:').replace(/^kaleidoscope_cookery:/, 'kaleidoscopecookery:');
-  return mcmodTagNames[raw] || mcmodTagNames[normalized] || '同类材料';
+  if (mcmodTagNames[raw] || mcmodTagNames[normalized]) return mcmodTagNames[raw] || mcmodTagNames[normalized];
+  return '同类物品';
 }
 function mcmodIngredientName(name) {
   const raw = collapse(name);
@@ -134,6 +138,11 @@ function localizeMixedText(text) {
 const cleanMcmod = (s) =>
   localizeMixedText(
     collapse(s)
+      .replace(/(\d+(?:\.\d+)?)\s*mB\b/gi, '$1 毫桶')
+      .replace(/(\d+(?:\.\d+)?)\s*s\b/gi, '$1 秒')
+      .replace(/\bv(?=\d+(?:\.\d+)+)/gi, '')
+      .replace(/\s*\bGUI\b\s*/g, '界面')
+      .replace(/\s*\bMod\b\s*/gi, '模组')
       .replace(/（）/g, '')
       .replace(/\(\s*\)/g, '')
       .replace(/\s+([，。；：、])/g, '$1'),
@@ -337,6 +346,13 @@ function resultList(value, defaultCount = 1) {
 }
 
 const recipeMap = new Map();
+// These by-products come from broad dynamic interactions. Listing only the
+// variants present in an external table makes the recipe look incomplete,
+// so the item page explains how to obtain them instead of showing recipe cards.
+const recipeOmissions = new Set([
+  'farmersdelight:tree_bark',
+  'farmersdelight:straw',
+]);
 const cookLabels = {
   millstone: ['millstone', '石磨研磨'],
   shawarma: ['shawarma', '旋风烤肉塔'],
@@ -435,7 +451,9 @@ function addCutting(id, def) {
   });
 }
 function addKeg(id, def) {
-  const ingredients = [parseIngredient(def.fluid), ...parseIngredientList(def.ingredients)].filter(Boolean);
+  const fluid = parseIngredient(def.fluid);
+  if (fluid) fluid.role = 'fluid';
+  const ingredients = [fluid, ...parseIngredientList(def.ingredients)].filter(Boolean);
   for (const r of resultList(def.result, Number(def['result-count']) || 1)) addRecipe({
     id, methodId: 'keg', method: '酒桶发酵', outputId: r.id, outputs: [r], ingredients,
     time: Number(def['ferment-time']) || undefined, experience: Number(def.experience) || undefined,
@@ -472,7 +490,7 @@ function addPotFlex(id, def) {
   });
 }
 function addStockFlex(id, def) {
-  const ingredients = parseIngredientList(def.liquid);
+  const ingredients = parseIngredientList(def.liquid).map((entry) => ({ ...entry, role: 'liquid' }));
   for (const [item, count] of Object.entries(def.perfect || {})) {
     const ing = parseIngredient(item, Number(count) || 1);
     if (ing) ingredients.push(ing);
@@ -484,7 +502,9 @@ function addStockFlex(id, def) {
   });
 }
 function addTeapot(id, def) {
-  const ingredients = [parseIngredient(def.require), parseIngredient(def.fluid || 'minecraft:water')].filter(Boolean);
+  const liquid = parseIngredient(def.fluid || 'minecraft:water');
+  if (liquid) liquid.role = 'liquid';
+  const ingredients = [parseIngredient(def.require), liquid].filter(Boolean);
   for (const r of resultList(def.result)) addRecipe({
     id, methodId: 'teapot', method: '茶壶冲泡', outputId: r.id, outputs: [r], ingredients,
     time: Number(def.time) || undefined,
@@ -915,7 +935,10 @@ function refInfo(r) {
   if (!r.id) return r.raw ? { count: r.count || 1, name: r.raw } : undefined;
   const custom = byId.get(r.id);
   const anyNamed = records.find((x) => x.id === r.id);
-  const specialName = { 'minecraft:water': '水', 'minecraft:lava': '熔岩', 'minecraft:milk': '奶' }[r.id];
+  const specialName = {
+    'minecraft:water': '水', 'minecraft:lava': '熔岩', 'minecraft:milk': '奶',
+    'brewinandchewin:milk': '牛奶', 'brewinandchewin:honey': '蜂蜜',
+  }[r.id];
   const name = custom?.name || anyNamed?.name || specialName || toolAliases[r.id] || vanillaName(r.id) || '专用材料';
   const icon = custom ? customIconPath(custom) : r.id.startsWith('minecraft:') ? vanillaIconPath(r.id) : anyNamed && iconForItem(anyNamed) ? vanillaIconPath(r.id) : undefined;
   return { id: r.id, count: r.count || 1, name, icon, customSlug: custom?.slug };
@@ -923,7 +946,7 @@ function refInfo(r) {
 
 function methodSteps(r, item, ingredients) {
   const output = `${item.name}${r.outputCount > 1 ? ` ×${r.outputCount}` : ''}`;
-  const seconds = r.time ? `${Math.round((r.time / 20) * 10) / 10} 秒` : '';
+  const seconds = r.timeSeconds ? `${r.timeSeconds} 秒` : r.time ? `${Math.round((r.time / 20) * 10) / 10} 秒` : '';
   const inputNames = ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、');
   const steps = [];
   switch (r.methodId) {
@@ -942,26 +965,44 @@ function methodSteps(r, item, ingredients) {
       if (r.container) steps.push(`在容器格放入 ${r.container.name}。`);
       steps.push(`等待 ${seconds || '约 10 秒'}，出现成品后盛出 ${output}。`); break;
     }
-    case 'cutting_board': steps.push(`把 ${ingredients[0]?.name || '原料'} 放在砧板上。`, `手持${r.tool?.name || '刀具'}右键切配，取得 ${output}。`); break;
-    case 'keg': steps.push(`向酒桶加入 ${ingredients.find((x) => x.raw || x.id === 'minecraft:water')?.name || '对应液体'}。`, `放入 ${ingredients.filter((x) => !x.raw).map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、') || '其余材料'}。`, `保持在${tempLabels[r.temperature] || '常温'}温度，发酵 ${seconds} 后取出 ${output}。`); break;
+    case 'cutting_board': {
+      const input = ingredients[0];
+      steps.push(`将 ${input ? `${input.name}${input.count > 1 ? ` ×${input.count}` : ''}` : '原料'} 放在砧板上。`, `手持${r.tool?.name || '刀具'}右键切配，取得 ${output}。`); break;
+    }
+    case 'keg': {
+      const fluid = ingredients.find((x) => x.role === 'fluid');
+      const solids = ingredients.filter((x) => x.role !== 'fluid');
+      if (fluid) steps.push(`向酒桶倒入 ${fluid.name}${fluid.count > 1 ? ` ×${fluid.count}` : ''}。`);
+      if (solids.length) steps.push(`放入 ${solids.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`);
+      steps.push(`将发酵温度保持在${r.temperature || '常温'}，发酵 ${seconds || '一段时间'}后取出 ${output}。`); break;
+    }
     case 'grill': steps.push(`把 ${ingredients[0]?.name || '原料'} 放到烤架上。`, `烤制 ${seconds}；按玩法需要翻面或撒调料，完成后取下 ${output}。`); break;
     case 'skewering': steps.push('把食材放入食材盆。', '主手准备木棍，将盆内食材穿成串。', `取得 ${output}。`); break;
     case 'wok': steps.push(`向炒锅放入 ${ingredients.filter((x) => x.role !== 'carrier').map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, `按配比翻炒至成菜${ingredients.some((x) => x.role === 'carrier') ? `，用 ${ingredients.find((x) => x.role === 'carrier')?.name} 盛出` : ''}。`); break;
     case 'stockpot': {
-      const liquid = ingredients.find((x) => /bucket$/.test(x.id || '') || /水桶|熔岩桶/.test(x.name));
+      const liquid = ingredients.find((x) => x.role === 'liquid' || x.id === 'minecraft:water' || /^(?:水|熔岩|.*桶)$/.test(x.name));
       const carrier = ingredients.find((x) => x.role === 'carrier');
-      steps.push(`向汤锅加入 ${liquid?.name || '对应液体'}。`, `放入 ${ingredients.filter((x) => x !== liquid && x.role !== 'carrier').map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, `炖煮完成后${carrier ? `用 ${carrier.name} 盛出` : '取出'} ${output}。`); break;
+      const solids = ingredients.filter((x) => x !== liquid && x.role !== 'carrier');
+      if (liquid) steps.push(`向汤锅加入 ${liquid.name}${liquid.count > 1 ? ` ×${liquid.count}` : ''}。`);
+      if (solids.length) steps.push(`放入 ${solids.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`);
+      steps.push(`炖煮完成后${carrier ? `用 ${carrier.name} 盛出` : '取出'} ${output}。`); break;
     }
     case 'steamer': steps.push(`向蒸笼加入 ${ingredients[0]?.name || '原料'}，并准备热源。`, `蒸制完成后取出 ${output}。`); break;
     case 'millstone': steps.push(`把 ${ingredients[0]?.name || '原料'} 放入石磨。`, `转动石磨研磨，取得 ${output}。`); break;
     case 'shawarma': steps.push(`把 ${ingredients[0]?.name || '原料'} 放到旋风烤肉塔上。`, `烤制完成后取下 ${output}。`); break;
-    case 'teapot': steps.push(`向茶壶加入 ${ingredients.find((x) => /bucket|water|lava/.test(x.id || x.raw || ''))?.name || '水'}，再放入 ${ingredients.find((x) => !/bucket|water|lava/.test(x.id || x.raw || ''))?.name || '茶料'}。`, `加热 ${seconds || '约 12 秒'}，将茶汤倒入空茶杯，取得 ${output}。`); break;
+    case 'teapot': {
+      const liquid = ingredients.find((x) => x.role === 'liquid' || /^(?:水|.*桶)$/.test(x.name));
+      const tea = ingredients.filter((x) => x !== liquid);
+      if (liquid) steps.push(`向茶壶加入 ${liquid.name}${liquid.count > 1 ? ` ×${liquid.count}` : ''}。`);
+      if (tea.length) steps.push(`放入 ${tea.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`);
+      steps.push(`加热 ${seconds || '约 12 秒'}，将茶汤倒入空茶杯，取得 ${output}。`); break;
+    }
     case 'kaleido_board': steps.push(`把 ${ingredients[0]?.name || '原料'} 放在菜板上。`, `使用菜刀切配，取得 ${output}。`); break;
     case 'crab_trap': steps.push(`把 ${ingredients[0]?.name || '饵料'} 放入捕蟹笼。`, '把捕蟹笼放在水域中并等待收获。', `检查捕蟹笼，取得 ${output}。`); break;
     case 'aging': steps.push(`准备 ${ingredients[0]?.name || '未熟成奶酪轮'}。`, '将其放在符合要求的发酵/熟成环境中。', `熟成完成后取得 ${output}。`); break;
     case 'skillet': steps.push(`把 ${ingredients[0]?.name || '原料'} 放入煎锅，并用热源加热。`, `翻面煎至熟透后取出 ${output}。`); break;
     case 'trade': steps.push(`准备 ${ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, `与流浪商人交易，换取 ${output}。`); break;
-    case 'mcmod_workbench': steps.push(`按资料配方准备 ${ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, '在工作台合成并取出成品。'); break;
+    case 'mcmod_workbench': steps.push(`准备以下材料：${ingredients.map((x) => `${x.name}${x.count > 1 ? ` ×${x.count}` : ''}`).join('、')}。`, '在工作台合成并取出成品。'); break;
     case 'interact': {
       const vessel = ingredients.find((x) => /碗|盘|瓶/.test(x.name));
       const targetRef = ingredients.find((x) => x !== vessel);
@@ -974,10 +1015,18 @@ function methodSteps(r, item, ingredients) {
 
 const normalizedRecipes = [];
 for (const raw of recipeMap.values()) {
-  const ingredients = raw.ingredients.map((r) => {
-    const info = refInfo(r);
-    return info ? { ...info, role: r.role } : undefined;
-  }).filter(Boolean);
+  const ingredients = [];
+  for (const source of raw.ingredients) {
+    const info = refInfo(source);
+    if (!info) continue;
+    const entry = { ...info, role: source.role };
+    const existing = ingredients.find((current) =>
+      current.role === entry.role && current.name === entry.name
+      && current.id === entry.id && current.tag === entry.tag && current.customSlug === entry.customSlug,
+    );
+    if (existing) existing.count += entry.count;
+    else ingredients.push(entry);
+  }
   const patternIngredients = {};
   if (raw.patternIngredients) for (const [k, v] of Object.entries(raw.patternIngredients)) patternIngredients[k] = refInfo(v);
   const r = {
@@ -1012,6 +1061,7 @@ for (const r of normalizedRecipes) {
     else continue;
   }
   const target = byId.get(r.outputId);
+  if (recipeOmissions.has(r.outputId)) continue;
   // MC Encyclopedia is the primary recipe source for items it covers.
   // Local recipes become acquisition details when MC Encyclopedia has no table,
   // and full recipe cards only for server-specific items absent from MC Encyclopedia.
@@ -1044,12 +1094,14 @@ const methodByUse = [
   [/^(?:茶壶|水壶)/, 'teapot', '茶壶冲泡'], [/^酒桶/, 'keg', '酒桶发酵'], [/^锻造台/, 'smithing', '锻造台升级'],
   [/^交互/, 'interact', '交互盛取'],
 ];
-const instructionIngredient = /^(?:至少|需要|注意|等待|翻炒|烤制|烧制|炖煮|蒸制|并|且)/;
+const instructionIngredient = /^(?:至少|需要|注意|等待|翻炒|烤制|烧制|炖煮|蒸制|并|且|工作时间|燃烧时间|价格乘数|村民获得的经验值|失效前可交易次数)/;
+const metadataInstruction = /^(?:工作时间|燃烧时间|价格乘数|村民获得的经验值|失效前可交易次数)/;
 const allowedMcmodUse = /^(?:工作台|厨锅|菜板|砧板|切菜板|熔炉|烧炼|高炉|烟熏炉|营火|切石机|煎锅|烤架|石磨|炒锅|汤锅|蒸笼|茶壶|水壶|酒桶|锻造台|交互)/;
 const mcmodRowAcquisitions = new Map();
 for (const record of Object.values(mcmodRecipes)) {
   if (!record?.itemId || !byId.has(record.itemId) || !record.rows?.length) continue;
   const target = byId.get(record.itemId);
+  if (recipeOmissions.has(target.id)) continue;
   const targetNames = new Set([target.name, target.mcmod?.name].filter(Boolean).map(norm));
   const targetRows = record.rows.filter((row) =>
     !/移除/.test(row.remark || '') && (row.outputs || []).some((x) => targetNames.has(norm(x.name))),
@@ -1067,12 +1119,16 @@ for (const record of Object.values(mcmodRecipes)) {
   matchingRows.forEach((row, rowIndex) => {
     const mapped = methodByUse.find(([re]) => re.test(row.use || '')) || [];
     const instructionNotes = [];
+    let inferredTimeSeconds;
     const ingredients = (row.ingredients || []).flatMap((x) => {
       const isTag = /（标签）$/.test(x.name) || x.name.startsWith('矿词:');
       const rawId = !isTag && /^[a-z0-9_-]+:[a-z0-9_/.-]+$/.test(x.name) ? x.name : '';
-      const cleanName = mcmodIngredientName(x.name);
-      if (!isTag && instructionIngredient.test(cleanName) && !vanillaByZh.has(norm(cleanName)) && !canon.some((it) => norm(it.name) === norm(cleanName))) {
-        instructionNotes.push(cleanName);
+      const cleanedName = mcmodIngredientName(x.name);
+      const cleanName = cleanedName.replace(/^[（(]\s*不消耗\s*[）)]\s*/, '') + (/^[（(]\s*不消耗/.test(cleanedName) ? '（不消耗）' : '');
+      if (!isTag && instructionIngredient.test(cleanedName) && !vanillaByZh.has(norm(cleanName)) && !canon.some((it) => norm(it.name) === norm(cleanName))) {
+        const time = cleanedName.match(/工作时间\s*(\d+(?:\.\d+)?)\s*秒/);
+        if (time) inferredTimeSeconds = Number(time[1]);
+        if (!metadataInstruction.test(cleanedName)) instructionNotes.push(cleanName);
         return [];
       }
       const custom = canon.find((it) => norm(it.name) === norm(cleanName)) || (rawId ? canon.find((it) => it.id === rawId) : undefined);
@@ -1087,25 +1143,34 @@ for (const record of Object.values(mcmodRecipes)) {
     if (!ingredients.length) return;
     let preparedIngredients = ingredients;
     let container;
+    let tool;
+    if (mapped[1] === 'cutting_board' || mapped[1] === 'kaleido_board') {
+      const toolPattern = /(?:刀(?:具)?|剪刀|割草工具|斧(?:类(?:工具)?|（去皮）)?)$/;
+      tool = ingredients.find((x) =>
+        toolPattern.test(x.name)
+        || ((target.id === 'endsdelight:liquid_dragon_egg' || target.id === 'endsdelight:dragon_egg_shell') && x.name === '下界之星'),
+      );
+      if (tool) preparedIngredients = ingredients.filter((x) => x !== tool);
+    }
+    if (!preparedIngredients.length) return;
     if (mapped[1] === 'cooking_pot') {
-      container = ingredients.find((x) => /^(?:碗|玻璃瓶|桶|花盆)$/.test(x.name));
-      if (container) preparedIngredients = ingredients.filter((x) => x !== container);
+      container = preparedIngredients.find((x) => /^(?:碗|玻璃瓶|桶|花盆)$/.test(x.name));
+      if (container) preparedIngredients = preparedIngredients.filter((x) => x !== container);
     }
     if (mapped[1] === 'wok' || mapped[1] === 'stockpot') {
-      const carrier = ingredients.find((x) => /^(?:碗|盘|花盆)$/.test(x.name));
+      const carrier = preparedIngredients.find((x) => /^(?:碗|盘|花盆)$/.test(x.name));
       if (carrier) carrier.role = 'carrier';
     }
     const outputCount = row.outputs?.find((x) => targetNames.has(norm(x.name)))?.count || 1;
     const seconds = row.time ? (/分钟/.test(row.time) ? parseFloat(row.time) * 60 : parseFloat(row.time)) : undefined;
     const r = {
-      id: `mcmod:${record.itemId}:${rowIndex}`, methodId: mapped[1] || 'mcmod_recipe', method: mapped[2] || '资料配方',
+      id: `mcmod:${record.itemId}:${rowIndex}`, methodId: mapped[1] || 'mcmod_recipe', method: mapped[2] || '加工制作',
       outputId: target.id, outputCount, ingredients: preparedIngredients, pattern: [], patternIngredients: {},
-      container,
-      timeSeconds: Number.isFinite(seconds) ? seconds : undefined, experience: row.experience,
+      tool, container,
+      timeSeconds: Number.isFinite(seconds) ? seconds : inferredTimeSeconds, experience: row.experience,
       temperature: undefined,
       notes: [
-        '此配方来自 MC 百科资料合成表；实际版本与材料请以游戏内配方书为准。',
-        ...(row.remark && !/是由另一个模组提供的/.test(row.remark) ? [`资料备注：${cleanMcmod(row.remark)}`] : []),
+        ...(row.remark && !/是由另一个模组提供的/.test(row.remark) ? [`版本说明：${cleanMcmod(row.remark)}`] : []),
         ...(instructionNotes.length ? [`操作提示：${instructionNotes.join('；')}。`] : []),
       ],
       source: 'mcmod',
@@ -1125,6 +1190,17 @@ for (const [targetId, localRecipes] of localRecipesByOutput) {
 // Acquisition text shown when MC Encyclopedia has no recipe table for an item.
 const acquisitionOverrides = {
   'crabbersdelight:crab_claw': { status: 'none', source: 'server', lines: [], note: '当前服务器暂无获取方式。' },
+  'farmersdelight:tree_bark': {
+    status: 'found', source: 'craftengine',
+    lines: ['将原木、木头或棕榈木原木放在砧板上，手持斧右键去皮即可获得树皮，原木会变为对应的去皮原木。'],
+  },
+  'farmersdelight:straw': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '用刀割成熟的小麦、稻穗可取得草秆；用刀割矮草或高草时也有概率获得草秆。',
+      '用刀切配玉米或野生玉米时，会同时得到玉米粒与草秆；切配玉米棒也可取得草秆。',
+    ],
+  },
   'crabbersdelight:signed_note': {
     status: 'found', source: 'craftengine',
     lines: [
@@ -1157,6 +1233,17 @@ const acquisitionOverrides = {
     status: 'found', source: 'craftengine',
     lines: ['在藏宝图指向的埋藏宝藏箱子中有概率找到海螺。'],
   },
+  'crabbersdelight:clam': {
+    status: 'found', source: 'craftengine',
+    lines: [
+      '通过钓鱼有概率获得蛤蜊。',
+      '在捕蟹笼内放入蛤蜊诱饵桶时，可稳定产出蛤蜊。',
+    ],
+  },
+  'brewinandchewin:glittering_grenadine': {
+    status: 'found', source: 'craftengine',
+    lines: ['将水、发光浆果、荧石粉和荧光墨囊放入酒桶，在寒冷温度下发酵，即可获得闪耀果浆。'],
+  },
   'crabbersdelight:palm_log': {
     status: 'found', source: 'server',
     lines: ['海边会自然生成棕榈树；砍伐棕榈树获得棕榈木原木。'],
@@ -1173,6 +1260,16 @@ const acquisitionOverrides = {
     status: 'found', source: 'craftengine',
     lines: ['击杀驴或骡时掉落 1–3 个生驴肉（未着火）；若目标处于着火状态则掉落熟驴肉。掉落数量受抢夺附魔影响。'],
   },
+};
+const descriptionOverrides = {
+  'farmersdelight:tree_bark': [
+    '在砧板上用斧给原木或木头去皮时获得，可用于合成有机堆肥。',
+    '去皮后原木会变成对应的去皮原木；已支持的原木、木头和棕榈木原木都可以处理。',
+  ],
+  'farmersdelight:straw': [
+    '干燥的植物纤维，可用于合成绳子、草帽、榻榻米等物品。',
+    '用刀收割草类、小麦或稻穗可获得草秆；切配玉米、野生玉米或玉米棒时也会掉落草秆。',
+  ],
 };
 const headingPattern = /^(?:获取|获取方式|获取方法|获得方式|获取途径)$/;
 const stopPattern = /^(?:用途|历史|相关进度|相关料理|进度|放置|食用|相关配方|你知道吗|画廊)(?:$|[：:])/;
@@ -1231,7 +1328,7 @@ const fallbackDescription = (category) => ({
   equipment: '厨房加工设备或功能方块，放置并交互后使用。',
   building: '用于厨房收纳、陈设或建筑装饰的方块与摆件。',
   tool: '厨房或配套玩法使用的工具、装备与用品。',
-  other: '厨房主题玩法中的功能物品，具体用途见来源说明。',
+  other: '厨房主题玩法中的功能物品，具体用途见下方说明。',
 }[category] || '厨房与料理资料库收录的物品。');
 
 const items = canon.map((it) => {
@@ -1260,8 +1357,19 @@ const items = canon.map((it) => {
       '持有蟹钳时，主手或副手放置、破坏方块的触及半径提升 3 格。蟹钳可以像剪刀一样剪树叶、藤蔓和羊毛，每次使用消耗 1 点耐久，可获得耐久与经验修补附魔。',
     ];
   }
+  if (descriptionOverrides[it.id]) descriptionParts = [...descriptionOverrides[it.id]];
   const override = acquisitionOverrides[it.id];
-  const attachedRecipes = (recipesByOutput.get(it.id) || []).sort((a, b) => {
+  const seenRecipeSignatures = new Set();
+  const attachedRecipes = (recipesByOutput.get(it.id) || []).filter((recipe) => {
+    const signature = [
+      recipe.methodId, recipe.outputCount, recipe.tool?.name || '', recipe.container?.name || '',
+      ...recipe.ingredients.map((entry) => `${entry.name}×${entry.count}`).sort(),
+      JSON.stringify(recipe.pattern || []),
+    ].join('|');
+    if (seenRecipeSignatures.has(signature)) return false;
+    seenRecipeSignatures.add(signature);
+    return true;
+  }).sort((a, b) => {
     const order = ['crafting_shaped','crafting_shapeless','cooking_pot','wok','stockpot','steamer','cutting_board','kaleido_board','keg','teapot','grill','skewering','smelting','smoking','campfire','crab_trap','aging'];
     return (order.indexOf(a.methodId) + 1 || 99) - (order.indexOf(b.methodId) + 1 || 99) || a.id.localeCompare(b.id);
   });
@@ -1308,7 +1416,7 @@ const items = canon.map((it) => {
       const key = `${recipe.method}|${materials}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      acquisitionLines.push(`本服配置：${recipe.method}${materials ? `，需要 ${materials}` : ''}。`);
+      acquisitionLines.push(`${recipe.method}${materials ? `：需要 ${materials}` : ''}。`);
       if (acquisitionLines.length >= 4) break;
     }
     if (acquisitionLines.length) acquisitionSource = 'craftengine';
@@ -1327,8 +1435,8 @@ const items = canon.map((it) => {
     const stat = food.nutrition !== undefined ? `食用恢复 ${food.nutrition} 点饥饿值${food.saturation !== undefined ? `、${food.saturation} 点饱和度` : ''}` : '';
     if (effects.length) notes.push(`${stat ? stat + '；' : ''}食用后效果：${effectText.join('、')}。`);
   }
-  if (it.def.behavior?.type === 'block_item') notes.push('可放置为方块；放置、交互与破坏行为以本服 CraftEngine 配置为准。');
-  notes.push('配方优先采用 MC 百科资料；无合成表的物品展示已查到的获得方式；本服专属物品使用 CraftEngine 配置。实际以游戏内配方书与物品提示为准。');
+  if (it.def.behavior?.type === 'block_item') notes.push('可放置为方块；放置、交互与破坏行为以游戏内实际表现为准。');
+  notes.push('实际配方、材料与数值请以游戏内配方书和物品提示为准。');
   const iconFile = iconForItem(it);
   let icon = `/media/vanilla/java-farm.png`;
   if (iconFile) {

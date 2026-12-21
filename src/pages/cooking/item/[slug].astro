@@ -1,7 +1,6 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Icon from '../../../components/Icon.astro';
-import RecipeScene from '../../../components/RecipeScene.astro';
 import { cookingLibrary, link } from '../../../lib/site';
 import { relatedCookingItems, type CookingRef } from '../../../lib/cooking';
 
@@ -19,9 +18,6 @@ const libraryBack = `/topic/cooking/?cat=${item.category}&pack=${item.pack}`;
 const refLabel = (ref?: CookingRef) =>
   !ref ? '' : ref.options?.length ? ref.options.map((x) => x.name).join(' / ') : ref.name;
 const refCount = (ref: CookingRef) => ref.count > 1 ? ` × ${ref.count}` : '';
-const acquisitionSourceLabel = item.acquisitionSource === 'craftengine'
-  ? '本服 CraftEngine 配置'
-  : item.acquisitionSource === 'server' ? '本服当前设定' : 'MC 百科资料';
 const methodSummary = item.recipes.length
   ? [...new Set(item.recipes.map((recipe) => recipe.method))].slice(0, 3).join('、')
   : item.acquisitionStatus === 'none' ? '当前暂无获取方式'
@@ -60,19 +56,17 @@ const methodSummary = item.recipes.length
       <div class="dishSectionTitle"><h2>合成与制作</h2><span>02</span></div>
       {item.recipes.length > 0 ? (
         <>
-          <p class="dishSectionIntro">配方以 MC 百科资料为主，按制作方式排列；材料数量与步骤来自对应合成表，实际以游戏内配方书为准。</p>
+          <p class="dishSectionIntro">按制作方式列出所需材料、摆放与步骤；实际以游戏内配方书为准。</p>
           <div class="recipeList">
             {item.recipes.map((recipe) => {
               const columns = recipe.pattern?.reduce((max, row) => Math.max(max, row.length), 0) || 0;
               return (
-                <article class:list={['recipeCard', { referenceRecipe: recipe.source === 'mcmod' }]} id={`recipe-${recipe.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
+                <article class="recipeCard" id={`recipe-${recipe.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
                   <header class="recipeHead">
                     <span class="methodBadge">{recipe.method}</span>
-                    <div><h3>{item.name}{recipe.outputCount > 1 && ` × ${recipe.outputCount}`}</h3><p>{recipe.source === 'mcmod' ? 'MC 百科资料配方' : 'CraftEngine 配方记录'}</p></div>
+                    <div><h3>{item.name}{recipe.outputCount > 1 && ` × ${recipe.outputCount}`}</h3></div>
                     {recipe.temperature && <span class="recipeTemp">温度：{recipe.temperature}</span>}
                   </header>
-
-                  <RecipeScene recipe={recipe} item={item}/>
 
                   {recipe.pattern && recipe.pattern.length > 0 && columns > 0 && (
                     <div class="craftWrap">
@@ -123,18 +117,17 @@ const methodSummary = item.recipes.length
         </>
       ) : item.acquisitionStatus === 'none' ? (
         <div class="acquisitionCard acquisitionNone" id="acquisition">
-          <div class="acquisitionHead"><span class="methodBadge">暂无获取方式</span><div><h3>当前服务器暂无获取途径</h3><p>{acquisitionSourceLabel}</p></div></div>
+          <div class="acquisitionHead"><span class="methodBadge">暂无获取方式</span><div><h3>当前服务器暂无获取途径</h3></div></div>
           <p class="acquisitionNote">{item.acquisitionNote || '当前服务器暂无获取方式。'}</p>
         </div>
       ) : (
         <div class="acquisitionCard" id="acquisition">
-          <div class="acquisitionHead"><span class="methodBadge">获得方式</span><div><h3>如何获得 {item.name}</h3><p>{acquisitionSourceLabel}</p></div></div>
+          <div class="acquisitionHead"><span class="methodBadge">获得方式</span><div><h3>如何获得 {item.name}</h3></div></div>
           {item.acquisition.length > 0 ? (
             <ul class="acquisitionList">{item.acquisition.map((line) => <li>{line}</li>)}</ul>
           ) : (
             <p class="acquisitionPending">暂未查到稳定获取方式，已标记为待服主确认。</p>
           )}
-          {item.acquisitionSource === 'mcmod' && <p class="acquisitionSourceNote">来源：<a href={item.mcmodUrl} target="_blank" rel="noopener noreferrer">MC 百科物品资料 <Icon name="open" size={13}/></a></p>}
         </div>
       )}
      </section>
@@ -163,7 +156,6 @@ const methodSummary = item.recipes.length
       {item.effects.length > 0 && <div class="effectList">{item.effects.map((effect) => <span><b>{effect.name}</b>{effect.level && effect.level > 1 ? ` ${effect.level} 级` : ''}{effect.seconds ? ` · ${Math.round(effect.seconds)} 秒` : ''}{effect.chance != null ? ` · ${Math.round(effect.chance * 100)}% 概率` : ''}</span>)}</div>}
       <ul class="noteList">{item.notes.map((note) => <li>{note}</li>)}</ul>
       <div class="dishSources">
-        <a href={item.mcmodUrl} target="_blank" rel="noopener noreferrer">MC 百科资料 <Icon name="open" size={14}/></a>
         <a href={link(item.guideUrl)}>{item.packName}料理指南 <Icon name="arrow" size={14}/></a>
       </div>
      </section>
@@ -174,7 +166,7 @@ const methodSummary = item.recipes.length
      </nav>
     </div>
 
-    <aside class="dishSide" aria-label="物品速览与来源">
+    <aside class="dishSide" aria-label="物品速览与相关信息">
       <div class="factCard">
         <h2>物品速览</h2>
         <dl>
@@ -188,8 +180,8 @@ const methodSummary = item.recipes.length
         </dl>
       </div>
       <div class="sourceCard">
-        <h3>资料口径</h3>
-        <p>配方与获得方式优先参考 MC 百科资料；物品、数值与本服专属内容取自 CraftEngine 资源包。资料整理日期：{cookingLibrary.generatedAt}。</p>
+        <h3>使用提示</h3>
+        <p>配方、材料与数值请以游戏内配方书和物品提示为准。资料整理日期：{cookingLibrary.generatedAt}。</p>
         <a href={link('/wiki/commands/#cooking')}>游戏内 /cer 查配方 <Icon name="arrow" size={14}/></a>
         <a href={link(libraryBack)}>返回{libraryBack.includes('cat=') ? item.categoryLabel : '厨房与料理'}资料库 <Icon name="arrow" size={14}/></a>
       </div>

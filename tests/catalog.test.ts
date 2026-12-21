@@ -113,9 +113,17 @@ test('kitchen library is structured, illustrated and connected to global search'
     search(index, '酒桶 发酵').some((row) => row.url.startsWith('/cooking/item/brewinandchewin-')),
     'method should find recipe products',
   );
+  assert.ok(
+    search(index, '原木 去皮').some((row) => row.url === '/cooking/item/farmersdelight-tree-bark/'),
+    'acquisition method should remain searchable for tree bark',
+  );
+  assert.ok(
+    search(index, '玉米 草秆').some((row) => row.url === '/cooking/item/farmersdelight-straw/'),
+    'acquisition method should remain searchable for straw',
+  );
 });
 
-test('MC Encyclopedia recipes lead, and items without tables expose acquisition methods', () => {
+test('MC Encyclopedia recipes lead, and items without complete tables expose acquisition methods', () => {
   const items = catalog.cooking.items;
   const applePie = items.find((item) => item.id === 'farmersdelight:apple_pie')!;
   assert.equal(applePie.recipes.length, 1);
@@ -133,6 +141,18 @@ test('MC Encyclopedia recipes lead, and items without tables expose acquisition 
   assert.equal(beer.recipes[0].temperature, '常温');
   assert.equal(beer.acquisitionStatus, 'recipe');
   assert.ok(beer.acquisition.some((line) => /小麦/.test(line) && /常温/.test(line)));
+  assert.deepEqual(beer.recipes[0].ingredients.map((entry) => `${entry.name}×${entry.count}`), ['水×1', '小麦×1', '小麦种子×1', '棕色蘑菇×1']);
+  assert.match(beer.recipes[0].steps.join(' '), /倒入 水/);
+  assert.match(beer.recipes[0].steps.join(' '), /常温.*480 秒/);
+
+  const cocoaFudge = items.find((item) => item.id === 'brewinandchewin:cocoa_fudge')!;
+  assert.deepEqual(cocoaFudge.recipes[0].ingredients.map((entry) => `${entry.name}×${entry.count}`), ['牛奶×1', '糖×1', '可可豆×2']);
+  assert.match(cocoaFudge.recipes[0].steps.join(' '), /寒冷.*480 秒/);
+
+  const cakeSlice = items.find((item) => item.id === 'farmersdelight:cake_slice')!;
+  assert.deepEqual(cakeSlice.recipes[0].ingredients.map((entry) => entry.name), ['蛋糕']);
+  assert.equal(cakeSlice.recipes[0].tool?.name, '刀具');
+  assert.doesNotMatch(cakeSlice.recipes[0].steps[0], /刀具/);
 
   const crayfishClaw = items.find((item) => item.id === 'crabbersdelight:crab_claw')!;
   assert.equal(crayfishClaw.acquisitionStatus, 'none');
@@ -153,6 +173,14 @@ test('MC Encyclopedia recipes lead, and items without tables expose acquisition 
     assert.ok(item.acquisition.length > 0, id);
   }
   assert.match(items.find((x) => x.id === 'crabbersdelight:palm_sapling')!.acquisition.join(' '), /海边/);
+
+  for (const id of ['farmersdelight:tree_bark', 'farmersdelight:straw']) {
+    const item = items.find((x) => x.id === id)!;
+    assert.equal(item.recipes.length, 0, `${id} should use acquisition instead of partial recipe cards`);
+    assert.equal(item.acquisitionStatus, 'found', id);
+    assert.ok(item.acquisition.length > 0, id);
+  }
+  assert.match(items.find((x) => x.id === 'farmersdelight:tree_bark')!.acquisition.join(' '), /原木.*斧.*去皮/);
 });
 
 test('all displayed recipe fields are localized Chinese without raw tag strings', () => {
@@ -161,15 +189,15 @@ test('all displayed recipe fields are localized Chinese without raw tag strings'
       const refs = [...recipe.ingredients, recipe.tool, recipe.container, ...Object.values(recipe.patternIngredients || {})].filter(Boolean);
       const checkRef = (ref: any) => {
         if (ref.options?.length) return ref.options.forEach(checkRef);
-        assert.doesNotMatch(ref.name || '', /[A-Za-z#:]|（标签）/, `${item.id} / ${recipe.id}`);
+        assert.doesNotMatch(ref.name || '', /[A-Za-z#:]|（标签）|同类材料|专用材料|工作时间/, `${item.id} / ${recipe.id}`);
       };
       refs.forEach(checkRef);
-      for (const text of [...recipe.notes, ...recipe.steps]) {
-        assert.doesNotMatch(text, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b/i, item.id);
+      for (const text of [recipe.method, ...recipe.notes, ...recipe.steps]) {
+        assert.doesNotMatch(text, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b|MC\s*百科|CraftEngine|此配方来自|资料配方|本服配置|同类材料|专用材料/i, item.id);
       }
     }
-    for (const line of item.acquisition) {
-      assert.doesNotMatch(line, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b/i, item.id);
+    for (const line of [...item.acquisition, ...item.notes]) {
+      assert.doesNotMatch(line, /#?(?:forge|c|minecraft):|（标签）|\bmilk\b|MC\s*百科|CraftEngine|本服配置/i, item.id);
     }
   }
 });
