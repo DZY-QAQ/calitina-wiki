@@ -1,0 +1,2086 @@
+[
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 首页说明与快速导航",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/"
+    ],
+    "status": "verified",
+    "note": "按主页正文核对十个入口。首页承接导航，不复制腾讯文档工具栏、点赞和封面。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：Calitina卡莉蒂娜服务器介绍",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/about/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：一些比较重要的东西",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/account/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：服务器客户端",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/client/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：萌新必看",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/join/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：玩家组织",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/guilds/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：服务器指令",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/commands/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：服务器特殊机制",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/mechanics/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：付费相关",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/support/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：常见问题解答（FAQ）",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/wiki/faq/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "AqC2rDJCnKaR4VpdXK4dtX",
+    "location": "主页 · 快速导航：服务器特色内容",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/",
+      "/category/features/",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "首页按分类分流，所列终点不一定是首页直链。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 卷首寄语",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/"
+    ],
+    "status": "verified",
+    "note": "保留原文引语。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 服务器性质：开服、核心与生存模式",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#world"
+    ],
+    "status": "verified",
+    "note": "2026 年 3 月 15 日、Lophine、不换档、无周目。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 服务器性质：平台与适配版本",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#world",
+      "/wiki/faq/#versions"
+    ],
+    "status": "verified",
+    "note": "Java 1.7.10 起、支持离线，基岩版跨端同服。兼容范围与推荐版本分列。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 核心特色 1：长期生存",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#world",
+      "/wiki/join/#connect"
+    ],
+    "status": "verified",
+    "note": "保留长期建设的含义，未照搬地球大小、孤独倍数等宣传比喻。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 核心特色 2：免费游玩与公平竞争",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#principles",
+      "/wiki/support/",
+      "/wiki/rules/#recruitment"
+    ],
+    "status": "verified",
+    "note": "赞助不是游玩条件；招募限制与例外见法则。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 核心特色 2：公共决议与自由交易",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#principles",
+      "/wiki/rules/#vote",
+      "/wiki/rules/#trade"
+    ],
+    "status": "verified",
+    "note": "介绍页的「非当事人组织的玩家」容易误读；法则明确排除当事人所属组织的成员。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 核心特色 3：普通线路和极快线",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#principles",
+      "/wiki/support/#network"
+    ],
+    "status": "verified",
+    "note": "原文平均延迟 <50 ms，介绍写「低于 50 ms」。此页称极快线已开放，付费页和 FAQ 仍列计划，未据此承诺可购买。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 我们的团队",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#team"
+    ],
+    "status": "verified",
+    "note": "七项职责和成员名按原表保留。"
+  },
+  {
+    "sourceId": "6BUmzXXRQV0YWrwBhamCER",
+    "location": "Calitina卡莉蒂娜服务器介绍 · 如何加入：审核群与服务器 IP",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/about/#join",
+      "/wiki/join/",
+      "/wiki/join/#connect"
+    ],
+    "status": "verified",
+    "note": "群号 1093799569；IP 与规则从群里获取。群号来源为介绍页，不是萌新页。"
+  },
+  {
+    "sourceId": "O83q2abOvE8Er4g7DDXAMN",
+    "location": "一些比较重要的东西 · 父页：正版玩家必看",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/account/#premium"
+    ],
+    "status": "verified",
+    "note": "原页仅列子页，认证说明并入入服须知。"
+  },
+  {
+    "sourceId": "O83q2abOvE8Er4g7DDXAMN",
+    "location": "一些比较重要的东西 · 父页：假人",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/account/#before-play",
+      "/wiki/bots/#apply"
+    ],
+    "status": "verified",
+    "note": "由须知进入假人权限申请。"
+  },
+  {
+    "sourceId": "O83q2abOvE8Er4g7DDXAMN",
+    "location": "一些比较重要的东西 · 父页：服务器法则",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/account/#before-play",
+      "/wiki/rules/"
+    ],
+    "status": "verified",
+    "note": "由须知进入完整法则。"
+  },
+  {
+    "sourceId": "HOwWPpJXshlKALpuqk971H",
+    "location": "正版玩家必看 · 正版认证与后续免密登录",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/account/#premium",
+      "/wiki/commands/#account"
+    ],
+    "status": "verified",
+    "note": "/premium 限正版；首次绑定注册单列，认证不等同于首次注册。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 功能说明与全服名额",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/"
+    ],
+    "status": "verified",
+    "note": "代挂机以节省流量和带宽，全服共用 20 个名额。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、1 设定表：召唤、移除、列表、循环动作",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#bot-commands"
+    ],
+    "status": "verified",
+    "note": "保留 /bot 四种操作、动作启动与停止及可选间隔。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、1 设定表：背包、动作界面、模拟距离、幻翼与重启",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#settings"
+    ],
+    "status": "verified",
+    "note": "右键和潜行右键分开；10 区块、不引幻翼，重启时清空、重启后恢复。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、2 数量管理：少用与合并挂机点",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#limits",
+      "/wiki/bots/#allowed"
+    ],
+    "status": "verified",
+    "note": "保留抗卸载、玩家动作及低效刷石机等反例；同时列出确需玩家在线的情形。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、2 数量管理：用完即撤",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#limits",
+      "/wiki/bots/#allowed"
+    ],
+    "status": "verified",
+    "note": "达产、满仓、检修、下线即撤；另有离线用途，原文未界定时限。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、3 有效挂机：自检",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#production",
+      "/wiki/bots/#checklist"
+    ],
+    "status": "verified",
+    "note": "检查收集容量、供料、机器时序和动作参数。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、3 有效挂机：无效判定",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#idle"
+    ],
+    "status": "verified",
+    "note": "四种情况任一成立即直接移除，不另通知。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、4 允许：在线机器、临时验证与离线保区块",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#allowed"
+    ],
+    "status": "verified",
+    "note": "与下线即撤并列，未将短时许可扩大为长期占位。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、4 禁止：占位、刷数据、公共区、命名与干扰",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#prohibited"
+    ],
+    "status": "verified",
+    "note": "保留统计无效、ZZZ_ 后的命名限制及挂机点归属。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 一、5 违规处理",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#penalties"
+    ],
+    "status": "verified",
+    "note": "首次移除并提醒，多次暂停 7 天，恶意滥用封禁 /bot 权限并按总规处理。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 二、假人使用方法",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#player-commands"
+    ],
+    "status": "verified",
+    "note": "此处原文用 /player，设定表用 /bot；不推定为别名。"
+  },
+  {
+    "sourceId": "VvdiP8IBf9VyetGY8aOF3o",
+    "location": "假人 · 三、申请假人权限",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/bots/#apply"
+    ],
+    "status": "verified",
+    "note": "入群满 15 天且在线满 50 小时；保留问卷链接及提交后私信或群内联系管理的步骤。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 一、公平竞争法：招募限制与亲友例外",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#recruitment"
+    ],
+    "status": "verified",
+    "note": "核对多会籍声明、管理与审核员限制、抢人消息超过 50 条及亲友同意例外。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 二、自由贸易与反垄断法：交易与货币",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#trade",
+      "/wiki/join/#activities"
+    ],
+    "status": "verified",
+    "note": "可交易物品种类不限；倡导远古残骸，不是下界合金。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 二、自由贸易与反垄断法：垄断、鞘翅与定价",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#trade"
+    ],
+    "status": "verified",
+    "note": "禁止垄断不可再生资源；鞘翅每人持有量 ≤ 3 个，售价不得过高；活跃人数占比 ≥ 30% 的组织适用均价 ±50% 规则。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 三、强制公决：发起、有效表态与改判",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#vote"
+    ],
+    "status": "verified",
+    "note": "10 名以上提出异议，服主主持；排除当事人组织，改判须相反意见达有效表态者 2/3 以上。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 三、强制公决：提交模板",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#vote"
+    ],
+    "status": "verified",
+    "note": "保留从公决内容、当事人到改变条件、时间的完整字段。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 四、管理团队行为规范：生存管理",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#staff",
+      "/wiki/rules/#survival-staff"
+    ],
+    "status": "verified",
+    "note": "创造模式仅限补偿、插件无法补偿时的建筑投影或特批。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 四、管理团队行为规范：创造管理",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#creative-staff"
+    ],
+    "status": "verified",
+    "note": "保留测试和服主特批例外，以及违规直接踢出并拉黑。"
+  },
+  {
+    "sourceId": "r4eE41WTkpu0qMoGC45GOJ",
+    "location": "服务器法则 · 四、管理团队行为规范：服主制约",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/rules/#owner"
+    ],
+    "status": "verified",
+    "note": "不得交易物资或隶属组织。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 整合包可选与下载地址",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#download"
+    ],
+    "status": "verified",
+    "note": "重复地址合并一次；保留 Modrinth 原链接的 /moderation 后缀，不推断公开下载权限。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 封面图 1：客户端整合包",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#download"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/linkclient.webp；LinkClient 封面，放在下载说明后。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 整合包功能：优化、鼠标和生存辅助",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#mods"
+    ],
+    "status": "verified",
+    "note": "保留实体、方块、内存优化及 Ixeris 对高轮询率鼠标的作用。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 模组列表（折叠）：性能优化",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#mods"
+    ],
+    "status": "verified",
+    "note": "展开原文模组折叠列表核对 10 项。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 模组列表（折叠）：生存辅助",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#mods"
+    ],
+    "status": "verified",
+    "note": "展开原文模组折叠列表核对 13 项。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 模组列表（折叠）：视觉增强",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#mods"
+    ],
+    "status": "verified",
+    "note": "展开原文模组折叠列表核对 9 项。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 模组列表（折叠）：客户端杂项",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#mods"
+    ],
+    "status": "verified",
+    "note": "展开原文模组折叠列表核对 17 项。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 支持版本与维护状态",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#download"
+    ],
+    "status": "verified",
+    "note": "整合包 26.1.2 标为维护中，不替代 FAQ 的推荐入服版本。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 问答：PVP 手感",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#tips"
+    ],
+    "status": "verified",
+    "note": "保留 ImmediatelyFast 和 Gnetum 的 GUI 影响与移除建议。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 问答：辅助功能与作弊",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#tips"
+    ],
+    "status": "verified",
+    "note": "灵魂出窍等功能须先询问服主或管理员。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 问答：光影",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#tips"
+    ],
+    "status": "verified",
+    "note": "含 Iris，不附光影包；保留 shaderpacks 目录。"
+  },
+  {
+    "sourceId": "2Of9QF1oY5qszHfS3uQy1B",
+    "location": "服务器客户端 · 问答：追加模组",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/client/#tips"
+    ],
+    "status": "verified",
+    "note": "轻量包可自行添加，不保证全部兼容。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 新人入服四步",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#connect"
+    ],
+    "status": "verified",
+    "note": "查看验证码、群内发送、等待绑定成功再进服、注册并记住密码。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 新人指南：世界性质与两条路线",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#connect"
+    ],
+    "status": "verified",
+    "note": "按公会协作和独立发展分流。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 路线一：寻找公会与申请",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#join-guild",
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "从名录联系负责人或成员，再入公会群。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 路线一：资源、项目、求助与自由建家",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#join-guild"
+    ],
+    "status": "verified",
+    "note": "保留基地机器、共享物资、集体活动及遵守公会规定的条件。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 路线二：地狱顶层交通与出口",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#solo"
+    ],
+    "status": "verified",
+    "note": "从主城经冰道或珍珠炮远离已有基地，回到下层后穿门。原列表续号改为独立步骤。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 路线二：建家、机器与自建公会",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#solo",
+      "/wiki/redstone/",
+      "/wiki/guilds/#register"
+    ],
+    "status": "verified",
+    "note": "保留从零发展、大型机器规则和联系管理登记的入口。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 两条路线之外：活动、交易、探索与帮助新人",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#activities"
+    ],
+    "status": "verified",
+    "note": "保留建筑比赛、PVP、远古残骸和遗迹举例。"
+  },
+  {
+    "sourceId": "WjN7BJs4FBBCseV7aBJ1I5",
+    "location": "萌新必看 · 结语：聊天与求助",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/join/#activities"
+    ],
+    "status": "verified",
+    "note": "保留游戏聊天和 QQ 群联系管理、老玩家的建议。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 如何注册组织：新建介绍与招新公告",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#register"
+    ],
+    "status": "verified",
+    "note": "腾讯文档新建智能文档，招新公告可单独提交。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 如何注册组织 · 图 1：新建菜单",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#register"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/organization.png；腾讯文档选择智能文档的原截图。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 1：公平竞争法",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/",
+      "/wiki/rules/#recruitment"
+    ],
+    "status": "verified",
+    "note": "适用于全部组织和成员。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 2：创立报备与秘密组织",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#register"
+    ],
+    "status": "verified",
+    "note": "名称、创始人等交管理；未登记组织仍受保护。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 3：招募方式",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#recruitment"
+    ],
+    "status": "verified",
+    "note": "可内部邀请；公开招募信息须合规。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 4：基地坐标与恶意破坏",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#recruitment"
+    ],
+    "status": "verified",
+    "note": "可部分或完全不公开，偶然发现与恶意破坏分开处理。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 5：介绍模板、保存与修改",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#register"
+    ],
+    "status": "verified",
+    "note": "名称最多 15 个中文字，英文字母计半字；含标点正文最多 600 字。保留会长 ID、永久保存和修改方式。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 6：全服性活动",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#events"
+    ],
+    "status": "verified",
+    "note": "申请内容、时间、地点、奖励来源及审核宣传；未申请且引起纠纷或卡顿可中止并处罚。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 7：多会籍与归属纠纷",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#membership"
+    ],
+    "status": "verified",
+    "note": "分别记录接受、拒绝、未声明与已声明后争议的处理，保留玩家意愿原则。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 8：组织领地",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#territory"
+    ],
+    "status": "verified",
+    "note": "按实际建设、先到先得和自愿协商处理；无强制圈地，恶意贴近或围堵可仲裁。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 9：组织名义责任",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#responsibility"
+    ],
+    "status": "verified",
+    "note": "反复违规先警告，警告无效可责令解散或列入黑名单。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 基本规则 10：解散、继承与财产",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#dissolution"
+    ],
+    "status": "verified",
+    "note": "会长解散或缺任时成员投票；成员自行分配，管理不受理财产争议。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 已登记组织介绍区：示例公会",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#example"
+    ],
+    "status": "verified",
+    "note": "Alifmis、示例坐标、暂不招募及不接受多会籍均属示范，不列入真实名录。"
+  },
+  {
+    "sourceId": "ne49I13Z14tEKMQKSI1bsR",
+    "location": "玩家组织 · 玩家组织一览入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/guilds/#register",
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "实际名录拆至独立条目。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：末影公会招新文档",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "保留原腾讯文档外链，不复制外部文档正文。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：末影工会招新介绍",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations",
+      "/wiki/ender/"
+    ],
+    "status": "verified",
+    "note": "腾讯文档内嵌子页已单独迁移，与外部招新文档区分。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：莱茵生命",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "保留原腾讯文档外链，不复制外部文档正文。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：TEAMPES",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "保留原腾讯文档外链，不复制外部文档正文。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：涂山",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "保留原腾讯文档外链，不复制外部文档正文。"
+  },
+  {
+    "sourceId": "U1Rh7enm3lwqK7BEKBXrgq",
+    "location": "玩家组织一览 · 组织名录：夜猫窝 · 公会文档",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "保留原腾讯文档外链，不复制外部文档正文。"
+  },
+  {
+    "sourceId": "1Ol0tW3MpuSIpdJ3kRXuFm",
+    "location": "末影工会招新介绍 · 组织名称、会长与公会简介",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/ender/#base"
+    ],
+    "status": "verified",
+    "note": "按正文称末影公会，原页名作别名。Blackcatqaq、2025 年 4 月、(18112, -432) 及参观说明照录。"
+  },
+  {
+    "sourceId": "1Ol0tW3MpuSIpdJ3kRXuFm",
+    "location": "末影工会招新介绍 · 招募岗位：生电、建筑、后勤",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/ender/#roles"
+    ],
+    "status": "verified",
+    "note": "保留投影、推客入和机制要求，建筑独立设计优先，后勤在线须快速响应。"
+  },
+  {
+    "sourceId": "1Ol0tW3MpuSIpdJ3kRXuFm",
+    "location": "末影工会招新介绍 · 多会籍政策",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/ender/#roles"
+    ],
+    "status": "verified",
+    "note": "不接受多会籍。"
+  },
+  {
+    "sourceId": "1Ol0tW3MpuSIpdJ3kRXuFm",
+    "location": "末影工会招新介绍 · 末影公会招新文档外链",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/ender/#roles",
+      "/wiki/directory/#organizations"
+    ],
+    "status": "verified",
+    "note": "两处链接指向同一公会招新文档。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：账号与登录",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#account",
+      "/wiki/account/#premium"
+    ],
+    "status": "verified",
+    "note": "六条主指令及登录、改密别名；正版免密和邮箱找回条件保留。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：传送",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#home",
+      "/"
+    ],
+    "status": "verified",
+    "note": "六条主指令；家最多 2 个、允许中文、删除不可恢复，/back 不得当传送点。首页另列 /sethome、/home、/warp。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：头衔与称号",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#titles",
+      "/wiki/support/#titles"
+    ],
+    "status": "verified",
+    "note": "/plt 与 /plt open；后者须找服主 Alifmis 购买后使用。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：皮肤",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#skin"
+    ],
+    "status": "verified",
+    "note": "菜单、正版玩家名称、清除、网页上传与 URL 上传，保留别名和单图提示。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：Boss 条",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#tps"
+    ],
+    "status": "verified",
+    "note": "/tpsbar 查看当前区域 TPS、MSPT 和延迟。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：农夫乐事食物配方",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#cooking",
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "历史记录：/fd 查食物；/fd recipe 的来源另记在农夫乐事页。 服主已改用 /cer，见服务器指令 #cooking。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：全物品配方书",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#cooking",
+      "/wiki/farm/#cooking-pot",
+      "/wiki/farm/#skillet",
+      "/wiki/kaleido/#prep",
+      "/wiki/crab/#trap",
+      "/wiki/end/#tea-recipe",
+      "/wiki/corn/#kernels"
+    ],
+    "status": "verified",
+    "note": "历史记录：/ce item browser [自己的名称]；列出复用该指令模板的料理章节。 服主已改用 /cer，见服务器指令 #cooking。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：其他玩法与私聊",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#actions"
+    ],
+    "status": "verified",
+    "note": "十条指令，含动作恢复方式、坐姿开关、单件佩戴和管理员可见私聊的例外。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：签到",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#signin"
+    ],
+    "status": "verified",
+    "note": "入服自动触发，00:00 刷新；菜单、手动、排行参数及帮助。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · 游戏内指令：查熊插件",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#inspect",
+      "/"
+    ],
+    "status": "verified",
+    "note": "/co i 左右键含义、再次关闭、开启时禁止放置或使用方块。首页另列 /co i。"
+  },
+  {
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "location": "服务器指令 · QQ群内指令：玩家信息与签到",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/commands/#qq"
+    ],
+    "status": "verified",
+    "note": "五项群指令：list 或喵喵、我的绑定、看看你的加对象、我的信息、同步签到。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 与原版的差异：说明与反馈",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/"
+    ],
+    "status": "verified",
+    "note": "说明稳定性、性能和平衡目的，保留向管理反馈的方式。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、1 TNT 复制限制",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#tnt",
+      "/wiki/redstone/#tnt"
+    ],
+    "status": "verified",
+    "note": "50,000 个并发；保留延迟、机器或服务器故障风险。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、2 末影人搬运",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#blocks"
+    ],
+    "status": "verified",
+    "note": "仅西瓜和南瓜。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、3 末影龙不破坏方块",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#blocks"
+    ],
+    "status": "verified",
+    "note": "涵盖飞行、冲撞、黑曜石和末地水晶底座。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、4 经验球",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#experience"
+    ],
+    "status": "verified",
+    "note": "立即吸收与自动合并，总经验值不变。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、5 末影龙掉落表",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#dragon",
+      "/wiki/mechanics/#drops"
+    ],
+    "status": "verified",
+    "note": "鞘翅 25%、龙蛋 10%，独立判定可同时掉落；未掉落仍有经验。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、6 龙蛋进入返回传送门",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#dragon-egg"
+    ],
+    "status": "verified",
+    "note": "删除下落方块实体，不含物品实体；保留勿点击和不补偿警告。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、7 村民与猪灵优化",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#mob-ai"
+    ],
+    "status": "verified",
+    "note": "村民被困触发，优化后接管村民交易并缩短冷却。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、7 保留村民 AI 的命名",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#keep-ai"
+    ],
+    "status": "verified",
+    "note": "刷铁机示例与七个名字按原大小写保留。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 一、7 不优化的三种情形",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#ai-exceptions"
+    ],
+    "status": "verified",
+    "note": "有床仅村民，受伤两者，交易仅猪灵。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 二、1 合成修改：特色内容指引",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#crafting",
+      "/category/features/"
+    ],
+    "status": "verified",
+    "note": "提供指南特色总览与查配方指令入口，不生成暂缓图册的链接。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 二、2 袭击机制",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#raids"
+    ],
+    "status": "verified",
+    "note": "/legacyraid on 为旧版，off 为默认原版。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 二、3 探险与战利品箱",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#loot"
+    ],
+    "status": "verified",
+    "note": "按 loot 名称识别独立战利品；已探索容器不转换，保留勿破坏提醒。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 二、4 地图画、成书与锻造模板",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#copy-lock"
+    ],
+    "status": "verified",
+    "note": "手持执行 /anticlonetool lock，仅锁定者可解锁。"
+  },
+  {
+    "sourceId": "RTajDKcWbDQvZlMqSKSkvD",
+    "location": "服务器特殊机制 · 页末：红石相关",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/mechanics/#tnt",
+      "/wiki/redstone/"
+    ],
+    "status": "verified",
+    "note": "入口移至 TNT 章节。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 原版机制与建造规范概述",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/",
+      "/wiki/redstone/#restrictions"
+    ],
+    "status": "verified",
+    "note": "区分禁止建造和使用前报备。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 1.1 边境刷怪塔",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#border-farms"
+    ],
+    "status": "verified",
+    "note": "保留边境传输定义、拆除及视情节处罚。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 1.2 卡服机",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#lag-machines"
+    ],
+    "status": "verified",
+    "note": "以制造卡顿为目的即禁止，建造者面临封禁。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 1.3 更新跳略器",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#update-skipping"
+    ],
+    "status": "verified",
+    "note": "原文列在禁建项下，又列报备用途。保留单个门及地狱 y0 猪人原句，未自行放宽。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 2.1 TNT 并发、故障与其他红石特性",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#tnt"
+    ],
+    "status": "verified",
+    "note": "同时存在的复制 TNT 实体最多 50,000 个；保留复制中断、活塞和 BUD 说明。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 2.1 提额申请",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#quota"
+    ],
+    "status": "verified",
+    "note": "先评估减量，确有需求说明用途和数量，管理在稳定前提下酌定。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 2.2 掉落物管理",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#items"
+    ],
+    "status": "verified",
+    "note": "防止堆积；数百个是负载提示，并非新上限。保留三种销毁方式。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 2.3 高频或高产机器前置咨询",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#consultation"
+    ],
+    "status": "verified",
+    "note": "五类风险含 TPS 持续低于 20，咨询是为了优化，不等于禁建。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 2.4 管理团队拆除权",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#removal"
+    ],
+    "status": "verified",
+    "note": "保留严重影响、先沟通优化、无效或持续破坏时可直接处理的条件。"
+  },
+  {
+    "sourceId": "TsynRyiQ28aZ76ylSfCro5",
+    "location": "红石相关 · 额外建议、投诉与咨询渠道",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/redstone/#maintenance"
+    ],
+    "status": "verified",
+    "note": "选址、版本变化后的检查停机、沟通迁移及群内咨询。"
+  },
+  {
+    "sourceId": "GzFJHYLLTLXyBYeU1IXiE8",
+    "location": "付费相关 · 增值服务与头衔购买",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/support/",
+      "/wiki/support/#titles"
+    ],
+    "status": "verified",
+    "note": "QQ 私信群主并提供游戏 ID；文字、价格与效果由 FAQ 补充。"
+  },
+  {
+    "sourceId": "GzFJHYLLTLXyBYeU1IXiE8",
+    "location": "付费相关 · 未来计划：快线购买通道",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/support/#network"
+    ],
+    "status": "verified",
+    "note": "低延迟专线，价格未定、另行公告；与介绍页开放说法有别。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 1：版本、手机与离线模式",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#versions",
+      "/wiki/about/#world"
+    ],
+    "status": "verified",
+    "note": "Java 26.2、基岩版 26.33 为推荐值；保留跨版本特性限制。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 2：独自发展与无人区",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#solo"
+    ],
+    "status": "verified",
+    "note": "黑曜石和打火石、Y=127 左右、冰道或珍珠炮、建门返回。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 3：红石机制、上限与禁令",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#redstone",
+      "/wiki/redstone/#tnt",
+      "/wiki/redstone/#quota"
+    ],
+    "status": "verified",
+    "note": "保留 50,000 个、提高限额的前提、原版特性例子及卡服机、收集和咨询提醒。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 4：彩色或渐变头衔",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#titles",
+      "/wiki/support/#titles"
+    ],
+    "status": "verified",
+    "note": "单人 30 元，两人共 50 元各一个；聊天栏展示，不影响平衡。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 4：自助插件和低延迟快线",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#titles",
+      "/wiki/support/#titles",
+      "/wiki/support/#network"
+    ],
+    "status": "verified",
+    "note": "两者列为后续计划，快线价格待定。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 5：成立组织与活动申请",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#guilds",
+      "/wiki/guilds/#register",
+      "/wiki/guilds/#events"
+    ],
+    "status": "verified",
+    "note": "名称和介绍限字、多会籍、非公开选项、调解保护、活动提前申请。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 问题 6：紫黑块",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#missing-textures",
+      "/wiki/farm/#skillet",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "客户端无需添加模组，仍需自行加载资源包。"
+  },
+  {
+    "sourceId": "o0trDWE0JjykdNBueSHZ3Z",
+    "location": "常见问题解答（FAQ） · 还有更多问题：五篇文档与群内求助",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/faq/#more-help",
+      "/wiki/mechanics/",
+      "/wiki/support/",
+      "/wiki/join/",
+      "/wiki/redstone/",
+      "/wiki/guilds/"
+    ],
+    "status": "verified",
+    "note": "保留原五个入口及 QQ 群联系管理员的方式。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 特色玩法一览与分流",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "已按特色总览正文核对。特色分类承接总览，料理另设专题。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 农夫乐事：耕作、料理与附属内容",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/topic/cooking/",
+      "/wiki/farm/#crops",
+      "/wiki/farm/#skillet",
+      "/wiki/end/",
+      "/wiki/brew/",
+      "/wiki/crab/"
+    ],
+    "status": "verified",
+    "note": "原页预告蟹农，按服主确认改为已添加；装箱乐事保留在农夫条目。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 农夫乐事入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/topic/cooking/",
+      "/wiki/farm/"
+    ],
+    "status": "verified",
+    "note": "七篇料理按专题组织；专题扩写不另计腾讯来源。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 新增物品配方简介及入口的处理",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/"
+    ],
+    "status": "verified",
+    "note": "仅记录原栏目位置。工作台、切石机合成说明及入口随三页暂缓，分类页不展示该项。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 必杀核心：玩法简介",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/wiki/core/#ancient",
+      "/wiki/core/#resonance",
+      "/wiki/core/#fatal",
+      "/wiki/core/#weapon"
+    ],
+    "status": "verified",
+    "note": "音波、共鸣材料、无视不死图腾效果与合成步骤分章。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 必杀核心入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/wiki/core/"
+    ],
+    "status": "verified",
+    "note": "分类进入独立条目。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 隐形盔甲：玩法简介",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/wiki/armor/#pickaxe",
+      "/wiki/armor/#beacon",
+      "/wiki/armor/#anvil"
+    ],
+    "status": "verified",
+    "note": "强化镐、隐形之石、50% 淬炼及保留附魔的效果分章。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 隐形盔甲入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/wiki/armor/"
+    ],
+    "status": "verified",
+    "note": "分类进入独立条目。"
+  },
+  {
+    "sourceId": "iVvQBWMdD2856PDg9xbZi1",
+    "location": "服务器特色内容 · 冒险数据包入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/category/features/",
+      "/wiki/adventure/#dnt"
+    ],
+    "status": "verified",
+    "note": "原总览只有入口，攻略出处见子页。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 玩法介绍：作物、厨具与料理",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/",
+      "/wiki/farm/#crops",
+      "/wiki/farm/#cutting-board",
+      "/wiki/farm/#cooking-pot",
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "按种植、切配、炖煮和煎制展开；牛奶、甜菜根、蘑菇等举例保留，盛宴宣传未单列。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 未来规划：村民种植与交易",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#crops",
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "两项均为后续计划，区别于已添加的料理玩法。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 与模组的区别：厨具内查配方",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#cooking-pot",
+      "/wiki/farm/#skillet",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "带界面的厨具可直接查配方；厨锅按炖锅处理。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 温馨提示：查询全部配方",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet",
+      "/wiki/farm/#cooking-pot",
+      "/wiki/commands/#cooking",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "历史记录：保留 /ce item browser <name>，名称参数指自己的游戏名。 服主已改用 /cer，见服务器指令 #cooking。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 温馨提示：食材配方表",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#cooking-pot",
+      "/wiki/commands/#cooking",
+      "/wiki/brew/#beer",
+      "/wiki/end/#tea-recipe",
+      "/wiki/corn/#kernels",
+      "/wiki/bbq/#skewers",
+      "/topic/cooking/"
+    ],
+    "status": "verified",
+    "note": "历史记录：/fd recipe 的出处及其他复用章节，不与 /fd 混用。 服主已改用 /cer，见服务器指令 #cooking。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 致谢与反馈建议（两处）",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "合并重复文字，保留群内 @管理员 和私信管理；不重复祝词。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 农夫乐事：MC 百科外链",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "原模组参考 2820，非本服配方承诺。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 1：末地乐事",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet",
+      "/wiki/end/#egg"
+    ],
+    "status": "verified",
+    "note": "已添加；香煎龙蛋数值下调，未公布具体数值。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 末地乐事：MC 百科外链",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "原模组参考 6298，集中保留在附属玩法段。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 · 图 1：末地乐事",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/farm-1.webp；末地乐事横幅，按原顺序排列。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 2：饮酒作乐",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet",
+      "/wiki/brew/"
+    ],
+    "status": "verified",
+    "note": "已添加；酒桶、发酵与奶酪细节为独立教程。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 饮酒作乐：MC 百科外链",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "原模组参考 6829，集中保留在附属玩法段。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 · 图 2：饮酒作乐",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/farm-3.webp；饮酒作乐横幅，按原顺序排列。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 3：装箱乐事",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "保留装箱查询说明，不虚构独立页面。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 装箱乐事：MC 百科外链",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "原模组参考 13206，集中保留在附属玩法段。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 附属模组 · 图 3：装箱乐事",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/farm-5.webp；装箱乐事横幅，按原顺序排列。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 即将更新 1：蟹农乐事",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet",
+      "/wiki/crab/"
+    ],
+    "status": "verified",
+    "note": "旧预告按服主确认改为已添加。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 即将更新 · 图 4：蟹农乐事",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet"
+    ],
+    "status": "verified",
+    "note": "public/media/guide/farm-7.webp；原预告横幅，随已添加说明保留在第四位。"
+  },
+  {
+    "sourceId": "tcIgOtxlNdcyY2MHyl4GQM",
+    "location": "农夫乐事 · 即将更新 2：烧烤乐事",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/farm/#skillet",
+      "/wiki/bbq/"
+    ],
+    "status": "verified",
+    "note": "旧预告按服主确认改为已添加；原文无第五张横幅。"
+  },
+  {
+    "sourceId": "3zpeOlG4KInJnyU0SvPwCF",
+    "location": "新增物品配方 · 总览与子页导航",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [],
+    "status": "deferred",
+    "note": "服主指定首期暂缓，不进导航、索引或发布目录；未作正文与图册验收。"
+  },
+  {
+    "sourceId": "rypyaI0X8tiNBqlzKABeqy",
+    "location": "工作台配方 · 配方图册与图注",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [],
+    "status": "deferred",
+    "note": "服主指定首期暂缓，不进导航、索引或发布目录；未作正文与图册验收。"
+  },
+  {
+    "sourceId": "Op1lFRG3j4PjDxMSc42BZ5",
+    "location": "切石机配方 · 配方图册与图注",
+    "kind": "image",
+    "checkedAt": "2026-12-20",
+    "targets": [],
+    "status": "deferred",
+    "note": "服主指定首期暂缓，不进导航、索引或发布目录；未作正文与图册验收。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 新增内容：核心与武器流程图",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#ancient",
+      "/wiki/core/#resonance",
+      "/wiki/core/#fatal",
+      "/wiki/core/#weapon"
+    ],
+    "status": "verified",
+    "note": "原图为字符流程，拆为四章；去掉代码行号，非缺失图片。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 远古核心：掉落与音波",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#ancient"
+    ],
+    "status": "verified",
+    "note": "监守者由玩家最后一击，掉率 5%，每人每两周最多一个；原版伤害的 60%，100 次。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 共鸣龙蛋",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#resonance"
+    ],
+    "status": "verified",
+    "note": "须音波完成最后一击；末影龙 30%，位置 (0.5, 65, 0.5)，不同于普通龙蛋。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 共鸣下界之星",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#resonance"
+    ],
+    "status": "verified",
+    "note": "须音波完成最后一击；凋灵 30%。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 必杀核心：合成图与独立使用",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#fatal"
+    ],
+    "status": "verified",
+    "note": "文字还原 3×3 工作台或合成器布局，中心核心任意耐久；红色音波无视图腾，5 次。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 必杀武器：铁砧、支持武器与耐久",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#weapon"
+    ],
+    "status": "verified",
+    "note": "10 级经验；按支持列表列四类武器，近战效果、重锤加成、剩余次数提示与耗尽碎裂均保留。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 温馨提示：耐久、掉率与重置",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#ancient",
+      "/wiki/core/#resonance"
+    ],
+    "status": "verified",
+    "note": "复述并入相应步骤；每两周的掉落限制与管理暂定半个月重置分别保留。"
+  },
+  {
+    "sourceId": "i5e2buSNf8bL0ApXFGwtEn",
+    "location": "必杀核心 · 结语与反馈",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/core/#weapon"
+    ],
+    "status": "verified",
+    "note": "保留 QQ 群及私信反馈，省略致谢祝词。"
+  },
+  {
+    "sourceId": "2WqgqqXQWoIlIV6F0dfLxF",
+    "location": "隐形盔甲 · 特殊的强化镐与使用提醒",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/armor/#pickaxe"
+    ],
+    "status": "verified",
+    "note": "高级宝库低概率获得，仅 1 点耐久，可用一次。"
+  },
+  {
+    "sourceId": "2WqgqqXQWoIlIV6F0dfLxF",
+    "location": "隐形盔甲 · 隐形之石：挖掘强化深板岩",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/armor/#pickaxe"
+    ],
+    "status": "verified",
+    "note": "原文重复编号 1，按操作先后合并；先获得未淬炼的石头。"
+  },
+  {
+    "sourceId": "2WqgqqXQWoIlIV6F0dfLxF",
+    "location": "隐形盔甲 · 信标淬炼",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/armor/#beacon"
+    ],
+    "status": "verified",
+    "note": "向已激活信标投掷，成功率 50%，失败石头消失。"
+  },
+  {
+    "sourceId": "2WqgqqXQWoIlIV6F0dfLxF",
+    "location": "隐形盔甲 · 铁砧融合：盔甲模型与附魔",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/armor/#anvil",
+      "/wiki/armor/"
+    ],
+    "status": "verified",
+    "note": "四种部位均可，模型隐藏、附魔保留；附魔举例列在摘要。"
+  },
+  {
+    "sourceId": "2WqgqqXQWoIlIV6F0dfLxF",
+    "location": "隐形盔甲 · 反馈建议",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/armor/#anvil"
+    ],
+    "status": "verified",
+    "note": "保留 QQ 群及私信管理渠道。"
+  },
+  {
+    "sourceId": "lY16HcxNZS79nkhqyzF4n9",
+    "location": "冒险数据包 · DNT 探索攻略原文入口",
+    "kind": "navigation",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/adventure/#dnt"
+    ],
+    "status": "verified",
+    "note": "原页仅提供外部攻略链接与署名，保留原地址，不代写外部攻略。"
+  },
+  {
+    "sourceId": "lY16HcxNZS79nkhqyzF4n9",
+    "location": "冒险数据包 · 攻略提供者",
+    "kind": "text",
+    "checkedAt": "2026-12-20",
+    "targets": [
+      "/wiki/adventure/#dnt"
+    ],
+    "status": "verified",
+    "note": "按原文署名「无名」；战利品箱是站内延伸阅读。"
+  }
+]
+

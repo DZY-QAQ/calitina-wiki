@@ -1,0 +1,429 @@
+[
+  {
+    "id": "kaleido",
+    "title": "森罗厨房",
+    "english": "Kaleidoscope Cookery",
+    "intro": "想炒一盘鱼，还是炖一锅番茄牛腩汤？先选厨具，再备好食材和盛具。",
+    "sections": [
+      {
+        "title": "备菜：砧板与石磨",
+        "paragraphs": [
+          "森罗厨房也叫「森罗物语：厨房」。先在配方书里查成品，再查每种原料。配方要的是切好的食材，就先找砧板；要的是磨好的原料，则要用石磨。",
+          "砧板上放好食材后，手持菜刀按配方要求切够刀数。石磨按转动的圈数加工，既可以自己推，也可以让生物拉磨。不同原料需要的刀数和圈数并不相同。"
+        ],
+        "tip": "森罗的砧板和农夫乐事的切菜板分属两套配方。工具没反应时，先看食谱标的是哪一种。"
+      },
+      {
+        "title": "用炒锅做红烧鱼",
+        "paragraphs": [
+          "插件文档用红烧鱼示范如何搭配食材：鳕鱼与红辣椒的理想比例是 6∶1，用碗盛出。这是示例配比，不是本服固定用量。"
+        ],
+        "steps": [
+          "查红烧鱼的食谱，确认鱼的品种、调料、翻炒次数和盛具。先把锅铲和空碗放到快捷栏。",
+          "准备好炉灶和炒锅，点火、倒油，再放入食材。按这道菜要求的次数用锅铲翻炒。",
+          "达到要求后及时盛出。若做出了别的菜，核对食材比例；如果烧糊了，下次先备好盛具再开火。"
+        ]
+      },
+      {
+        "title": "高汤锅与蒸笼",
+        "paragraphs": [
+          "炖汤时先加汤底，再投料、盖盖炖煮。以插件文档的番茄牛腩汤为例，汤底是水，牛肉和番茄的理想比例为 3∶4。若汤锅不认配方，先核对汤底，再确认是哪一种番茄。",
+          "蒸笼适合一次做几份。把需要蒸制的食物分开放入各槽，按各自的时间取出。蒸笼可以叠放，后加的食物要单独计时。"
+        ]
+      },
+      {
+        "title": "泡茶、摆盘与收纳",
+        "paragraphs": [
+          "用茶壶时，先查所需液体和茶料，煮好后再倒入茶杯。能摆上桌的菜品要留够空间，例如插件文档中的红烧排骨占两格宽。",
+          "厨房常用的油可以存放在搪瓷盆里，其他厨具收进厨具架。找不到某种器具时，先用本服配方书查它的名称和做法。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "森罗物语：厨房插件 · 厨具与操作",
+        "url": "https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/blob/648f69025a1defce3d4754917691a565af6c1a67/README.zh-CN.md"
+      },
+      {
+        "name": "插件文档 · 示例菜谱、配比与摆盘",
+        "url": "https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/blob/648f69025a1defce3d4754917691a565af6c1a67/docs/CONFIGURATION.zh-CN.md"
+      }
+    ],
+    "description": "炒锅翻炒、高汤锅炖煮、蒸笼与茶壶",
+    "scope": "森罗厨房插件玩法参考"
+  },
+  {
+    "id": "farm",
+    "title": "农夫乐事",
+    "english": "Farmer’s Delight",
+    "intro": "从采集野生作物到切配、煎制和炖煮，先做一块切菜板，再搭一个能煮汤的灶台。",
+    "sections": [
+      {
+        "title": "种番茄、洋葱和水稻",
+        "paragraphs": [
+          "先留一块有光照的耕地，再找一处水边。番茄、卷心菜用种子种，洋葱可以直接种下。番茄成熟后右键采收，留着植株就能再收一茬。",
+          "稻米适合种在浸水或紧邻水的泥土、草方块上。等上半截结出成熟稻穗，用小刀收割。拿到的是稻穗时，可以在切菜板上处理成稻米和稻草。"
+        ],
+        "tip": "本服指南把村民种植和村民交易列为后续计划。开荒时先靠自己留种，不必等村民出售。"
+      },
+      {
+        "title": "切菜板怎么用",
+        "paragraphs": [
+          "插件默认配方占两行，两行都从左到右放木棍、木板、木板。做一块切菜板共用 2 根木棍、4 块木板。"
+        ],
+        "steps": [
+          "手持食材，右键空切菜板放上一份。",
+          "换成配方指定的工具再右键，收起从板上弹出的材料。切肉和鱼通常用小刀，有些配方要用斧或剪刀。",
+          "放错食材时，空手右键取回。提示工具错误就换工具，提示没有配方则重新查原料。"
+        ]
+      },
+      {
+        "title": "炖锅合成与煮汤",
+        "paragraphs": [
+          "下图是插件默认的炖锅（厨锅）合成方式。用的是红砖物品，不是红砖块。合成后工作台会留下空桶。"
+        ],
+        "grid": true,
+        "steps": [
+          "把炖锅架在点燃的炉灶或营火正上方，右键打开锅。本服可以直接在带界面的厨具里查配方。",
+          "查蔬菜汤或炖牛肉，按配方把食材放进六个食材格，别把用来盛汤的碗放进去。",
+          "等锅里出现成品，把空碗放进容器格，从产出格取走。也可以手持空碗右键炖锅盛汤。"
+        ],
+        "tip": "进度不动，检查锅底的火和多余食材。已经煮好却拿不出来，先查容器格。"
+      },
+      {
+        "title": "煎锅与日常备餐",
+        "paragraphs": [
+          "想快速煎熟能在营火上烤的生食，手持煎锅潜行右键，把锅放在热源上。再拿着食材右键下锅，同种食物可以连续加入，煎好后会逐份弹出来。",
+          "出门可以带三明治，在基地则可以用甜菜根、牛奶和蘑菇尝试沙拉、炖菜或甜点。本服还收录了装箱乐事，批量收获后可在配方书里查询装箱方式。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Calitina 游玩指南 · 农夫乐事",
+        "url": "https://docs.qq.com/aio/DWnB0dkF5SnJjRG1s?p=tcIgOtxlNdcyY2MHyl4GQM"
+      },
+      {
+        "name": "插件指南 · 作物",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/crops.md"
+      },
+      {
+        "name": "插件指南 · 切菜板",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cutting-board.md"
+      },
+      {
+        "name": "插件指南 · 炖锅",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cooking-pot.md"
+      },
+      {
+        "name": "插件指南 · 煎锅",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/skillet.md"
+      },
+      {
+        "name": "插件指南 · 食物与宴席",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/food.md"
+      }
+    ],
+    "description": "种植、切菜板、炖锅合成与煎锅",
+    "scope": "农夫乐事插件玩法参考"
+  },
+  {
+    "id": "brew",
+    "title": "饮酒作乐",
+    "english": "Brewin' And Chewin'",
+    "intro": "用小麦酿第一桶啤酒，学会看酒桶的液量和温度，再试试用不同温度制作奶酪。",
+    "sections": [
+      {
+        "title": "啤酒发酵：原料与温度",
+        "paragraphs": [
+          "先用 /fd recipe 查啤酒的发酵配方。除了要放进酒桶的几样食材，还要看清用什么液体、加多少、保持什么温度。下面以插件默认配方为例，若本服配方不同，按游戏里显示的要求准备。"
+        ],
+        "steps": [
+          "清空酒桶的原料槽，放入小麦、小麦种子和棕色蘑菇各一份。收小麦时记得留一粒种子，别全种回田里。",
+          "往酒桶里倒入一桶水，或者用水瓶分四次加水，总共需要 1000 mB。",
+          "让酒桶保持正常温度。默认发酵要 9600 游戏刻，服务器每秒运行 20 刻时约需八分钟。"
+        ]
+      },
+      {
+        "title": "原料齐了，为什么还没开始？",
+        "paragraphs": [
+          "先看桶里的水量。只加一瓶水时，桶里有水，却只有 250 mB，还差三瓶。如果是从酒桶打开配方书来填料，原料放齐后仍能再点填充来补水，不必把食材拿出来重放。",
+          "水够了再看原料槽里有没有上次留下的杂物，最后对照配方检查温度。啤酒需要正常温度，别照着奶酪的做法给它加热。"
+        ]
+      },
+      {
+        "title": "发酵完怎么取酒",
+        "paragraphs": [
+          "先看酒桶的产出槽，已有成品就直接取走。若酒还在桶里，查对应的倾倒配方，手持指定容器右键酒桶接酒。接不到酒时，先核对容器，别急着再加一轮原料。"
+        ]
+      },
+      {
+        "title": "换个温度做奶酪",
+        "paragraphs": [
+          "配方书里有两种奶酪的熟成说明。按插件默认设置，淡黄奶酪需要温暖（warm），猩红奶酪需要高温（hot）。按对应配方发酵出奶酪液，再照说明倒出、熟成。想分给朋友吃，一整个奶酪可以切成四块，凑齐四块又能拼回一个。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "插件附属指南：啤酒与发酵",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/addon-guide/README.zh-cn.md#bac-啤酒与发酵"
+      },
+      {
+        "name": "插件附属指南：酒桶与奶酪熟成",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/addon-guide/README.md#brewin-and-chewin-bac"
+      },
+      {
+        "name": "插件配方书：发酵与倾倒配方",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/api-docs/zh-cn/recipe-type.md#switchtarget"
+      },
+      {
+        "name": "插件事件说明：从酒桶取出成品与接酒",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/api-docs/zh-cn/events.md#farmersdelightproduceevent"
+      }
+    ],
+    "description": "酒桶发酵、温度与奶酪熟成",
+    "scope": "农夫乐事插件玩法参考"
+  },
+  {
+    "id": "crab",
+    "title": "蟹农乐事",
+    "english": "Crabber's Delight",
+    "intro": "在常去的水边放一只捕蟹笼，用蚯蚓箱养饵，再接上漏斗收渔获。",
+    "sections": [
+      {
+        "title": "准备捕蟹笼和饵料",
+        "paragraphs": [
+          "输入 /ce item browser [自己的名称] 打开配方书，把方括号和里面的文字换成你的游戏名。查到捕蟹笼的做法后，先做一只试试。"
+        ],
+        "steps": [
+          "选一处你常在附近种田或钓鱼的水域，把笼子放进水里。捕蟹笼要检查周围有没有水，别把它搁在干燥的码头上。",
+          "翻看捕蟹笼的说明卡，按饵料查看可能捕到的东西。如果卡上列有鳕鱼，就放一条到饵料槽里，在附近钓会儿鱼再回来看。"
+        ],
+        "tip": "按插件默认规则，空着饵料槽也能捕捞。放了饵就会消耗，想捞到特定的东西，先看它列在哪种饵料下面。"
+      },
+      {
+        "title": "为什么笼子还是空的？",
+        "paragraphs": [
+          "捕蟹笼所在的区块一旦卸载，捕捞就会暂停，回来也不会补算离开期间的收获。先在笼子旁待一阵，确认周围有水，再考虑换位置。",
+          "只有服务器指定的水域生物群系才有双倍进度。即使两处都能下笼，捕捞速度也可能不同。进度加快并不代表每次能捞到两份。"
+        ]
+      },
+      {
+        "title": "用蚯蚓箱备饵",
+        "paragraphs": [
+          "收完庄稼，先查蚯蚓箱的说明卡，挑一种箱子接受的种子，投一份进去养蚯蚓。等箱里有了蚯蚓，取出来按捕蟹笼的饵料说明使用。箱子不收材料时，先核对种类，别把整箱余粮都倒进去。"
+        ]
+      },
+      {
+        "title": "让漏斗帮忙收货",
+        "paragraphs": [
+          "在捕蟹笼上方装一个朝下的漏斗补饵，下方再放一个漏斗接到箱子里收渔获。蚯蚓箱也能这样上进下出。漏斗不动时，检查出口方向、收货箱的空位，以及附近有没有红石信号锁住漏斗。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "插件附属指南：捕蟹笼、饵料与蚯蚓箱",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/addon-guide/README.md#crabbers-delight-cd"
+      },
+      {
+        "name": "插件工作站说明：种子、鳕鱼诱饵与水域条件",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/api-docs/zh-cn/debug-tools.md"
+      },
+      {
+        "name": "插件配置指南：蟹笼和蚯蚓箱的漏斗方向",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/server-guide/zh-cn/first-config.md"
+      }
+    ],
+    "description": "捕蟹笼、蚯蚓箱与自动收获",
+    "scope": "农夫乐事插件玩法参考"
+  },
+  {
+    "id": "end",
+    "title": "末地乐事",
+    "english": "End's Delight",
+    "intro": "探索末地城前，可以备一份紫颂花茶应付飘浮，再把吃了会传送的料理和日常口粮分开放。",
+    "sections": [
+      {
+        "title": "本服调整：香煎龙蛋",
+        "paragraphs": [
+          "Calitina 下调了香煎龙蛋的数值。旧攻略里的数值不适用于本服，原指南也没有列出调整后的具体数值。用龙蛋下锅前，先查看服内成品说明。"
+        ]
+      },
+      {
+        "title": "出发前查一查紫颂花茶",
+        "paragraphs": [
+          "用 /fd recipe 查看农夫乐事食物配方，找到紫颂花茶，记下要用的材料、设备和盛装容器。若只看见几道菜，先把“仅可制作”切到“显示全部”，否则背包里缺一味材料就可能看不到它。",
+          "想找末地炉灶或龙齿刀，可以用 /ce item browser [自己的名称] 打开配方书。输入时把方括号和里面的文字一起换成你的游戏名。"
+        ]
+      },
+      {
+        "title": "用末地炉灶开火",
+        "steps": [
+          "若配方标的是炖锅，把锅直接架在点燃的炉灶上。末地炉灶熄火时，按插件默认设置可用打火石或火焰弹重新点燃。",
+          "右键打开炖锅，把材料放进食材格。若进度不动，先看锅底有没有火，再取出上一道菜剩下的食材。",
+          "锅里已有成品却取不出来时，按配方把空容器放进容器格，再从产出格取餐。无需容器的料理可直接从成品格拿走。"
+        ]
+      },
+      {
+        "title": "在末地城喝紫颂花茶",
+        "paragraphs": [
+          "被潜影贝击中后，先看脚下。插件版的紫颂花茶能解除飘浮，若离地不高、下方就是平台，可以喝茶停止上升。已经飘高了，就找一处离你较近的楼面，移到它正上方再喝，以免摔伤。"
+        ],
+        "tip": "部分脆骨料理会把你向上抛，部分紫颂料理会像紫颂果一样让你瞬移。第一次尝试选宽阔的平地，别在跨岛窄桥上拿它们充饥。"
+      },
+      {
+        "title": "带小刀收集食材",
+        "paragraphs": [
+          "龙齿刀对末影人、潜影贝和末影螨有伤害加成，是否对末影龙生效取决于本服配置。有些材料要求用小刀击杀。若你先用刀打伤目标，最后却用剑收尾，下次换成小刀补最后一击。具体掉落由本服配置决定。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Calitina 游玩指南 · 香煎龙蛋调整",
+        "url": "https://docs.qq.com/aio/DWnB0dkF5SnJjRG1s?p=tcIgOtxlNdcyY2MHyl4GQM"
+      },
+      {
+        "name": "插件 Wiki：末地乐事的传送食物、龙齿刀与掉落",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/addon-guide/README.md#L126-L145"
+      },
+      {
+        "name": "插件 Wiki：末地炉灶的点火与熄火设置",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/server-guide/zh-cn/block-behaviors.md#L338-L358"
+      },
+      {
+        "name": "插件 Wiki：炖锅的加热、取餐与配方筛选",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cooking-pot.md"
+      },
+      {
+        "name": "末地乐事原模组：简体中文物品名参考",
+        "url": "https://github.com/FoggyHillside/End-s-Delight/blob/5778ed081dfb18656f04cb1ba91220bf87ea2bba/src/main/resources/assets/ends_delight/lang/zh_cn.json"
+      }
+    ],
+    "description": "香煎龙蛋调整、紫颂花茶与龙齿刀",
+    "scope": "农夫乐事插件玩法参考"
+  },
+  {
+    "id": "corn",
+    "title": "玉米乐事",
+    "english": "Corn Delight",
+    "intro": "先用一根玉米试着取粒留种，再把剩下的整根玉米留给炖锅。",
+    "sections": [
+      {
+        "title": "分清玉米、玉米粒和玉米芯",
+        "paragraphs": [
+          "用 /ce item browser [自己的名称] 打开配方书，输入时把方括号和里面的文字换成你的游戏名。对照背包里的物品，分清手上拿的是野生玉米、整根玉米还是剥下来的玉米粒。再用 /fd recipe 查煮玉米需要哪一种，别急着把整批都切了。"
+        ]
+      },
+      {
+        "title": "用切菜板取粒",
+        "paragraphs": [
+          "原模组里，野生玉米和整根玉米都能用小刀切出玉米粒，整根玉米还会留下玉米芯。取粒和种植方法仅供参考，本服若有对应的切菜板配方，再按下面的步骤操作。"
+        ],
+        "steps": [
+          "手持配方指定的玉米右键空切菜板，先放一份。换成配方要求的工具，再右键板面，捡起弹出的产物。",
+          "动作栏提示工具不对，就换成配方列出的刀具。若提示没有配方，空手右键取回原料，核对配方要的是野生植株还是收获的玉米。"
+        ]
+      },
+      {
+        "title": "给下一茬留种",
+        "paragraphs": [
+          "原模组用玉米粒播种，植株能长到两格高。若本服也用玉米粒作种子，可以先在一小块耕地上试种，让耕地上方留出两格空间。剥剩的玉米芯别当成种子，第一批收成也记得留一部分给下一茬。"
+        ]
+      },
+      {
+        "title": "用炖锅煮玉米",
+        "steps": [
+          "插件 Wiki 的煮玉米示例只用一份玉米。若本服配方相同，把炖锅直接放在点燃的炉灶上，右键打开锅，往食材格放一根玉米，不用另加水桶。",
+          "进度不动时，检查炉火，再看看锅里是否多放了玉米粒或其他食材。煮好后，若配方没有列出容器，直接从成品格取走即可。"
+        ],
+        "tip": "找不到煮玉米时，先关掉“仅可制作”筛选。仍没有这道菜，就按本服配方书列出的玉米料理备料。"
+      }
+    ],
+    "sources": [
+      {
+        "name": "插件 Wiki：煮玉米的炖锅配方示例",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/server-guide/zh-cn/install.md#L71-L80"
+      },
+      {
+        "name": "插件 Wiki：切菜板操作与错误提示",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cutting-board.md"
+      },
+      {
+        "name": "插件 Wiki：炖锅的食材格与容器格",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cooking-pot.md"
+      },
+      {
+        "name": "Corn Delight 原模组发布页：留种与植株高度",
+        "url": "https://www.curseforge.com/minecraft/mc-mods/corn-delight"
+      },
+      {
+        "name": "原模组源码：整根玉米的切割配方",
+        "url": "https://github.com/0999312/Corn-Delight/blob/0f2efa7477198403ace20e0c26ed8f51da69f1bb/src/main/resources/data/corn_delight/recipes/cutting/corn.json"
+      },
+      {
+        "name": "原模组源码：野生玉米的切割配方",
+        "url": "https://github.com/0999312/Corn-Delight/blob/0f2efa7477198403ace20e0c26ed8f51da69f1bb/src/main/resources/data/corn_delight/recipes/cutting/wild_corn.json"
+      }
+    ],
+    "description": "取粒留种、切配与煮玉米",
+    "scope": "插件配方示例与原模组种植参考"
+  },
+  {
+    "id": "bbq",
+    "title": "烧烤乐事",
+    "english": "Barbeque's Delight",
+    "intro": "用食材盆和木棍穿串，在烤架上翻面烤熟，趁串还在架上撒孜然。",
+    "sections": [
+      {
+        "title": "用食材盆穿串",
+        "paragraphs": [
+          "用 /fd recipe 查想吃的烤串，先看生串怎么做，再看烤熟后是什么。第一次可以挑一道只需要两种食材的串，备好食材盆、木棍和烤架。"
+        ],
+        "steps": [
+          "把配方列出的第一种食材放进盆里，第二种留在副手。",
+          "主手拿木棍，对着食材盆穿串。做不出来时，先看副手是不是还拿着盾牌，再核对盆里和副手的食材有没有放反。"
+        ],
+        "tip": "有些配方接受一类食材。想用家里的存货替换时，先看本服配方列出的可用物品，同样是蔬菜也未必能互换。"
+      },
+      {
+        "title": "烤架加热与翻面",
+        "paragraphs": [
+          "烤架能同时烤两串。先给烤架供热，放上一串，烤到一半就翻面，再把另一面烤熟。错过翻面的时机会烤焦，第一次最好守在架子旁，等摸准火候再同时烤两串。",
+          "中途断火，烹饪进度会往回退，但烤架仍记得这串有没有翻过面。恢复供热后，已经翻过的那串继续烤就好，不用从头再翻一次。"
+        ]
+      },
+      {
+        "title": "烤熟再撒孜然",
+        "paragraphs": [
+          "先别把熟串取下来。手持孜然，对着烤架上的熟串按右键调味，再取下装盘。调味没反应时，确认瞄准的是熟串，尤其别点到旁边刚放上去的生串。",
+          "按插件默认设置，孜然能恢复生命，辣椒能补充饥饿值，却也会让吃的人着火。给朋友烤串前，可以一起翻翻配方书里的调味料说明，按本服效果选口味。"
+        ]
+      },
+      {
+        "title": "出门没带烤架怎么办？",
+        "paragraphs": [
+          "若本服开启手持烧烤，靠近点燃的热源，用主手或副手拿着生肉串、生蔬菜串等支持手烤的串，按住右键烤制。整块生牛肉、普通鸡肉和马铃薯不能这样烤，换用篝火就好。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "插件附属指南：烤架、翻面与调味",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/addon-guide/README.md#barbeques-delight-bbqd"
+      },
+      {
+        "name": "插件工作站说明：食材盆与主副手分工",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/api-docs/zh-cn/debug-tools.md"
+      },
+      {
+        "name": "插件玩家指南：手持烤串",
+        "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/food.md#手持烤串"
+      }
+    ],
+    "description": "穿串、翻面、调味与手持烧烤",
+    "scope": "农夫乐事插件玩法参考"
+  }
+]

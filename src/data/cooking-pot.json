@@ -1,0 +1,18 @@
+{
+  "scope": "插件默认配方",
+  "cells": [
+    {"name": "红砖", "icon": "java-brick"},
+    {"name": "木铲", "icon": "java-spoon"},
+    {"name": "红砖", "icon": "java-brick"},
+    {"name": "铁锭", "icon": "java-iron"},
+    {"name": "水桶", "icon": "java-bucket"},
+    {"name": "铁锭", "icon": "java-iron"},
+    {"name": "铁锭", "icon": "java-iron"},
+    {"name": "铁锭", "icon": "java-iron"},
+    {"name": "铁锭", "icon": "java-iron"}
+  ],
+  "source": {
+    "name": "插件指南 · 炖锅",
+    "url": "https://github.com/IOVEYOUMC0/FarmersdelightPluginWiKi/blob/9cf890a69239daa59121c6526dcc6d671be6f421/player-guide/zh-cn/cooking-pot.md"
+  }
+}

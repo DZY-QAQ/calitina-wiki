@@ -1,0 +1,26 @@
+{
+  "name": "calitina-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-output.mjs",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm test && astro check",
+    "cooking:data": "node scripts/extract-cooking.mjs && node scripts/fetch-mcmod-recipes.mjs && node scripts/extract-cooking.mjs && node scripts/enrich-cooking-icons.mjs && node scripts/fetch-vanilla-icons.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "marked": "^17.0.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0"
+  }
+}

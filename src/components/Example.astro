@@ -1,0 +1,9 @@
+---
+import {icon} from '../lib/site';
+import pot from '../data/cooking-pot.json';
+const materials=[...new Set(pot.cells.map(c=>c.name))].map(name=>pot.cells.filter(c=>c.name===name));
+---
+<figure class="craft">
+ <div class="recipe">{pot.cells.map(c=><span><img src={icon(c.icon)} alt={c.name} title={c.name} width="32" height="32"/></span>)}</div>
+ <figcaption><b>工作台 · 炖锅 × 1</b><small>（{pot.scope}）</small><ul>{materials.map(group=><li><img src={icon(group[0].icon)} alt="" />{group[0].name} × {group.length}</li>)}</ul></figcaption>
+</figure>

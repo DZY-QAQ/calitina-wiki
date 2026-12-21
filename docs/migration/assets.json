@@ -1,0 +1,105 @@
+{
+  "client": {
+    "sha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "size": 26836906,
+    "url": "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar"
+  },
+  "assets": {
+    "java-start.png": {
+      "source": "assets/minecraft/textures/item/diamond_sword.png",
+      "sha1": "370ce9d80e756007ed964229539e3cde87807ad8"
+    },
+    "java-rules.png": {
+      "source": "assets/minecraft/textures/item/book.png",
+      "sha1": "6e1e9b585d5b01fd4a8d1593dd817e3d082e6bed"
+    },
+    "java-mechanics.png": {
+      "source": "assets/minecraft/textures/item/redstone.png",
+      "sha1": "9ba22ca96019a76d6d6e451fe029796bb4b7619b"
+    },
+    "java-commands.png": {
+      "source": "assets/minecraft/textures/item/command_block_minecart.png",
+      "sha1": "a4de11a05c03adca12cb2da8f086eaec2e1d8a0a"
+    },
+    "java-features.png": {
+      "source": "assets/minecraft/textures/item/diamond.png",
+      "sha1": "8f49034ef3e40969109b21997c39be508ba4f120"
+    },
+    "java-community.png": {
+      "source": "assets/minecraft/textures/item/chest_minecart.png",
+      "sha1": "32738018404b63b5e930104a0505aa876bf56012"
+    },
+    "java-support.png": {
+      "source": "assets/minecraft/textures/item/emerald.png",
+      "sha1": "e59ac2c5414807c301a2293feb3008b3e96d2154"
+    },
+    "java-faq.png": {
+      "source": "assets/minecraft/textures/item/compass_18.png",
+      "sha1": "95c6cf90efa832cb560586e827380da681d434c4"
+    },
+    "java-kaleido.png": {
+      "source": "assets/minecraft/textures/item/rabbit_stew.png",
+      "sha1": "e5447729f70d342195062fa5ba2252cf490adb0b"
+    },
+    "java-farm.png": {
+      "source": "assets/minecraft/textures/item/carrot.png",
+      "sha1": "45b6639b482063293efc4824ce7d5d3369131e8d"
+    },
+    "java-brew.png": {
+      "source": "assets/minecraft/textures/item/honey_bottle.png",
+      "sha1": "5bc0d5159ac1583500b53ea9d835f499d2b9d7fa"
+    },
+    "java-crab.png": {
+      "source": "assets/minecraft/textures/item/fishing_rod.png",
+      "sha1": "4e0e9a4f5a037095817055a64b4a16b029db60a5"
+    },
+    "java-end.png": {
+      "source": "assets/minecraft/textures/item/chorus_fruit.png",
+      "sha1": "658b7f42ec5a8babbacbdc20547176a0c2c23402"
+    },
+    "java-corn.png": {
+      "source": "assets/minecraft/textures/item/wheat.png",
+      "sha1": "0f28e74b6282467dda96c7b6e7c47f9ce9c78d47"
+    },
+    "java-bbq.png": {
+      "source": "assets/minecraft/textures/item/cooked_beef.png",
+      "sha1": "9eedcba6384fe7bffef68a91922da660b16faa0e"
+    },
+    "java-cookbook.png": {
+      "source": "assets/minecraft/textures/item/knowledge_book.png",
+      "sha1": "7cf90a23aa6d6ec6282527e30ca729bf3fd45c5a"
+    },
+    "java-pie.png": {
+      "source": "assets/minecraft/textures/item/pumpkin_pie.png",
+      "sha1": "73ad18fbac52f3407f50bf7449580bbde7183083"
+    },
+    "java-spoon.png": {
+      "source": "assets/minecraft/textures/item/wooden_shovel.png",
+      "sha1": "c0c28eb6bf46aa82960c37e75cd21052d3fc450d"
+    },
+    "java-brick.png": {
+      "source": "assets/minecraft/textures/item/brick.png",
+      "sha1": "c4837669d61294e19fe120bc92922ded6137bed4"
+    },
+    "java-iron.png": {
+      "source": "assets/minecraft/textures/item/iron_ingot.png",
+      "sha1": "33b5770d4d8dfc4bf16eaefd1b20141187957a7c"
+    },
+    "java-bucket.png": {
+      "source": "assets/minecraft/textures/item/water_bucket.png",
+      "sha1": "283cfc0a0b0dab87fd167ff75c97bf6751f4c796"
+    },
+    "java-grass.png": {
+      "source": "icons/icon_128x128.png",
+      "sha1": "b62ca8ec10d07e6bf5ac8dae0c8c1d2e6a1e3356"
+    },
+    "farm-hero.png": {
+      "source": "dd19f8fb3a534a5a6af1a8de6edf7948.png",
+      "trim": [
+        129,
+        952
+      ],
+      "sha1": "bf229f61ded56c264c6611c377fea30111a5af37"
+    }
+  }
+}

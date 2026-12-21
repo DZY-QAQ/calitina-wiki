@@ -1,0 +1,344 @@
+[
+  {
+    "id": "reg",
+    "syntax": "/reg [密码] [密码]",
+    "description": "注册账号",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "l",
+    "syntax": "/l [密码]",
+    "description": "登录账号（同 /login [密码]）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "premium",
+    "syntax": "/premium",
+    "description": "申请通过后启用正版模式，登录免密（前提：正版）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "logout",
+    "syntax": "/logout",
+    "description": "退出登录（下次需重新输密码）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "email-add",
+    "syntax": "/email add [邮箱] [邮箱]",
+    "description": "绑定邮箱，忘记密码可用邮箱找回",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "changepass",
+    "syntax": "/changepass [旧密码] [新密码]",
+    "description": "修改密码（简写：/cp、/changepassword）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "sethome",
+    "syntax": "/sethome [家的名称]",
+    "description": "设置 home 传送点（最多 2 个，可含中文）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "home",
+    "syntax": "/home",
+    "description": "传回默认的家（两个家时用 /home [家的名字] 指定）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "homes",
+    "syntax": "/homes",
+    "description": "管理你的家（中文界面）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "delhome",
+    "syntax": "/delhome",
+    "description": "删除你的家（不可恢复，勿随意使用）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "warp",
+    "syntax": "/warp 主城",
+    "description": "传送回主城（直接 /warp 按聊天框提示点击）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "back",
+    "syntax": "/back",
+    "description": "传送回刚死亡的地点（禁止当传送点使用）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "plt",
+    "syntax": "/plt",
+    "description": "查看头衔相关指令",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "plt-open",
+    "syntax": "/plt open",
+    "description": "打开称号仓库（需找服主 Alifmis 购买后可用）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "skin-menu",
+    "syntax": "/skin menu",
+    "description": "打开皮肤菜单，查看所有皮肤（也可输入 /skins）。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "skin-set",
+    "syntax": "/skin set [正版玩家名称]",
+    "description": "换成别人的皮肤（必须正版玩家，也可直接 /skin [玩家名称]）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "skin-clear",
+    "syntax": "/skin clear",
+    "description": "清除身上皮肤，换回自己的",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "skin-upload",
+    "syntax": "/skin upload",
+    "description": "打开网址上传任意皮肤",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "skin-url",
+    "syntax": "/skin url",
+    "description": "用 URL 链接上传皮肤（仅有一张图片请用 /skin upload）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "tpsbar",
+    "syntax": "/tpsbar",
+    "description": "查看当前区域 tps、mspt 和网络延迟",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer",
+    "syntax": "/cer",
+    "description": "打开配方书主菜单，查看食材配方表。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-search",
+    "syntax": "/cer search",
+    "description": "打开搜索，按食材名或菜名查找物品。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-hand",
+    "syntax": "/cer hand",
+    "description": "查看主手物品的制作配方。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-target",
+    "syntax": "/cer target",
+    "description": "查看准星所指方块的制作配方。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-items",
+    "syntax": "/cer items",
+    "description": "按物品类别浏览。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-craft",
+    "syntax": "/cer craft",
+    "description": "按工作站浏览，查看各类设备能做什么。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内"
+  },
+  {
+    "id": "cer-open",
+    "syntax": "/cer open [界面包名]",
+    "description": "用指定的界面样式打开配方书。",
+    "sourceId": "https://github.com/che11111/CraftEngineRecipe/blob/main/README.md",
+    "channel": "游戏内",
+    "parameterHelp": "请把 [界面包名] 换成本服已启用的界面包名称。"
+  },
+  {
+    "id": "killme",
+    "syntax": "/killme",
+    "description": "杀死自己（复活点是目的地时可用）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "kiss",
+    "syntax": "/kiss [玩家名称]",
+    "description": "无视距离亲吻玩家（靠近 Shift+右键 亦可快速亲吻）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "sit-playertoggle",
+    "syntax": "/sit playertoggle on/off",
+    "description": "空手右键可/不可坐在玩家头上",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "将 on/off 换成 on 或 off。"
+  },
+  {
+    "id": "sit-toggle",
+    "syntax": "/sit toggle on/off",
+    "description": "允许/禁止坐在半砖、楼梯、地毯等方块上",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "将 on/off 换成 on 或 off。"
+  },
+  {
+    "id": "lay",
+    "syntax": "/lay",
+    "description": "原地躺下睡觉（Shift 恢复）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "spin",
+    "syntax": "/spin",
+    "description": "原地旋转（Shift 恢复）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "crawl",
+    "syntax": "/crawl",
+    "description": "趴下，可移动（Shift 恢复）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "bellyflop",
+    "syntax": "/bellyflop",
+    "description": "趴下，不可移动（Shift 恢复）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "hat",
+    "syntax": "/hat",
+    "description": "手中物品戴在头上（仅限单个物品，堆叠会无法佩戴）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "tell",
+    "syntax": "/tell [玩家名称] [内容]",
+    "description": "私聊指定玩家（除管理员外他人不可见）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "替换方括号及其中内容后再发送。"
+  },
+  {
+    "id": "signin-gui",
+    "syntax": "/signin gui",
+    "description": "打开签到菜单（查看记录、补签）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "signin-click",
+    "syntax": "/signin click",
+    "description": "手动签到（自动签到下一般用不到）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "signin-leaderboard",
+    "syntax": "/signin leaderboard [日期] [页数]",
+    "description": "查询全服签到时间、名次、人数（不填只显示当日）",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内",
+    "parameterHelp": "日期和页数可选，不填时删去两个参数。"
+  },
+  {
+    "id": "signin-help",
+    "syntax": "/signin help",
+    "description": "查询签到系统所有指令与注释",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "co-i",
+    "syntax": "/co i",
+    "description": "开启检查器：左键查方块放置者，右键查是否被使用；再次输入关闭。开启期间不能放置/使用方块，请先关闭再操作",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "游戏内"
+  },
+  {
+    "id": "qq-52",
+    "syntax": "list",
+    "description": "查看当前服内人数，也可以发「喵喵」。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "QQ 群"
+  },
+  {
+    "id": "qq-53",
+    "syntax": "我的绑定",
+    "description": "查看自己绑定的账号。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "QQ 群"
+  },
+  {
+    "id": "qq-54",
+    "syntax": "看看你的 [玩家]",
+    "description": "查看对方绑定的账号。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "QQ 群",
+    "parameterHelp": "将 [玩家] 换成 @他人或游戏 ID。"
+  },
+  {
+    "id": "qq-55",
+    "syntax": "我的信息",
+    "description": "查看自己的游戏数据。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "QQ 群"
+  },
+  {
+    "id": "qq-56",
+    "syntax": "签到",
+    "description": "每日签到，与服务器签到插件同步。",
+    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "channel": "QQ 群"
+  }
+]

@@ -1,0 +1,3433 @@
+{
+  "farmersdelight": {
+    "classId": 2820,
+    "items": [
+      {
+        "id": "382024",
+        "name": "粗布",
+        "en": "Canvas",
+        "category": "材料"
+      },
+      {
+        "id": "382025",
+        "name": "树皮",
+        "en": "Tree Bark",
+        "category": "材料"
+      },
+      {
+        "id": "382040",
+        "name": "奶瓶",
+        "en": "Milk Bottle",
+        "category": "材料"
+      },
+      {
+        "id": "382054",
+        "name": "草秆",
+        "en": "Straw",
+        "category": "材料"
+      },
+      {
+        "id": "382037",
+        "name": "卷心菜种子",
+        "en": "Cabbage Seeds",
+        "category": "种子"
+      },
+      {
+        "id": "382038",
+        "name": "番茄种子",
+        "en": "Tomato Seeds",
+        "category": "种子"
+      },
+      {
+        "id": "382015",
+        "name": "有机肥料",
+        "en": "Organic Compost",
+        "category": "耕地"
+      },
+      {
+        "id": "382016",
+        "name": "沃土",
+        "en": "Rich Soil",
+        "category": "耕地"
+      },
+      {
+        "id": "382017",
+        "name": "沃土耕地",
+        "en": "Rich Soil Farmland",
+        "category": "耕地"
+      },
+      {
+        "id": "382026",
+        "name": "野生卷心菜",
+        "en": "Wild Cabbage",
+        "category": "作物"
+      },
+      {
+        "id": "382027",
+        "name": "野生洋葱",
+        "en": "Wild Onion",
+        "category": "作物"
+      },
+      {
+        "id": "382029",
+        "name": "野生胡萝卜",
+        "en": "Wild Carrot",
+        "category": "作物"
+      },
+      {
+        "id": "382030",
+        "name": "野生马铃薯",
+        "en": "Wild Potato",
+        "category": "作物"
+      },
+      {
+        "id": "399772",
+        "name": "野生稻米",
+        "en": "Wild Rice",
+        "category": "作物"
+      },
+      {
+        "id": "432981",
+        "name": "菌落",
+        "en": "Colony",
+        "category": "作物"
+      },
+      {
+        "id": "382028",
+        "name": "番茄灌木",
+        "en": "Tomato Shrub",
+        "category": "作物"
+      },
+      {
+        "id": "382031",
+        "name": "海甜菜",
+        "en": "Sea Beet",
+        "category": "作物"
+      },
+      {
+        "id": "381999",
+        "name": "炉灶",
+        "en": "Stove",
+        "category": "厨具"
+      },
+      {
+        "id": "382001",
+        "name": "砧板",
+        "en": "Cutting Board",
+        "category": "厨具"
+      },
+      {
+        "id": "382007",
+        "name": "厨锅",
+        "en": "Cooking Pot",
+        "category": "厨具"
+      },
+      {
+        "id": "595165",
+        "name": "煎锅",
+        "en": "Skillet",
+        "category": "厨具"
+      },
+      {
+        "id": "382000",
+        "name": "篮子",
+        "en": "Basket",
+        "category": "容器"
+      },
+      {
+        "id": "1010973",
+        "name": "木篮",
+        "en": "Basket",
+        "category": "容器"
+      },
+      {
+        "id": "1010974",
+        "name": "竹篮",
+        "en": "Bamboo Basket",
+        "category": "容器"
+      },
+      {
+        "id": "382093",
+        "name": "厨柜",
+        "en": "Pantry",
+        "category": "容器"
+      },
+      {
+        "id": "635338",
+        "name": "橱柜/厨柜",
+        "en": "Cabinet",
+        "category": "容器"
+      },
+      {
+        "id": "382032",
+        "name": "卷心菜",
+        "en": "Cabbage",
+        "category": "食材"
+      },
+      {
+        "id": "382033",
+        "name": "番茄",
+        "en": "Tomato",
+        "category": "食材"
+      },
+      {
+        "id": "382035",
+        "name": "稻米穗",
+        "en": "Rice Panicle",
+        "category": "食材"
+      },
+      {
+        "id": "382036",
+        "name": "稻米",
+        "en": "Rice",
+        "category": "食材"
+      },
+      {
+        "id": "382042",
+        "name": "番茄酱",
+        "en": "Tomato Sauce",
+        "category": "食材"
+      },
+      {
+        "id": "382043",
+        "name": "生意面",
+        "en": "Raw Pasta",
+        "category": "食材"
+      },
+      {
+        "id": "382044",
+        "name": "南瓜片",
+        "en": "Pumpkin Slice",
+        "category": "食材"
+      },
+      {
+        "id": "382045",
+        "name": "卷心菜叶",
+        "en": "Cabbage Leaf",
+        "category": "食材"
+      },
+      {
+        "id": "382046",
+        "name": "牛肉馅",
+        "en": "Minced Beef",
+        "category": "食材"
+      },
+      {
+        "id": "382048",
+        "name": "生鸡肉丁",
+        "en": "Raw Chicken Cuts",
+        "category": "食材"
+      },
+      {
+        "id": "382050",
+        "name": "生鳕鱼片",
+        "en": "Raw Cod Slice",
+        "category": "食材"
+      },
+      {
+        "id": "382052",
+        "name": "生鲑鱼片",
+        "en": "Raw Salmon Slice",
+        "category": "食材"
+      },
+      {
+        "id": "432930",
+        "name": "面团",
+        "en": "Wheat Dough",
+        "category": "食材"
+      },
+      {
+        "id": "432931",
+        "name": "生培根",
+        "en": "Raw Bacon",
+        "category": "食材"
+      },
+      {
+        "id": "432933",
+        "name": "火腿",
+        "en": "Ham",
+        "category": "食材"
+      },
+      {
+        "id": "595187",
+        "name": "生羊排",
+        "en": "Raw Mutton Chops",
+        "category": "食材"
+      },
+      {
+        "id": "382034",
+        "name": "洋葱",
+        "en": "Onion",
+        "category": "食材"
+      },
+      {
+        "id": "382039",
+        "name": "煎鸡蛋",
+        "en": "Fried Egg",
+        "category": "食物"
+      },
+      {
+        "id": "382047",
+        "name": "牛肉饼",
+        "en": "Beef Patty",
+        "category": "食物"
+      },
+      {
+        "id": "382051",
+        "name": "熟鳕鱼片",
+        "en": "Cooked Cod Slice",
+        "category": "食物"
+      },
+      {
+        "id": "382053",
+        "name": "熟鲑鱼片",
+        "en": "Cooked Salmon Slice",
+        "category": "食物"
+      },
+      {
+        "id": "382055",
+        "name": "馅饼酥皮",
+        "en": "Pie Crust",
+        "category": "食物"
+      },
+      {
+        "id": "382064",
+        "name": "混合沙拉",
+        "en": "Mixed Salad",
+        "category": "食物"
+      },
+      {
+        "id": "382065",
+        "name": "烧烤串",
+        "en": "Barbecue on a Stick",
+        "category": "食物"
+      },
+      {
+        "id": "382066",
+        "name": "鸡蛋三明治",
+        "en": "Egg Sandwich",
+        "category": "食物"
+      },
+      {
+        "id": "382067",
+        "name": "鸡肉三明治",
+        "en": "Chicken Sandwich",
+        "category": "食物"
+      },
+      {
+        "id": "382068",
+        "name": "汉堡包",
+        "en": "Hamburger",
+        "category": "食物"
+      },
+      {
+        "id": "382069",
+        "name": "饺子",
+        "en": "Dumplings",
+        "category": "食物"
+      },
+      {
+        "id": "382070",
+        "name": "填馅马铃薯",
+        "en": "Stuffed Potato",
+        "category": "食物"
+      },
+      {
+        "id": "382071",
+        "name": "碗装填馅南瓜",
+        "en": "Bowl of Stuffed Pumpkin",
+        "category": "食物"
+      },
+      {
+        "id": "382072",
+        "name": "米饭",
+        "en": "Cooked Rice",
+        "category": "食物"
+      },
+      {
+        "id": "382073",
+        "name": "牛肉炖",
+        "en": "Beef Stew",
+        "category": "食物"
+      },
+      {
+        "id": "382074",
+        "name": "鸡肉汤",
+        "en": "Chicken Soup",
+        "category": "食物"
+      },
+      {
+        "id": "382075",
+        "name": "蔬菜汤",
+        "en": "Vegetable Soup",
+        "category": "食物"
+      },
+      {
+        "id": "382076",
+        "name": "鱼肉炖",
+        "en": "Fish Stew",
+        "category": "食物"
+      },
+      {
+        "id": "382077",
+        "name": "炒饭",
+        "en": "Fried Rice",
+        "category": "食物"
+      },
+      {
+        "id": "382078",
+        "name": "南瓜汤",
+        "en": "Pumpkin Soup",
+        "category": "食物"
+      },
+      {
+        "id": "382079",
+        "name": "烘焙鳕鱼炖",
+        "en": "Baked Cod Stew",
+        "category": "食物"
+      },
+      {
+        "id": "382080",
+        "name": "盘装蜜汁火腿",
+        "en": "Plate of Honey Glazed Ham",
+        "category": "食物"
+      },
+      {
+        "id": "382081",
+        "name": "肉丸意面",
+        "en": "Pasta with Meatballs",
+        "category": "食物"
+      },
+      {
+        "id": "382082",
+        "name": "羊排意面",
+        "en": "Pasta with Mutton Chop",
+        "category": "食物"
+      },
+      {
+        "id": "382083",
+        "name": "蔬菜面",
+        "en": "Vegetable Noodles",
+        "category": "食物"
+      },
+      {
+        "id": "382084",
+        "name": "牛排配土豆",
+        "en": "Steak and Potatoes",
+        "category": "食物"
+      },
+      {
+        "id": "382085",
+        "name": "盘装牧羊人派",
+        "en": "Plate of Shepherd's Pie",
+        "category": "食物"
+      },
+      {
+        "id": "382086",
+        "name": "蔬菜杂烩",
+        "en": "Ratatouille",
+        "category": "食物"
+      },
+      {
+        "id": "382087",
+        "name": "鱿鱼墨面",
+        "en": "Squid Ink Pasta",
+        "category": "食物"
+      },
+      {
+        "id": "382088",
+        "name": "香烤鲑鱼",
+        "en": "Grilled Salmon",
+        "category": "食物"
+      },
+      {
+        "id": "382091",
+        "name": "熟鸡肉丁",
+        "en": "Cooked Chicken Cuts",
+        "category": "食物"
+      },
+      {
+        "id": "399773",
+        "name": "下界沙拉",
+        "en": "Nether Salad",
+        "category": "食物"
+      },
+      {
+        "id": "432932",
+        "name": "熟培根",
+        "en": "Cooked Bacon",
+        "category": "食物"
+      },
+      {
+        "id": "432934",
+        "name": "烟熏火腿",
+        "en": "Smoked Ham",
+        "category": "食物"
+      },
+      {
+        "id": "432937",
+        "name": "培根三明治",
+        "en": "Bacon Sandwich",
+        "category": "食物"
+      },
+      {
+        "id": "432939",
+        "name": "盘装烤鸡",
+        "en": "Plate of Roast Chicken",
+        "category": "食物"
+      },
+      {
+        "id": "595188",
+        "name": "熟羊排",
+        "en": "Cooked Mutton Chops",
+        "category": "食物"
+      },
+      {
+        "id": "595189",
+        "name": "羊肉卷饼",
+        "en": "Mutton Wrap",
+        "category": "食物"
+      },
+      {
+        "id": "595190",
+        "name": "卷心菜卷",
+        "en": "Cabbage Rolls",
+        "category": "食物"
+      },
+      {
+        "id": "595191",
+        "name": "面条汤",
+        "en": "Noodle Soup",
+        "category": "食物"
+      },
+      {
+        "id": "595192",
+        "name": "培根鸡蛋",
+        "en": "Bacon and Eggs",
+        "category": "食物"
+      },
+      {
+        "id": "595193",
+        "name": "烤羊排",
+        "en": "Roasted Mutton Chops",
+        "category": "食物"
+      },
+      {
+        "id": "635331",
+        "name": "鲑鱼寿司",
+        "en": "Salmon Roll",
+        "category": "食物"
+      },
+      {
+        "id": "635332",
+        "name": "鳕鱼寿司",
+        "en": "Cod Roll",
+        "category": "食物"
+      },
+      {
+        "id": "635337",
+        "name": "寿司拼盘",
+        "en": "Rice Roll Medley",
+        "category": "食物"
+      },
+      {
+        "id": "432938",
+        "name": "烤鸡",
+        "en": "Roast Chicken",
+        "category": "大餐"
+      },
+      {
+        "id": "432940",
+        "name": "填馅南瓜",
+        "en": "Stuffed Pumpkin",
+        "category": "大餐"
+      },
+      {
+        "id": "432941",
+        "name": "蜜汁火腿",
+        "en": "Honey Glazed Ham",
+        "category": "大餐"
+      },
+      {
+        "id": "595194",
+        "name": "牧羊人派",
+        "en": "Shepherd's Pie",
+        "category": "大餐"
+      },
+      {
+        "id": "382058",
+        "name": "蛋糕切片",
+        "en": "Slice of Cake",
+        "category": "甜食"
+      },
+      {
+        "id": "382059",
+        "name": "苹果派切片",
+        "en": "Slice of Apple Pie",
+        "category": "甜食"
+      },
+      {
+        "id": "382060",
+        "name": "甜浆果芝士派切片",
+        "en": "Slice of Sweet Berry Cheesecake",
+        "category": "甜食"
+      },
+      {
+        "id": "382061",
+        "name": "巧克力派切片",
+        "en": "Slice of Chocolate Pie",
+        "category": "甜食"
+      },
+      {
+        "id": "382062",
+        "name": "甜浆果曲奇",
+        "en": "Sweet Berry Cookie",
+        "category": "甜食"
+      },
+      {
+        "id": "382063",
+        "name": "蜂蜜曲奇",
+        "en": "Honey Cookie",
+        "category": "甜食"
+      },
+      {
+        "id": "382090",
+        "name": "苹果派",
+        "en": "Apple Pie",
+        "category": "甜食"
+      },
+      {
+        "id": "382056",
+        "name": "甜浆果芝士派",
+        "en": "Sweet Berry Cheesecake",
+        "category": "甜食"
+      },
+      {
+        "id": "382057",
+        "name": "巧克力派",
+        "en": "Chocolate Pie",
+        "category": "甜食"
+      },
+      {
+        "id": "432935",
+        "name": "西瓜冰棍",
+        "en": "Melon Popsicle",
+        "category": "甜食"
+      },
+      {
+        "id": "432936",
+        "name": "水果沙拉",
+        "en": "Fruit Salad",
+        "category": "甜食"
+      },
+      {
+        "id": "635330",
+        "name": "发光浆果蛋奶沙司",
+        "en": "Glow Berry Custard",
+        "category": "甜食"
+      },
+      {
+        "id": "382041",
+        "name": "热可可",
+        "en": "Hot Cocoa",
+        "category": "饮品"
+      },
+      {
+        "id": "595185",
+        "name": "苹果酒",
+        "en": "Apple Cider",
+        "category": "饮品"
+      },
+      {
+        "id": "595186",
+        "name": "西瓜汁",
+        "en": "Melon Juice",
+        "category": "饮品"
+      },
+      {
+        "id": "382089",
+        "name": "狗粮",
+        "en": "Dog Food",
+        "category": "饲料"
+      },
+      {
+        "id": "399774",
+        "name": "马食",
+        "en": "Horse Feed",
+        "category": "饲料"
+      },
+      {
+        "id": "438194",
+        "name": "刀",
+        "en": "Knife",
+        "category": "工具"
+      },
+      {
+        "id": "382004",
+        "name": "稻米块",
+        "en": "Rice Bale",
+        "category": "建筑方块"
+      },
+      {
+        "id": "382012",
+        "name": "榻榻米方块",
+        "en": "Tatami Block",
+        "category": "建筑方块"
+      },
+      {
+        "id": "382092",
+        "name": "箱装食材",
+        "en": "Food Crate",
+        "category": "建筑方块"
+      },
+      {
+        "id": "432926",
+        "name": "稻米袋",
+        "en": "Bag of Rice",
+        "category": "建筑方块"
+      },
+      {
+        "id": "432927",
+        "name": "稻草",
+        "en": "Straw Bale",
+        "category": "建筑方块"
+      },
+      {
+        "id": "382005",
+        "name": "安全网",
+        "en": "Safety Net",
+        "category": "装饰品"
+      },
+      {
+        "id": "382013",
+        "name": "长榻榻米垫",
+        "en": "Full Tatami Mat",
+        "category": "装饰品"
+      },
+      {
+        "id": "382014",
+        "name": "短榻榻米垫",
+        "en": "Half Tatami Mat",
+        "category": "装饰品"
+      },
+      {
+        "id": "382018",
+        "name": "绳子",
+        "en": "Rope",
+        "category": "装饰品"
+      },
+      {
+        "id": "595166",
+        "name": "粗布毯",
+        "en": "Canvas Rug",
+        "category": "装饰品"
+      },
+      {
+        "id": "595195",
+        "name": "粗布告示牌",
+        "en": "Canvas Sign",
+        "category": "装饰品"
+      },
+      {
+        "id": "635329",
+        "name": "沙生灌木",
+        "en": "Sandy Shrub",
+        "category": "装饰品"
+      },
+      {
+        "id": "1010978",
+        "name": "绳栅栏",
+        "en": "Rope Fence",
+        "category": "装饰品"
+      },
+      {
+        "id": "1010979",
+        "name": "绳栅栏门",
+        "en": "Rope Fence Gate",
+        "category": "装饰品"
+      },
+      {
+        "id": "1011000",
+        "name": "悬挂式粗布告示牌",
+        "en": "Hanging Canvas Sign",
+        "category": "装饰品"
+      },
+      {
+        "id": "595184",
+        "name": "烂番茄",
+        "en": "Rotten Tomato",
+        "category": "其它物品"
+      }
+    ]
+  },
+  "kaleidoscopecookery": {
+    "classId": 20850,
+    "items": [
+      {
+        "id": "884114",
+        "name": "油脂",
+        "en": "Oil",
+        "category": "材料"
+      },
+      {
+        "id": "892231",
+        "name": "生面团",
+        "en": "Raw Dough",
+        "category": "材料"
+      },
+      {
+        "id": "892233",
+        "name": "裹馅面食",
+        "en": "Stuffed Dough",
+        "category": "材料"
+      },
+      {
+        "id": "892234",
+        "name": "生面条",
+        "en": "Raw Noodles",
+        "category": "材料"
+      },
+      {
+        "id": "898036",
+        "name": "面粉",
+        "en": "Flour",
+        "category": "材料"
+      },
+      {
+        "id": "964831",
+        "name": "生粽子",
+        "en": "Raw Zongzi",
+        "category": "材料"
+      },
+      {
+        "id": "998535",
+        "name": "鲜茶叶",
+        "en": "Fresh Tea Leaves",
+        "category": "材料"
+      },
+      {
+        "id": "998536",
+        "name": "干茶叶",
+        "en": "Dried Tea Leaves",
+        "category": "材料"
+      },
+      {
+        "id": "998539",
+        "name": "铁观音茶包",
+        "en": "Tieguanyin Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "998540",
+        "name": "碧螺春茶包",
+        "en": "Biluochun Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "998541",
+        "name": "冻顶乌龙茶包",
+        "en": "Dong Ding Oolong Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "998542",
+        "name": "樱吹雪茶包",
+        "en": "Sakura Fubuki Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "998543",
+        "name": "麦香乌龙茶包",
+        "en": "Wheat Aroma Oolong Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "998544",
+        "name": "酥油茶茶包",
+        "en": "Butter Tea Bag",
+        "category": "材料"
+      },
+      {
+        "id": "884102",
+        "name": "炉灶",
+        "en": "Stove",
+        "category": "功能方块"
+      },
+      {
+        "id": "884103",
+        "name": "旋风烤肉塔",
+        "en": "Shawarma Spit",
+        "category": "功能方块"
+      },
+      {
+        "id": "884106",
+        "name": "炒锅",
+        "en": "Wok",
+        "category": "功能方块"
+      },
+      {
+        "id": "884107",
+        "name": "汤锅",
+        "en": "Stockpot",
+        "category": "功能方块"
+      },
+      {
+        "id": "884109",
+        "name": "菜板",
+        "en": "Chopping Board",
+        "category": "功能方块"
+      },
+      {
+        "id": "884110",
+        "name": "厨具架",
+        "en": "Kitchenware Racks",
+        "category": "功能方块"
+      },
+      {
+        "id": "884111",
+        "name": "果篮",
+        "en": "Fruit Basket",
+        "category": "功能方块"
+      },
+      {
+        "id": "884112",
+        "name": "稻草人",
+        "en": "Scarecrow",
+        "category": "功能方块"
+      },
+      {
+        "id": "884113",
+        "name": "搪瓷盆子",
+        "en": "Grease Crock",
+        "category": "功能方块"
+      },
+      {
+        "id": "892147",
+        "name": "石磨",
+        "en": "Millstone",
+        "category": "功能方块"
+      },
+      {
+        "id": "892148",
+        "name": "油壶",
+        "en": "Oil Can",
+        "category": "功能方块"
+      },
+      {
+        "id": "892149",
+        "name": "菜谱",
+        "en": "Recipe",
+        "category": "功能方块"
+      },
+      {
+        "id": "892150",
+        "name": "蒸笼",
+        "en": "Steamer",
+        "category": "功能方块"
+      },
+      {
+        "id": "942241",
+        "name": "茶壶",
+        "en": "Teapot",
+        "category": "功能方块"
+      },
+      {
+        "id": "964830",
+        "name": "垃圾桶",
+        "en": "Trash Can",
+        "category": "功能方块"
+      },
+      {
+        "id": "998529",
+        "name": "竹匾",
+        "en": "Bamboo Tray",
+        "category": "功能方块"
+      },
+      {
+        "id": "884104",
+        "name": "稻草捆",
+        "en": "Straw Bale",
+        "category": "建筑方块"
+      },
+      {
+        "id": "884105",
+        "name": "油脂块",
+        "en": "Oil Block",
+        "category": "建筑方块"
+      },
+      {
+        "id": "884115",
+        "name": "辣椒串串",
+        "en": "Chili Ristra",
+        "category": "装饰品"
+      },
+      {
+        "id": "920657",
+        "name": "蘑菇串串",
+        "en": "Strung Mushrooms",
+        "category": "装饰品"
+      },
+      {
+        "id": "884231",
+        "name": "厨娘凳",
+        "en": "Cook's Stool",
+        "category": "装饰品"
+      },
+      {
+        "id": "884232",
+        "name": "椅子",
+        "en": "Chair",
+        "category": "装饰品"
+      },
+      {
+        "id": "884233",
+        "name": "餐桌",
+        "en": "Table",
+        "category": "装饰品"
+      },
+      {
+        "id": "998530",
+        "name": "茶旗",
+        "en": "Tea Banner",
+        "category": "装饰品"
+      },
+      {
+        "id": "998532",
+        "name": "长板凳",
+        "en": "Long Bench",
+        "category": "装饰品"
+      },
+      {
+        "id": "998533",
+        "name": "八仙桌",
+        "en": "Eight Immortals Table",
+        "category": "装饰品"
+      },
+      {
+        "id": "998534",
+        "name": "红灯笼",
+        "en": "Red Lantern",
+        "category": "装饰品"
+      },
+      {
+        "id": "942245",
+        "name": "空茶杯",
+        "en": "Empty Teacup",
+        "category": "容器"
+      },
+      {
+        "id": "884116",
+        "name": "稻米",
+        "en": "Rice Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884117",
+        "name": "野生稻米",
+        "en": "Wild Rice Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884118",
+        "name": "番茄种子",
+        "en": "Tomato Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884119",
+        "name": "辣椒种子",
+        "en": "Chili Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884120",
+        "name": "生菜种子",
+        "en": "Lettuce Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884168",
+        "name": "稻穗",
+        "en": "Rice Panicle",
+        "category": "作物"
+      },
+      {
+        "id": "998531",
+        "name": "茶籽",
+        "en": "Tea Seed",
+        "category": "作物"
+      },
+      {
+        "id": "884178",
+        "name": "米饭",
+        "en": "Cooked Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884179",
+        "name": "蛋炒饭",
+        "en": "Egg Fried Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884180",
+        "name": "美味蛋炒饭",
+        "en": "Delicious Egg Fried Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884181",
+        "name": "番茄炒蛋",
+        "en": "Scramble Egg with Tomatoes",
+        "category": "食物"
+      },
+      {
+        "id": "884182",
+        "name": "番茄炒蛋盖饭",
+        "en": "Scramble Egg with Tomatoes on Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884185",
+        "name": "红烧牛肉",
+        "en": "Braised Beef",
+        "category": "食物"
+      },
+      {
+        "id": "884186",
+        "name": "红烧牛肉盖饭",
+        "en": "Braised Beef on Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884187",
+        "name": "青椒炒肉",
+        "en": "Stir-fried Pork with Peppers",
+        "category": "食物"
+      },
+      {
+        "id": "884188",
+        "name": "青椒炒肉盖饭",
+        "en": "Stir-fried Pork with Peppers on Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884189",
+        "name": "糖醋里脊",
+        "en": "Sweet and Sour Pork",
+        "category": "食物"
+      },
+      {
+        "id": "884190",
+        "name": "糖醋里脊盖饭",
+        "en": "Sweet and Sour Pork on Rice",
+        "category": "食物"
+      },
+      {
+        "id": "884192",
+        "name": "鱼香肉丝",
+        "en": "Fish Flavored Shredded Pork",
+        "category": "食物"
+      },
+      {
+        "id": "884193",
+        "name": "鱼香肉丝盖饭",
+        "en": "Fish Flavored Shredded Pork on Rice",
+        "category": "食物"
+      },
+      {
+        "id": "923984",
+        "name": "拔丝土豆",
+        "en": "Candied Potatoes",
+        "category": "食物"
+      },
+      {
+        "id": "964832",
+        "name": "生竹筒饭",
+        "en": "Raw Bamboo Tube Rice",
+        "category": "食物"
+      },
+      {
+        "id": "964833",
+        "name": "牛皮糖",
+        "en": "Sticky Candy",
+        "category": "食物"
+      },
+      {
+        "id": "964834",
+        "name": "糍粑",
+        "en": "Sticky Rice Cake",
+        "category": "食物"
+      },
+      {
+        "id": "964836",
+        "name": "熟粽子",
+        "en": "Cooked Zongzi",
+        "category": "食物"
+      },
+      {
+        "id": "964837",
+        "name": "青团",
+        "en": "Qingtuan",
+        "category": "食物"
+      },
+      {
+        "id": "998537",
+        "name": "茶叶蛋",
+        "en": "Tea Egg",
+        "category": "食物"
+      },
+      {
+        "id": "884164",
+        "name": "番茄",
+        "en": "Tomato",
+        "category": "食物"
+      },
+      {
+        "id": "884165",
+        "name": "红辣椒",
+        "en": "Red Chili",
+        "category": "食物"
+      },
+      {
+        "id": "884166",
+        "name": "青辣椒",
+        "en": "Green Chili",
+        "category": "食物"
+      },
+      {
+        "id": "884167",
+        "name": "生菜",
+        "en": "Lettuce",
+        "category": "食物"
+      },
+      {
+        "id": "884169",
+        "name": "猪儿虫",
+        "en": "Caterpillar",
+        "category": "食物"
+      },
+      {
+        "id": "884170",
+        "name": "刺身",
+        "en": "Sashimi",
+        "category": "食物"
+      },
+      {
+        "id": "884171",
+        "name": "生羊排",
+        "en": "Raw Lamb Chops",
+        "category": "食物"
+      },
+      {
+        "id": "884172",
+        "name": "熟羊排",
+        "en": "Cooked Lamb Chops",
+        "category": "食物"
+      },
+      {
+        "id": "884173",
+        "name": "生牛杂",
+        "en": "Raw Cow Offal",
+        "category": "食物"
+      },
+      {
+        "id": "884174",
+        "name": "熟牛杂",
+        "en": "Cooked Cow Offal",
+        "category": "食物"
+      },
+      {
+        "id": "884175",
+        "name": "生五花肉",
+        "en": "Raw Pork Belly",
+        "category": "食物"
+      },
+      {
+        "id": "884176",
+        "name": "熟五花肉",
+        "en": "Cooked Pork Belly",
+        "category": "食物"
+      },
+      {
+        "id": "884177",
+        "name": "煎蛋",
+        "en": "Fried Egg",
+        "category": "食物"
+      },
+      {
+        "id": "898037",
+        "name": "生切制小肉",
+        "en": "Raw Meat Cuts",
+        "category": "食物"
+      },
+      {
+        "id": "898038",
+        "name": "熟切制小肉",
+        "en": "Cooked Meat Cuts",
+        "category": "食物"
+      },
+      {
+        "id": "920658",
+        "name": "生丸子",
+        "en": "Raw Meatball",
+        "category": "食物"
+      },
+      {
+        "id": "920659",
+        "name": "熟丸子",
+        "en": "Cooked Meatball",
+        "category": "食物"
+      },
+      {
+        "id": "892232",
+        "name": "馒头",
+        "en": "Mantou",
+        "category": "面食"
+      },
+      {
+        "id": "892235",
+        "name": "包子",
+        "en": "Baozi",
+        "category": "面食"
+      },
+      {
+        "id": "892271",
+        "name": "饺子",
+        "en": "Dumpling",
+        "category": "面食"
+      },
+      {
+        "id": "892272",
+        "name": "水煎包",
+        "en": "Shengjian Mantou",
+        "category": "面食"
+      },
+      {
+        "id": "892273",
+        "name": "馅饼",
+        "en": "Meat Pie",
+        "category": "面食"
+      },
+      {
+        "id": "892274",
+        "name": "烤包子",
+        "en": "Samsa",
+        "category": "面食"
+      },
+      {
+        "id": "892318",
+        "name": "驴肉火烧",
+        "en": "Donkey Burger",
+        "category": "面食"
+      },
+      {
+        "id": "892320",
+        "name": "乌冬面",
+        "en": "Udon Noodle",
+        "category": "面食"
+      },
+      {
+        "id": "892321",
+        "name": "牛肉面",
+        "en": "Beef Noodle",
+        "category": "面食"
+      },
+      {
+        "id": "892322",
+        "name": "羊肉烩面",
+        "en": "Lamb Hui Noodles",
+        "category": "面食"
+      },
+      {
+        "id": "964839",
+        "name": "热干面",
+        "en": "Hot Dry Noodles",
+        "category": "面食"
+      },
+      {
+        "id": "884197",
+        "name": "大骨汤",
+        "en": "Pork Bone Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884198",
+        "name": "海鲜味噌汤",
+        "en": "Seafood Miso Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884199",
+        "name": "恐惧浓汤",
+        "en": "Fearsome Thick Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884200",
+        "name": "萝卜羊肉汤",
+        "en": "Mutton and Radish Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884201",
+        "name": "土豆炖牛肉",
+        "en": "Braised Beef with Potatoes",
+        "category": "炖汤"
+      },
+      {
+        "id": "884202",
+        "name": "野菌兔肉汤",
+        "en": "Wild Mushroom Rabbit Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884203",
+        "name": "番茄牛腩汤",
+        "en": "Tomato Beef Brisket Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884204",
+        "name": "河豚汤",
+        "en": "Pufferfish Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884205",
+        "name": "罗宋汤",
+        "en": "Borscht",
+        "category": "炖汤"
+      },
+      {
+        "id": "884206",
+        "name": "牛丸汤",
+        "en": "Beef Meatball Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "884207",
+        "name": "小鸡炖蘑菇",
+        "en": "Chicken and Mushroom Stew",
+        "category": "炖汤"
+      },
+      {
+        "id": "923977",
+        "name": "四喜丸子汤",
+        "en": "Four Joy Meatball Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "923978",
+        "name": "佛跳墙",
+        "en": "Buddha Jumps Over the Wall",
+        "category": "炖汤"
+      },
+      {
+        "id": "923979",
+        "name": "红蘑菇瓦罐汤",
+        "en": "Red Mushroom Pot Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "923980",
+        "name": "棕蘑菇瓦罐汤",
+        "en": "Brown Mushroom Pot Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "923981",
+        "name": "绯红菌瓦罐汤",
+        "en": "Crimson Fungus Pot Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "923982",
+        "name": "诡异菌瓦罐汤",
+        "en": "Warped Fungus Pot Soup",
+        "category": "炖汤"
+      },
+      {
+        "id": "964838",
+        "name": "腊八粥",
+        "en": "Laba Congee",
+        "category": "炖汤"
+      },
+      {
+        "id": "884210",
+        "name": "黏液饭",
+        "en": "Slime Ball Meal",
+        "category": "方块食物"
+      },
+      {
+        "id": "884211",
+        "name": "翻糖派",
+        "en": "Fondant Pie",
+        "category": "方块食物"
+      },
+      {
+        "id": "884212",
+        "name": "东坡肉",
+        "en": "Dongpo Pork",
+        "category": "方块食物"
+      },
+      {
+        "id": "884213",
+        "name": "翻糖蛛眼",
+        "en": "Fondant Spider Eye",
+        "category": "方块食物"
+      },
+      {
+        "id": "884214",
+        "name": "荷包紫颂烧",
+        "en": "Chorus Fried Egg",
+        "category": "方块食物"
+      },
+      {
+        "id": "884215",
+        "name": "红烧鱼",
+        "en": "Braised Fish",
+        "category": "方块食物"
+      },
+      {
+        "id": "884216",
+        "name": "黄金沙拉",
+        "en": "Golden Salad",
+        "category": "方块食物"
+      },
+      {
+        "id": "884217",
+        "name": "辣子鸡",
+        "en": "Spicy Chicken",
+        "category": "方块食物"
+      },
+      {
+        "id": "884219",
+        "name": "香煎骑士牛排",
+        "en": "Pan-Seared Knight Steak",
+        "category": "方块食物"
+      },
+      {
+        "id": "884220",
+        "name": "仰望星空派",
+        "en": "Stargazy Pie",
+        "category": "方块食物"
+      },
+      {
+        "id": "884221",
+        "name": "珍珠咕噜肉",
+        "en": "Sweet and Sour Ender Pearls",
+        "category": "方块食物"
+      },
+      {
+        "id": "884222",
+        "name": "水晶羊排",
+        "en": "Crystal Lamb Chop",
+        "category": "方块食物"
+      },
+      {
+        "id": "884223",
+        "name": "烈焰羊排",
+        "en": "Blaze Lamb Chop",
+        "category": "方块食物"
+      },
+      {
+        "id": "884224",
+        "name": "凛冬羊排",
+        "en": "Frost Lamb Chop",
+        "category": "方块食物"
+      },
+      {
+        "id": "923983",
+        "name": "冷切火腿片",
+        "en": "Cold Cut Ham Slices",
+        "category": "方块食物"
+      },
+      {
+        "id": "964835",
+        "name": "熟竹筒饭",
+        "en": "Bamboo Tube Rice",
+        "category": "方块食物"
+      },
+      {
+        "id": "964840",
+        "name": "虎皮青椒酿肉",
+        "en": "Stuffed Tiger Skin Pepper",
+        "category": "方块食物"
+      },
+      {
+        "id": "964841",
+        "name": "麻辣兔头",
+        "en": "Spicy Rabbit Head",
+        "category": "方块食物"
+      },
+      {
+        "id": "964842",
+        "name": "油炸猪儿虫",
+        "en": "Fried Caterpillar",
+        "category": "方块食物"
+      },
+      {
+        "id": "964843",
+        "name": "炸春卷",
+        "en": "Fried Spring Roll",
+        "category": "方块食物"
+      },
+      {
+        "id": "964844",
+        "name": "红烧排骨",
+        "en": "Braised Pork Ribs",
+        "category": "方块食物"
+      },
+      {
+        "id": "964845",
+        "name": "冷肉炙",
+        "en": "Cold Roasted Meat",
+        "category": "方块食物"
+      },
+      {
+        "id": "964846",
+        "name": "油泼鱼",
+        "en": "Oil-Splashed Fish",
+        "category": "方块食物"
+      },
+      {
+        "id": "964847",
+        "name": "疙瘩汤",
+        "en": "Dough Drop Soup",
+        "category": "方块食物"
+      },
+      {
+        "id": "964848",
+        "name": "椒麻鸡",
+        "en": "Numbing Spicy Chicken",
+        "category": "方块食物"
+      },
+      {
+        "id": "964849",
+        "name": "毛血旺",
+        "en": "Spicy Blood Stew",
+        "category": "方块食物"
+      },
+      {
+        "id": "884225",
+        "name": "下界风味刺身",
+        "en": "Nether Style Sashimi",
+        "category": "方块食物"
+      },
+      {
+        "id": "884226",
+        "name": "末地风味刺身",
+        "en": "End Style Sashimi",
+        "category": "方块食物"
+      },
+      {
+        "id": "884227",
+        "name": "沙漠风味刺身",
+        "en": "Desert Style Sashimi",
+        "category": "方块食物"
+      },
+      {
+        "id": "884228",
+        "name": "苔原风味刺身",
+        "en": "Tundra Style Sashimi",
+        "category": "方块食物"
+      },
+      {
+        "id": "884229",
+        "name": "寒带风味刺身",
+        "en": "Frost Style Sashimi",
+        "category": "方块食物"
+      },
+      {
+        "id": "964850",
+        "name": "一盘水煎包",
+        "en": "Plate of Shengjian Mantou",
+        "category": "拼盘"
+      },
+      {
+        "id": "964851",
+        "name": "一盘包子",
+        "en": "Plate of Baozi",
+        "category": "拼盘"
+      },
+      {
+        "id": "964852",
+        "name": "一盘青团",
+        "en": "Plate of Qingtuan",
+        "category": "拼盘"
+      },
+      {
+        "id": "964853",
+        "name": "一盘牛皮糖",
+        "en": "Plate of Sticky Candy",
+        "category": "拼盘"
+      },
+      {
+        "id": "964854",
+        "name": "一盘糍粑",
+        "en": "Plate of Sticky Rice Cakes",
+        "category": "拼盘"
+      },
+      {
+        "id": "964855",
+        "name": "一盘粽子",
+        "en": "Plate of Zongzi",
+        "category": "拼盘"
+      },
+      {
+        "id": "964856",
+        "name": "浆果拼盘",
+        "en": "Berry Platter",
+        "category": "拼盘"
+      },
+      {
+        "id": "964857",
+        "name": "苹果拼盘",
+        "en": "Apple Platter",
+        "category": "拼盘"
+      },
+      {
+        "id": "964858",
+        "name": "番茄拼盘",
+        "en": "Tomato Platter",
+        "category": "拼盘"
+      },
+      {
+        "id": "964859",
+        "name": "西瓜拼盘",
+        "en": "Watermelon Platter",
+        "category": "拼盘"
+      },
+      {
+        "id": "964860",
+        "name": "紫颂果拼盘",
+        "en": "Chorus Fruit Platter",
+        "category": "拼盘"
+      },
+      {
+        "id": "884208",
+        "name": "黑暗料理",
+        "en": "Dark Cuisine",
+        "category": "失败品"
+      },
+      {
+        "id": "884209",
+        "name": "谜之炒菜",
+        "en": "Suspicious Stir-Fry",
+        "category": "失败品"
+      },
+      {
+        "id": "942242",
+        "name": "麦香乌龙茶",
+        "en": "Wheat Aroma Oolong Tea",
+        "category": "饮品"
+      },
+      {
+        "id": "942243",
+        "name": "花茶",
+        "en": "Flower Tea",
+        "category": "饮品"
+      },
+      {
+        "id": "942244",
+        "name": "冻顶乌龙茶",
+        "en": "Dong Ding Oolong",
+        "category": "饮品"
+      },
+      {
+        "id": "942252",
+        "name": "铁观音",
+        "en": "Tieguanyin",
+        "category": "饮品"
+      },
+      {
+        "id": "942253",
+        "name": "碧螺春",
+        "en": "Biluochun",
+        "category": "饮品"
+      },
+      {
+        "id": "942254",
+        "name": "樱吹雪",
+        "en": "Sakura Fubuki",
+        "category": "饮品"
+      },
+      {
+        "id": "998538",
+        "name": "瓦罐奶茶",
+        "en": "Clay Pot Milk Tea",
+        "category": "饮品"
+      },
+      {
+        "id": "998545",
+        "name": "谜之茶",
+        "en": "Mystery Tea",
+        "category": "饮品"
+      },
+      {
+        "id": "998546",
+        "name": "酥油茶",
+        "en": "Butter Tea",
+        "category": "饮品"
+      },
+      {
+        "id": "884108",
+        "name": "汤锅盖",
+        "en": "Stockpot Lid",
+        "category": "工具"
+      },
+      {
+        "id": "884121",
+        "name": "锅铲",
+        "en": "Kitchen Shovel",
+        "category": "工具"
+      },
+      {
+        "id": "884429",
+        "name": "菜刀",
+        "en": "Kitchen Knife",
+        "category": "工具"
+      },
+      {
+        "id": "891995",
+        "name": "嬗变饭袋",
+        "en": "Transmutation Lunch Bag",
+        "category": "工具"
+      },
+      {
+        "id": "897915",
+        "name": "镰刀",
+        "en": "Sickle",
+        "category": "工具"
+      },
+      {
+        "id": "884230",
+        "name": "农夫套装",
+        "en": "Farmer's Suit",
+        "category": "装备"
+      },
+      {
+        "id": "884183",
+        "name": "爆炒牛杂",
+        "en": "Stir-fried Beef Offal",
+        "category": "已移除"
+      },
+      {
+        "id": "884184",
+        "name": "爆炒牛杂盖饭",
+        "en": "Stir-fried Beef Offal Rice Bowl",
+        "category": "已移除"
+      },
+      {
+        "id": "884191",
+        "name": "田园杂蔬",
+        "en": "Country Style Mixed Vegetables",
+        "category": "已移除"
+      },
+      {
+        "id": "884194",
+        "name": "红烧鱼盖饭",
+        "en": "Braised Fish Rice Bowl",
+        "category": "已移除"
+      },
+      {
+        "id": "884195",
+        "name": "辣子鸡盖饭",
+        "en": "Spicy Chicken Rice Bowl",
+        "category": "已移除"
+      },
+      {
+        "id": "884196",
+        "name": "迷之炒菜盖饭",
+        "en": "Suspicious Stir-Fry Rice Bowl",
+        "category": "已移除"
+      },
+      {
+        "id": "884218",
+        "name": "烧鸟串",
+        "en": "Yakitori",
+        "category": "已移除"
+      },
+      {
+        "id": "892151",
+        "name": "生驴肉",
+        "en": "Raw Donkey Meat",
+        "category": "已移除"
+      },
+      {
+        "id": "892152",
+        "name": "熟驴肉",
+        "en": "Cooked Donkey Meat",
+        "category": "已移除"
+      },
+      {
+        "id": "892319",
+        "name": "驴肉汤",
+        "en": "Donkey Soup",
+        "category": "已移除"
+      }
+    ]
+  },
+  "corndelight": {
+    "classId": 5646,
+    "items": [
+      {
+        "id": "930834",
+        "name": "玉米芯",
+        "en": "Corncob",
+        "category": "材料"
+      },
+      {
+        "id": "569405",
+        "name": "箱装玉米",
+        "en": "Corn Crate",
+        "category": "建筑方块"
+      },
+      {
+        "id": "569406",
+        "name": "袋装玉米粒",
+        "en": "Corn Kernel Bag",
+        "category": "建筑方块"
+      },
+      {
+        "id": "930835",
+        "name": "玉米烟斗",
+        "en": "cob pipe",
+        "category": "装饰品"
+      },
+      {
+        "id": "569404",
+        "name": "野生玉米",
+        "en": "Wild Corn",
+        "category": "作物"
+      },
+      {
+        "id": "569408",
+        "name": "玉米粒",
+        "en": "Corn Kernel",
+        "category": "作物"
+      },
+      {
+        "id": "569407",
+        "name": "玉米",
+        "en": "Maize",
+        "category": "食材"
+      },
+      {
+        "id": "569415",
+        "name": "玉米面糊",
+        "en": "Cornbread Batter",
+        "category": "食材"
+      },
+      {
+        "id": "569417",
+        "name": "生玉米面饼",
+        "en": "Raw Tortilla",
+        "category": "食材"
+      },
+      {
+        "id": "569409",
+        "name": "烤玉米",
+        "en": "Grilled Corn",
+        "category": "食物"
+      },
+      {
+        "id": "569410",
+        "name": "煮玉米",
+        "en": "Boiled Corn",
+        "category": "食物"
+      },
+      {
+        "id": "569411",
+        "name": "爆米花",
+        "en": "Popcorn",
+        "category": "食物"
+      },
+      {
+        "id": "569412",
+        "name": "奶香玉米粒",
+        "en": "Creamed Corn",
+        "category": "食物"
+      },
+      {
+        "id": "569413",
+        "name": "玉米浓汤",
+        "en": "Corn Soup",
+        "category": "食物"
+      },
+      {
+        "id": "569416",
+        "name": "玉米面包",
+        "en": "Cornbread",
+        "category": "食物"
+      },
+      {
+        "id": "569418",
+        "name": "墨西哥玉米饼",
+        "en": "Tortilla",
+        "category": "食物"
+      },
+      {
+        "id": "569419",
+        "name": "塔可",
+        "en": "Taco",
+        "category": "食物"
+      },
+      {
+        "id": "569420",
+        "name": "玉米面包填馅",
+        "en": "Cornbread Stuffing",
+        "category": "食物"
+      },
+      {
+        "id": "679326",
+        "name": "焦糖爆米花",
+        "en": "Caramel Popcorn",
+        "category": "食物"
+      },
+      {
+        "id": "679328",
+        "name": "烤奶酪辣味玉米片",
+        "en": "Nachos",
+        "category": "食物"
+      },
+      {
+        "id": "679329",
+        "name": "墨西哥玉米片",
+        "en": "Tortilla Chip",
+        "category": "食物"
+      },
+      {
+        "id": "679330",
+        "name": "玉米热狗",
+        "en": "Corn Dog",
+        "category": "食物"
+      },
+      {
+        "id": "679331",
+        "name": "经典玉米热狗",
+        "en": "Classic Corn Dog",
+        "category": "食物"
+      },
+      {
+        "id": "679327",
+        "name": "烤奶酪辣味玉米片",
+        "en": "Nachos",
+        "category": "食物"
+      },
+      {
+        "id": "930833",
+        "name": "爆米花桶",
+        "en": "Popcorn Bucket",
+        "category": "食物"
+      },
+      {
+        "id": "569414",
+        "name": "奶香玉米饮",
+        "en": "Creamy Corn Drink",
+        "category": "饮品"
+      }
+    ]
+  },
+  "crabbersdelight": {
+    "classId": 11415,
+    "items": [
+      {
+        "id": "753800",
+        "name": "珍珠",
+        "en": "Pearl",
+        "category": "资源"
+      },
+      {
+        "id": "887721",
+        "name": "罐头",
+        "en": "Can",
+        "category": "资源"
+      },
+      {
+        "id": "931043",
+        "name": "椰子",
+        "en": "Coconut",
+        "category": "资源"
+      },
+      {
+        "id": "931091",
+        "name": "珊瑚残片",
+        "en": "Coral Fragments",
+        "category": "资源"
+      },
+      {
+        "id": "931105",
+        "name": "鱼骨",
+        "en": "Fish Bones",
+        "category": "资源"
+      },
+      {
+        "id": "753830",
+        "name": "捕蟹笼",
+        "en": "Crab Trap",
+        "category": "设备"
+      },
+      {
+        "id": "931022",
+        "name": "Palm Wooden Blocks",
+        "en": "",
+        "category": "装饰方块"
+      },
+      {
+        "id": "753824",
+        "name": "桶装螃蟹",
+        "en": "Crab Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753825",
+        "name": "桶装蛤蜊",
+        "en": "Clam Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753826",
+        "name": "桶装龙虾",
+        "en": "Clawster Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753827",
+        "name": "桶装虾",
+        "en": "Shrimp Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753828",
+        "name": "鹦鹉螺块",
+        "en": "Nautilus Shell Block",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753829",
+        "name": "珍珠块",
+        "en": "Pearl Block",
+        "category": "建筑方块"
+      },
+      {
+        "id": "772345",
+        "name": "桶装鱼",
+        "en": "Fish Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "931048",
+        "name": "箱装椰子",
+        "en": "Coconut Crate",
+        "category": "建筑方块"
+      },
+      {
+        "id": "931100",
+        "name": "桶装青蛙腿",
+        "en": "Frog Leg Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "931101",
+        "name": "桶装发光鱿鱼",
+        "en": "Glow Squid Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "931102",
+        "name": "桶装鱿鱼",
+        "en": "Squid Barrel",
+        "category": "建筑方块"
+      },
+      {
+        "id": "931104",
+        "name": "鳞甲块",
+        "en": "Scute Block",
+        "category": "建筑方块"
+      },
+      {
+        "id": "753807",
+        "name": "蛤蜊",
+        "en": "Clam",
+        "category": "装饰品"
+      },
+      {
+        "id": "931047",
+        "name": "Seashells",
+        "en": "",
+        "category": "装饰品"
+      },
+      {
+        "id": "931049",
+        "name": "Fish Plaque",
+        "en": "",
+        "category": "装饰品"
+      },
+      {
+        "id": "753801",
+        "name": "螃蟹",
+        "en": "Crab",
+        "category": "食物"
+      },
+      {
+        "id": "753802",
+        "name": "熟螃蟹",
+        "en": "Cooked Crab",
+        "category": "食物"
+      },
+      {
+        "id": "753803",
+        "name": "龙虾",
+        "en": "Clawster",
+        "category": "食物"
+      },
+      {
+        "id": "753804",
+        "name": "熟龙虾",
+        "en": "Cooked Clawster",
+        "category": "食物"
+      },
+      {
+        "id": "753805",
+        "name": "虾",
+        "en": "Shrimp",
+        "category": "食物"
+      },
+      {
+        "id": "753806",
+        "name": "熟虾",
+        "en": "Cooked Shrimp",
+        "category": "食物"
+      },
+      {
+        "id": "753808",
+        "name": "生蛤蜊肉",
+        "en": "Raw Clam Meat",
+        "category": "食物"
+      },
+      {
+        "id": "753809",
+        "name": "熟蛤蜊肉",
+        "en": "Cooked Clam Meat",
+        "category": "食物"
+      },
+      {
+        "id": "753810",
+        "name": "海带奶昔",
+        "en": "Kelp Shake",
+        "category": "食物"
+      },
+      {
+        "id": "753811",
+        "name": "蟹肉饼",
+        "en": "Crab Cakes",
+        "category": "食物"
+      },
+      {
+        "id": "753812",
+        "name": "蟹腿",
+        "en": "Crab Leg",
+        "category": "食物"
+      },
+      {
+        "id": "753813",
+        "name": "烤鱼柳",
+        "en": "Fish Stick",
+        "category": "食物"
+      },
+      {
+        "id": "753814",
+        "name": "海陆大餐",
+        "en": "Surf 'n Turf",
+        "category": "食物"
+      },
+      {
+        "id": "753815",
+        "name": "烤虾串",
+        "en": "Shrimp Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "753816",
+        "name": "蛤蜊大杂烩",
+        "en": "Clam Bake",
+        "category": "食物"
+      },
+      {
+        "id": "753817",
+        "name": "蛤蜊浓汤",
+        "en": "Clam Chowder",
+        "category": "食物"
+      },
+      {
+        "id": "753818",
+        "name": "熟热带鱼",
+        "en": "Cooked Tropical Fish",
+        "category": "食物"
+      },
+      {
+        "id": "753819",
+        "name": "热带鱼片",
+        "en": "Tropical Fish Slice",
+        "category": "食物"
+      },
+      {
+        "id": "753820",
+        "name": "熟热带鱼片",
+        "en": "Cooked Tropical Fish Slice",
+        "category": "食物"
+      },
+      {
+        "id": "753821",
+        "name": "法式贝类浓汤",
+        "en": "Bisque",
+        "category": "食物"
+      },
+      {
+        "id": "753822",
+        "name": "海鲜秋葵浓汤",
+        "en": "Seafood Gumbo",
+        "category": "食物"
+      },
+      {
+        "id": "753823",
+        "name": "填馅鹦鹉螺酿",
+        "en": "Stuffed Nautilus Shell",
+        "category": "食物"
+      },
+      {
+        "id": "804506",
+        "name": "河豚片",
+        "en": "Pufferfish Slice",
+        "category": "食物"
+      },
+      {
+        "id": "804507",
+        "name": "熟河豚片",
+        "en": "Cooked Pufferfish Slice",
+        "category": "食物"
+      },
+      {
+        "id": "804511",
+        "name": "泡菜罐",
+        "en": "Jar of Pickles",
+        "category": "食物"
+      },
+      {
+        "id": "804512",
+        "name": "海泡菜汁",
+        "en": "Sea Pickle Juice",
+        "category": "食物"
+      },
+      {
+        "id": "804513",
+        "name": "虾炒饭",
+        "en": "Shrimp Fried Rice",
+        "category": "食物"
+      },
+      {
+        "id": "931044",
+        "name": "半颗椰子",
+        "en": "Coconut Halve",
+        "category": "食物"
+      },
+      {
+        "id": "931045",
+        "name": "椰奶",
+        "en": "Coconut Milk",
+        "category": "食物"
+      },
+      {
+        "id": "931046",
+        "name": "椰子布丁",
+        "en": "Coconut Pudding",
+        "category": "食物"
+      },
+      {
+        "id": "931097",
+        "name": "生青蛙腿",
+        "en": "Raw Frog Leg",
+        "category": "食物"
+      },
+      {
+        "id": "931098",
+        "name": "熟青蛙腿",
+        "en": "Cooked Frog Leg",
+        "category": "食物"
+      },
+      {
+        "id": "931099",
+        "name": "青蛙腿烤串",
+        "en": "Frog Leg Kebab",
+        "category": "食物"
+      },
+      {
+        "id": "931103",
+        "name": "鱿鱼烤串",
+        "en": "Squid Kebab",
+        "category": "食物"
+      },
+      {
+        "id": "931106",
+        "name": "珊瑚脆片",
+        "en": "Coral Crunch",
+        "category": "食物"
+      },
+      {
+        "id": "931135",
+        "name": "生鱿鱼须",
+        "en": "Raw Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931136",
+        "name": "熟鱿鱼须",
+        "en": "Cooked Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931137",
+        "name": "生发光鱿鱼须",
+        "en": "Raw Glow Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931138",
+        "name": "熟发光鱿鱼须",
+        "en": "Cooked Glow Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931139",
+        "name": "生青蛙腿",
+        "en": "Raw Frog Leg",
+        "category": "食物"
+      },
+      {
+        "id": "931140",
+        "name": "熟青蛙腿",
+        "en": "Cooked Frog Leg",
+        "category": "食物"
+      },
+      {
+        "id": "931142",
+        "name": "青蛙腿烤串",
+        "en": "Frog Leg Kebab",
+        "category": "食物"
+      },
+      {
+        "id": "931144",
+        "name": "珊瑚脆片",
+        "en": "Coral Crunch",
+        "category": "食物"
+      },
+      {
+        "id": "931093",
+        "name": "生鱿鱼须",
+        "en": "Raw Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931094",
+        "name": "熟鱿鱼须",
+        "en": "Cooked Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931095",
+        "name": "生发光鱿鱼须",
+        "en": "Raw Glow Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931096",
+        "name": "熟发光鱿鱼须",
+        "en": "Cooked Glow Squid Tentacles",
+        "category": "食物"
+      },
+      {
+        "id": "931107",
+        "name": "墨盲药水",
+        "en": "Potion of Inkiness",
+        "category": "药水"
+      },
+      {
+        "id": "772338",
+        "name": "螃蟹桶",
+        "en": "Crab Bucket",
+        "category": "工具"
+      },
+      {
+        "id": "772346",
+        "name": "诱饵桶",
+        "en": "Bucket of Chum",
+        "category": "工具"
+      },
+      {
+        "id": "804508",
+        "name": "蟹钳",
+        "en": "Crab Claw",
+        "category": "工具"
+      },
+      {
+        "id": "931021",
+        "name": "Coconut Helmet",
+        "en": "",
+        "category": "装备"
+      },
+      {
+        "id": "931134",
+        "name": "珍珠项链",
+        "en": "Pearl Necklace",
+        "category": "装备"
+      },
+      {
+        "id": "931040",
+        "name": "Palm Boat",
+        "en": "",
+        "category": "载具"
+      },
+      {
+        "id": "931041",
+        "name": "Palm Boat with Chest",
+        "en": "",
+        "category": "载具"
+      },
+      {
+        "id": "772333",
+        "name": "螃蟹刷怪蛋",
+        "en": "Spawn Crab",
+        "category": "仅创造"
+      }
+    ]
+  },
+  "endsdelight": {
+    "classId": 6298,
+    "items": [
+      {
+        "id": "583426",
+        "name": "末影珍珠粒",
+        "en": "Ender Pearl Grain",
+        "category": "材料"
+      },
+      {
+        "id": "583427",
+        "name": "紫颂果粒",
+        "en": "Chorus Fruit Grain",
+        "category": "材料"
+      },
+      {
+        "id": "622350",
+        "name": "无法孵化的龙蛋",
+        "en": "Non Hatchable Dragon Egg",
+        "category": "材料"
+      },
+      {
+        "id": "622351",
+        "name": "龙蛋壳",
+        "en": "Dragon Egg Shell",
+        "category": "材料"
+      },
+      {
+        "id": "626931",
+        "name": "干紫颂花",
+        "en": "Dried Chorus Flower",
+        "category": "材料"
+      },
+      {
+        "id": "643790",
+        "name": "紫颂多肉植物",
+        "en": "Chorus Succulent",
+        "category": "材料"
+      },
+      {
+        "id": "698890",
+        "name": "龙齿",
+        "en": "Dragon Tooth",
+        "category": "材料"
+      },
+      {
+        "id": "659428",
+        "name": "末地炉灶",
+        "en": "End Stove",
+        "category": "设备"
+      },
+      {
+        "id": "698888",
+        "name": "箱装紫颂果",
+        "en": "Chorus Fruit Crate",
+        "category": "建筑方块"
+      },
+      {
+        "id": "583428",
+        "name": "紫颂果奶茶",
+        "en": "Chorus Fruit Milk Tea",
+        "category": "食物"
+      },
+      {
+        "id": "583429",
+        "name": "珍珠奶茶",
+        "en": "Bubble Tea",
+        "category": "食物"
+      },
+      {
+        "id": "583430",
+        "name": "潜影贝肉",
+        "en": "Shulker Meat",
+        "category": "食物"
+      },
+      {
+        "id": "583431",
+        "name": "潜影贝肉片",
+        "en": "Shulker Meat Slice",
+        "category": "食物"
+      },
+      {
+        "id": "583432",
+        "name": "爆炒潜影贝",
+        "en": "Stir Fried Shulker Meat",
+        "category": "食物"
+      },
+      {
+        "id": "585676",
+        "name": "香煎龙蛋",
+        "en": "Fried Dragon Egg",
+        "category": "食物"
+      },
+      {
+        "id": "594071",
+        "name": "龙息汽水",
+        "en": "Dragon's Breath Soda",
+        "category": "食物"
+      },
+      {
+        "id": "619632",
+        "name": "龙腿",
+        "en": "Dragon Leg",
+        "category": "食物"
+      },
+      {
+        "id": "619633",
+        "name": "烟熏龙腿",
+        "en": "Smoked Dragon Leg",
+        "category": "食物"
+      },
+      {
+        "id": "622345",
+        "name": "紫颂果酒",
+        "en": "Chorus Fruit Wine",
+        "category": "食物"
+      },
+      {
+        "id": "622346",
+        "name": "紫颂果冰棍",
+        "en": "Chorus Fruit Popsicle",
+        "category": "食物"
+      },
+      {
+        "id": "622347",
+        "name": "龙息紫颂汤",
+        "en": "Dragon's Breath and Chorus Soup",
+        "category": "食物"
+      },
+      {
+        "id": "622349",
+        "name": "龙蛋液",
+        "en": "Liquid Dragon Egg",
+        "category": "食物"
+      },
+      {
+        "id": "626928",
+        "name": "生龙肉块",
+        "en": "Raw Dragon Meat Cuts",
+        "category": "食物"
+      },
+      {
+        "id": "626930",
+        "name": "末地烤串",
+        "en": "End Barbecue Stick",
+        "category": "食物"
+      },
+      {
+        "id": "626932",
+        "name": "生龙肉",
+        "en": "Raw Dragon Meat",
+        "category": "食物"
+      },
+      {
+        "id": "626933",
+        "name": "紫颂花茶",
+        "en": "Chorus Flower Tea",
+        "category": "食物"
+      },
+      {
+        "id": "626934",
+        "name": "烤潜影贝",
+        "en": "Roasted Shulker Meat",
+        "category": "食物"
+      },
+      {
+        "id": "626935",
+        "name": "烤潜影贝肉片",
+        "en": "Roasted Shulker Meat Slice",
+        "category": "食物"
+      },
+      {
+        "id": "626936",
+        "name": "烤龙肉",
+        "en": "Roasted Dragon Meat",
+        "category": "食物"
+      },
+      {
+        "id": "626937",
+        "name": "生末影螨肉",
+        "en": "Raw Endermite Meat",
+        "category": "食物"
+      },
+      {
+        "id": "626938",
+        "name": "烤龙肉块",
+        "en": "Roasted Dragon Meat Cuts",
+        "category": "食物"
+      },
+      {
+        "id": "626939",
+        "name": "紫颂果派",
+        "en": "Chorus Fruit Pie",
+        "category": "食物"
+      },
+      {
+        "id": "626940",
+        "name": "紫颂果派切片",
+        "en": "Slice of Chorus Fruit Pie",
+        "category": "食物"
+      },
+      {
+        "id": "626944",
+        "name": "碗装龙肉炖",
+        "en": "Bowl of Dragon Meat Stew",
+        "category": "食物"
+      },
+      {
+        "id": "643792",
+        "name": "碗装龙蛋羹",
+        "en": "Bowl of Steamed Dragon Egg",
+        "category": "食物"
+      },
+      {
+        "id": "643793",
+        "name": "盘装炭烧潜影贝",
+        "en": "Plate of Grilled Shulker",
+        "category": "食物"
+      },
+      {
+        "id": "643794",
+        "name": "紫颂花饼",
+        "en": "Chorus Flower Pie",
+        "category": "食物"
+      },
+      {
+        "id": "643797",
+        "name": "末地混合沙拉",
+        "en": "End Mixed Salad",
+        "category": "食物"
+      },
+      {
+        "id": "643798",
+        "name": "什锦沙拉",
+        "en": "Assorted Salad",
+        "category": "食物"
+      },
+      {
+        "id": "698891",
+        "name": "末影螨肉干",
+        "en": "Dried Endermite Meat",
+        "category": "食物"
+      },
+      {
+        "id": "698893",
+        "name": "填馅米糕",
+        "en": "Stuffed Rice Cake",
+        "category": "食物"
+      },
+      {
+        "id": "698894",
+        "name": "紫颂曲奇",
+        "en": "Chorus Cookie",
+        "category": "食物"
+      },
+      {
+        "id": "698895",
+        "name": "螨肉珍珠粥",
+        "en": "Ender Congee",
+        "category": "食物"
+      },
+      {
+        "id": "698896",
+        "name": "烤龙排",
+        "en": "Roasted Dragon Steak",
+        "category": "食物"
+      },
+      {
+        "id": "698898",
+        "name": "盘装浇汁龙腿",
+        "en": "Plate of Dragon Leg with Sauce",
+        "category": "食物"
+      },
+      {
+        "id": "809345",
+        "name": "末影人脆骨",
+        "en": "Enderman Gristle",
+        "category": "食物"
+      },
+      {
+        "id": "809346",
+        "name": "紫颂酱",
+        "en": "Chorus Sauce",
+        "category": "食物"
+      },
+      {
+        "id": "809347",
+        "name": "潜影煎混合物",
+        "en": "Shulker Omelette Mixture",
+        "category": "食物"
+      },
+      {
+        "id": "809348",
+        "name": "潜影煎",
+        "en": "Shulker Omelette",
+        "category": "食物"
+      },
+      {
+        "id": "809349",
+        "name": "生末影肉肠",
+        "en": "Raw Ender Sausage",
+        "category": "食物"
+      },
+      {
+        "id": "809350",
+        "name": "末影肉肠",
+        "en": "Ender Sausage",
+        "category": "食物"
+      },
+      {
+        "id": "809351",
+        "name": "末影竹筒饭",
+        "en": "Ender Bamboo Rice",
+        "category": "食物"
+      },
+      {
+        "id": "809352",
+        "name": "潜影汤",
+        "en": "Shulker Soup",
+        "category": "食物"
+      },
+      {
+        "id": "809353",
+        "name": "末影汤面",
+        "en": "Ender Noodle",
+        "category": "食物"
+      },
+      {
+        "id": "809354",
+        "name": "末影脆骨炖",
+        "en": "Enderman Gristle Stew",
+        "category": "食物"
+      },
+      {
+        "id": "643791",
+        "name": "炭烧潜影贝",
+        "en": "Grilled Shulker",
+        "category": "食物"
+      },
+      {
+        "id": "643795",
+        "name": "龙蛋羹",
+        "en": "Steamed Dragon Egg",
+        "category": "食物"
+      },
+      {
+        "id": "643796",
+        "name": "龙肉炖",
+        "en": "Dragon Meat Stew",
+        "category": "食物"
+      },
+      {
+        "id": "698897",
+        "name": "浇汁龙腿",
+        "en": "Dragon Leg with Sauce",
+        "category": "食物"
+      },
+      {
+        "id": "626924",
+        "name": "龙蛋壳刀",
+        "en": "Dragon Egg Shell Knife",
+        "category": "工具"
+      },
+      {
+        "id": "626941",
+        "name": "末地石刀",
+        "en": "End Stone Knife",
+        "category": "工具"
+      },
+      {
+        "id": "626942",
+        "name": "紫珀刀",
+        "en": "Purpur Knife",
+        "category": "工具"
+      },
+      {
+        "id": "698889",
+        "name": "龙齿刀",
+        "en": "Dragon Tooth Knife",
+        "category": "工具"
+      },
+      {
+        "id": "622348",
+        "name": "龙蛋壳",
+        "en": "Dragon Egg Shell",
+        "category": "已移除"
+      },
+      {
+        "id": "622352",
+        "name": "龙蛋研究笔记",
+        "en": "Dragon Egg Research Notes",
+        "category": "已移除"
+      },
+      {
+        "id": "622353",
+        "name": "烤米糕（紫颂果馅）",
+        "en": "Baked Rice Cake (With Chorus Fruit Filling)",
+        "category": "已移除"
+      },
+      {
+        "id": "626925",
+        "name": "较大的龙蛋壳碎片",
+        "en": "Larger Dragon Egg Shell",
+        "category": "已移除"
+      },
+      {
+        "id": "626926",
+        "name": "末影人肢",
+        "en": "Enderman Limb",
+        "category": "已移除"
+      },
+      {
+        "id": "626927",
+        "name": "碗装龙蛋液",
+        "en": "Bowl of Liquid Dragon Egg",
+        "category": "已移除"
+      },
+      {
+        "id": "626929",
+        "name": "烤末影螨",
+        "en": "Roasted Endermite Meat",
+        "category": "已移除"
+      },
+      {
+        "id": "626943",
+        "name": "末地石块",
+        "en": "Small End Stone",
+        "category": "已移除"
+      },
+      {
+        "id": "698892",
+        "name": "末影酱",
+        "en": "Ender Sauce",
+        "category": "已移除"
+      }
+    ]
+  },
+  "barbequesdelight": {
+    "classId": 14508,
+    "items": [
+      {
+        "id": "797610",
+        "name": "生鳕鱼肉串",
+        "en": "Raw Cod Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797612",
+        "name": "生鲑鱼肉串",
+        "en": "Raw Salmon Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797614",
+        "name": "生鸡肉串",
+        "en": "Raw Chicken Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797616",
+        "name": "生羊肉串",
+        "en": "Raw Lamb Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797618",
+        "name": "生兔肉串",
+        "en": "Raw Rabbit Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797620",
+        "name": "猪肉香肠串",
+        "en": "Pork Sausage Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797622",
+        "name": "土豆串",
+        "en": "Potato Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "931378",
+        "name": "生蘑菇串",
+        "en": "Raw Mushroom Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "931379",
+        "name": "生牛肉串",
+        "en": "Raw Beef Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "931380",
+        "name": "生果蔬串",
+        "en": "Raw Vegetable Skewer",
+        "category": "材料"
+      },
+      {
+        "id": "797604",
+        "name": "孜然粉",
+        "en": "Cumin Powder",
+        "category": "调料"
+      },
+      {
+        "id": "797605",
+        "name": "胡椒粉",
+        "en": "Pepper Powder",
+        "category": "调料"
+      },
+      {
+        "id": "797606",
+        "name": "辣椒粉",
+        "en": "Chilli Powder",
+        "category": "调料"
+      },
+      {
+        "id": "931375",
+        "name": "烤肉酱",
+        "en": "Barbeque Sauce",
+        "category": "调料"
+      },
+      {
+        "id": "931376",
+        "name": "蜂蜜芥末酱",
+        "en": "Honey Mustard Sauce",
+        "category": "调料"
+      },
+      {
+        "id": "931377",
+        "name": "布法罗酱",
+        "en": "Buffalo Sauce",
+        "category": "调料"
+      },
+      {
+        "id": "797602",
+        "name": "烧烤架",
+        "en": "Grill",
+        "category": "功能方块"
+      },
+      {
+        "id": "797603",
+        "name": "配料盆",
+        "en": "Ingredients Basin",
+        "category": "功能方块"
+      },
+      {
+        "id": "931385",
+        "name": "托盘",
+        "en": "Tray",
+        "category": "功能方块"
+      },
+      {
+        "id": "797607",
+        "name": "烧焦的食物",
+        "en": "Burnt Food",
+        "category": "食物"
+      },
+      {
+        "id": "797608",
+        "name": "烧烤卷饼",
+        "en": "Kebab Wrap",
+        "category": "食物"
+      },
+      {
+        "id": "797609",
+        "name": "烧烤三明治",
+        "en": "Kebab Sandwich",
+        "category": "食物"
+      },
+      {
+        "id": "797611",
+        "name": "熟鳕鱼肉串",
+        "en": "Cooked Cod Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797613",
+        "name": "熟鲑鱼肉串",
+        "en": "Cooked Salmon Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797615",
+        "name": "熟鸡肉串",
+        "en": "Cooked Chicken Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797617",
+        "name": "熟羊肉串",
+        "en": "Cooked Lamb Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797619",
+        "name": "熟兔肉串",
+        "en": "Cooked Rabbit Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797621",
+        "name": "烤猪肉香肠",
+        "en": "Grilled Pork Sausage Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "797623",
+        "name": "烤土豆串",
+        "en": "Baked Potato Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "931381",
+        "name": "烤蘑菇串",
+        "en": "Grilled Mushroom Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "931382",
+        "name": "烤牛肉串",
+        "en": "Grilled Beef Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "931383",
+        "name": "烤果蔬串",
+        "en": "Grilled Vegetable Skewer",
+        "category": "食物"
+      },
+      {
+        "id": "931384",
+        "name": "烤肉盖饭",
+        "en": "Bibimbap",
+        "category": "食物"
+      }
+    ]
+  },
+  "brewinandchewin": {
+    "classId": 6829,
+    "items": [
+      {
+        "id": "607331",
+        "name": "酒杯",
+        "en": "Tankard",
+        "category": "材料"
+      },
+      {
+        "id": "607330",
+        "name": "发酵桶",
+        "en": "Keg",
+        "category": "设备"
+      },
+      {
+        "id": "918757",
+        "name": "箱装冰",
+        "en": "Ice Crate",
+        "category": "设备"
+      },
+      {
+        "id": "918758",
+        "name": "加热桶",
+        "en": "Heating Cask",
+        "category": "设备"
+      },
+      {
+        "id": "863946",
+        "name": "杯垫",
+        "en": "Coaster",
+        "category": "装饰品"
+      },
+      {
+        "id": "607348",
+        "name": "泡菜",
+        "en": "Kimchi",
+        "category": "食物"
+      },
+      {
+        "id": "607349",
+        "name": "肉干",
+        "en": "Jerky",
+        "category": "食物"
+      },
+      {
+        "id": "607350",
+        "name": "腌泡菜",
+        "en": "Pickled Pickles",
+        "category": "食物"
+      },
+      {
+        "id": "607351",
+        "name": "腌鱼",
+        "en": "Kippers",
+        "category": "食物"
+      },
+      {
+        "id": "607352",
+        "name": "可可软糖",
+        "en": "Cocoa Fudge",
+        "category": "食物"
+      },
+      {
+        "id": "607353",
+        "name": "淡黄奶酪轮",
+        "en": "Flaxen Cheese Wheel",
+        "category": "食物"
+      },
+      {
+        "id": "607354",
+        "name": "未熟成的淡黄奶酪轮",
+        "en": "Unripe Flaxen Cheese Wheel",
+        "category": "食物"
+      },
+      {
+        "id": "607355",
+        "name": "绯红奶酪轮",
+        "en": "Scarlet Cheese Wheel",
+        "category": "食物"
+      },
+      {
+        "id": "607356",
+        "name": "未熟成的绯红奶酪轮",
+        "en": "Unripe Scarlet Cheese Wheel",
+        "category": "食物"
+      },
+      {
+        "id": "607357",
+        "name": "淡黄奶酪切块",
+        "en": "Flaxen Cheese Wedge",
+        "category": "食物"
+      },
+      {
+        "id": "607358",
+        "name": "绯红奶酪切块",
+        "en": "Scarlet Cheese Wedge",
+        "category": "食物"
+      },
+      {
+        "id": "607359",
+        "name": "披萨",
+        "en": "Pizza",
+        "category": "食物"
+      },
+      {
+        "id": "607360",
+        "name": "披萨切片",
+        "en": "Pizza Slice",
+        "category": "食物"
+      },
+      {
+        "id": "607361",
+        "name": "火腿奶酪三明治",
+        "en": "Ham And Cheese Sandwich",
+        "category": "食物"
+      },
+      {
+        "id": "918661",
+        "name": "奶酪意面",
+        "en": "Pasta with Cheese",
+        "category": "食物"
+      },
+      {
+        "id": "918751",
+        "name": "奶油洋葱汤",
+        "en": "Creamy Onion Soup",
+        "category": "食物"
+      },
+      {
+        "id": "918752",
+        "name": "发光浆果酱",
+        "en": "Glow Berry Marmalade",
+        "category": "食物"
+      },
+      {
+        "id": "918753",
+        "name": "苹果果冻",
+        "en": "Apple Jelly",
+        "category": "食物"
+      },
+      {
+        "id": "918754",
+        "name": "甜浆果酱",
+        "en": "Sweet Berry Jam",
+        "category": "食物"
+      },
+      {
+        "id": "918755",
+        "name": "蔬菜欧姆蛋",
+        "en": "Vegetable Omelet",
+        "category": "食物"
+      },
+      {
+        "id": "918756",
+        "name": "绯红波兰饺子",
+        "en": "Scarlet Pierogi",
+        "category": "食物"
+      },
+      {
+        "id": "925670",
+        "name": "锅装火辣奶酪火锅",
+        "en": "Pot of Fiery Fondue",
+        "category": "食物"
+      },
+      {
+        "id": "925772",
+        "name": "惊悚千层面",
+        "en": "Horror Lasagna",
+        "category": "食物"
+      },
+      {
+        "id": "925773",
+        "name": "火辣奶酪火锅",
+        "en": "Fiery Fondue",
+        "category": "食物"
+      },
+      {
+        "id": "925774",
+        "name": "乳蛋饼",
+        "en": "Quiche",
+        "category": "食物"
+      },
+      {
+        "id": "925775",
+        "name": "乳蛋饼切片",
+        "en": "Quiche Slice",
+        "category": "食物"
+      },
+      {
+        "id": "607332",
+        "name": "啤酒",
+        "en": "Beer",
+        "category": "饮品"
+      },
+      {
+        "id": "607333",
+        "name": "伏特加",
+        "en": "Vodka",
+        "category": "饮品"
+      },
+      {
+        "id": "607334",
+        "name": "蜂蜜酒",
+        "en": "Mead",
+        "category": "饮品"
+      },
+      {
+        "id": "607335",
+        "name": "米酒",
+        "en": "Rice Wine",
+        "category": "饮品"
+      },
+      {
+        "id": "607336",
+        "name": "鸡蛋格罗格",
+        "en": "Egg Grog",
+        "category": "饮品"
+      },
+      {
+        "id": "607337",
+        "name": "强根麦芽酒",
+        "en": "Strongroot Ale",
+        "category": "饮品"
+      },
+      {
+        "id": "607338",
+        "name": "甜果朗姆",
+        "en": "Saccharine Rum",
+        "category": "饮品"
+      },
+      {
+        "id": "607339",
+        "name": "苍白珍妮",
+        "en": "Pale Jane",
+        "category": "饮品"
+      },
+      {
+        "id": "607340",
+        "name": "惧怖蛋奶酒",
+        "en": "Dread Nog",
+        "category": "饮品"
+      },
+      {
+        "id": "607341",
+        "name": "咸味海洋",
+        "en": "Salty Folly",
+        "category": "饮品"
+      },
+      {
+        "id": "607342",
+        "name": "钢趾黑啤",
+        "en": "Steel Toe Stout",
+        "category": "饮品"
+      },
+      {
+        "id": "607343",
+        "name": "发光果浆",
+        "en": "Glittering Grenadine",
+        "category": "饮品"
+      },
+      {
+        "id": "607344",
+        "name": "血腥玛丽",
+        "en": "Bloody Mary",
+        "category": "饮品"
+      },
+      {
+        "id": "607345",
+        "name": "红色朗姆",
+        "en": "Red Rum",
+        "category": "饮品"
+      },
+      {
+        "id": "607346",
+        "name": "凋零糟粕",
+        "en": "Withering Dross",
+        "category": "饮品"
+      },
+      {
+        "id": "607347",
+        "name": "康普茶",
+        "en": "Kombucha",
+        "category": "饮品"
+      }
+    ]
+  }
+}

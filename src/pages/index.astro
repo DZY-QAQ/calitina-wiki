@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Command from '../components/Command.astro';
+import {icon,link,categories,cooking,destination} from '../lib/site';
+const hot=[['入服流程','/wiki/join/#connect'],['设置家','/wiki/commands/#home'],['红石规范','/wiki/redstone/'],['厨房与料理','/topic/cooking/']];
+---
+<Site title="卡莉蒂娜服务器游玩指南" desc="Calitina 服务器入服、规则、生存玩法、料理和指令速查。" active="home">
+ <section class="hero" style={`--photo:url('${link('/media/farm-hero.png')}')`}>
+  <div class="wrap"><div class="intro">
+   <h1><img class="wordmark" src={link('/media/wordmark.svg')} alt="Calitina Wiki"/></h1>
+   <p>卡莉蒂娜服务器游玩指南</p>
+   <button class="box" data-find aria-label="搜索维基"><Icon name="search" size={22}/>搜索玩法、物品、配方或指令…<kbd>Ctrl K</kbd></button>
+   <div class="hot"><span>热门搜索</span>{hot.map(([label,url])=><a href={link(url)}>{label}</a>)}</div>
+  </div></div>
+ </section>
+ <div class="wrap">
+  <div class="sectionhead" id="categories"><h2><Icon name="grid" size={22}/>浏览分类</h2></div>
+  <nav class="cats" aria-label="浏览分类">{categories.map(c=><a class="cat" href={destination(c.id)}><img src={icon('java-'+c.id)} alt="" width="46" height="46"/><div><strong>{c.title}</strong><small>{c.summary}</small></div><Icon name="arrow" size={17}/></a>)}</nav>
+  <section class="cookQuick"><b>厨房与料理</b><div>{cooking.map(a=><a href={link(`/wiki/${a.slug}/`)}><img src={icon(a.icon)} alt=""/>{a.title}</a>)}</div><a href={link('/topic/cooking/')}>全部 <Icon name="arrow" size={15}/></a></section>
+  <div class="sectionhead"><h2><Icon name="terminal" size={23}/>常用指令</h2><a href={link('/wiki/commands/')}>指令速查 <Icon name="arrow" size={16}/></a></div>
+  <div class="table">{['sethome','home','warp','co-i'].map(id=><Command id={id}/>)}</div>
+ </div>
+</Site>

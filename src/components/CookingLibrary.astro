@@ -1,0 +1,130 @@
+---
+import { cookingLibrary, cooking, icon, link } from '../lib/site';
+import { recipeMaterialSummary, searchableCookingText } from '../lib/cooking';
+import Icon from './Icon.astro';
+
+const { categories, packs, items } = cookingLibrary;
+const totalRecipes = items.reduce((n, item) => n + item.recipes.length, 0);
+const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((r) => r.source !== 'mcmod').length;
+---
+<article class="kitchenHub" data-kitchen>
+  <div class="crumb kitchenCrumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/><a href={link('/category/features/')}>特色内容</a><Icon name="arrow" size={14}/><span>厨房与料理</span></div>
+
+  <section class="kitchenHero">
+    <div class="kitchenHeroCopy">
+      <p class="kitchenEyebrow">CALITINA · KITCHEN INDEX</p>
+      <h1 class="headline kitchenTitle"><img src={icon('java-cookbook')} alt=""/>厨房与料理</h1>
+      <p class="kitchenLead">查物品、看材料、对步骤。资料库按本服 CraftEngine 资源包整理，收录七套料理玩法的物品、获取方式与用途说明。</p>
+      <div class="kitchenStats" aria-label="资料库概况">
+        <span><b>{items.length}</b><small>件物品</small></span>
+        <span><b>{totalRecipes}</b><small>条做法</small></span>
+        <span><b>{packs.length}</b><small>个主题</small></span>
+      </div>
+    </div>
+    <div class="kitchenHeroMark" aria-hidden="true"><img src={icon('java-cookbook')} alt=""/></div>
+  </section>
+
+  <div class="kitchenLookup">
+    <label class="kitchenSearch">
+      <span class="sr-only">搜索物品、材料、配方或备注</span>
+      <Icon name="search" size={21}/>
+      <input type="search" data-kitchen-search placeholder="搜索物品、材料、配方或备注…" autocomplete="off" spellcheck="false"/>
+      <button type="button" data-kitchen-clear hidden aria-label="清空资料库搜索"><Icon name="close" size={17}/></button>
+    </label>
+    <p class="kitchenLookupHint">支持中文名、英文名、物品 ID、材料、做法和备注。<a href={link('/wiki/commands/#cooking')}>游戏内查配方 <Icon name="arrow" size={14}/></a></p>
+  </div>
+
+  <div class="kitchenCats" role="group" aria-label="按分类浏览">
+    <button type="button" class="kitchenChip active" data-kitchen-cat="all" aria-pressed="true">全部 <span>{items.length}</span></button>
+    {categories.map((category) => (
+      <button type="button" class="kitchenChip" data-kitchen-cat={category.id} aria-pressed="false" title={category.summary}>
+        {category.label} <span>{category.count}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="kitchenShell">
+    <aside class="kitchenAside" aria-label="资料库筛选">
+      <details class="filterFold" open>
+        <summary>按主题筛选</summary>
+        <div class="filterBody">
+          <button type="button" class="packFilter active" data-kitchen-pack="all" aria-pressed="true"><span>全部主题</span><b>{items.length}</b></button>
+          {packs.map((pack) => (
+            <button type="button" class="packFilter" data-kitchen-pack={pack.id} aria-pressed="false" title={pack.summary}>
+              <span>{pack.name}</span><b>{pack.count}</b>
+            </button>
+          ))}
+        </div>
+      </details>
+      <div class="kitchenHelp">
+        <span class="kitchenHelpIcon"><img src={icon('java-cookbook')} alt=""/></span>
+        <div><b>游戏里怎么查？</b><p>打开厨具界面，或在聊天框输入 <code>/cer</code> 搜索配方。</p></div>
+      </div>
+    </aside>
+
+    <section class="kitchenMain" aria-labelledby="library-results">
+      <div class="kitchenResultBar">
+        <div>
+          <h2 id="library-results">物品清单</h2>
+          <p data-kitchen-count aria-live="polite" aria-atomic="true">共 {items.length} 件物品 · {totalRecipes} 条做法</p>
+        </div>
+        <div class="kitchenResultTools">
+          <button type="button" class="kitchenResetBar" data-kitchen-reset-bar hidden>清空筛选</button>
+          <label class="kitchenSort">排序
+            <select data-kitchen-sort>
+              <option value="default">默认顺序</option>
+              <option value="name">按名称</option>
+              <option value="recipes">做法最多</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="kitchenCards" data-kitchen-cards>
+        {items.map((item) => {
+          const local = localRecipeCount(item);
+          const materials = recipeMaterialSummary(item);
+          return (
+            <a class="dishCard" href={link(`/cooking/item/${item.slug}/`)}
+              data-category={item.category} data-pack={item.pack} data-name={item.name}
+              data-recipes={item.recipes.length} data-search={searchableCookingText(item)}>
+              <div class="dishCardTop">
+                <span class="dishIcon"><img src={link(item.icon)} alt="" width="44" height="44" loading="lazy" decoding="async"/></span>
+                <span class="dishTitle"><strong>{item.name}</strong><small>{item.english || item.id}</small></span>
+              </div>
+              <div class="dishBadges"><span>{item.categoryLabel}</span><span class="packTag">{item.packName}</span></div>
+              <p>{item.summary}</p>
+              <div class="dishMeta">
+                {item.recipes.length > 0 ? (
+                  <><span>{local > 0 ? `${local} 条配方` : `${item.recipes.length} 条资料做法`}</span>{materials && <small>主料：{materials}</small>}</>
+                ) : item.acquisitionStatus === 'none' ? <span>当前暂无获取方式</span> : item.acquisitionStatus === 'found' ? <span>已记录获得方式</span> : <span>获取方式待确认</span>}
+                <Icon name="arrow" size={16}/>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="kitchenEmpty" data-kitchen-empty hidden>
+        <span class="dishIcon"><img src={icon('java-cookbook')} alt=""/></span>
+        <h3>没有找到匹配物品</h3>
+        <p>试试更短的关键词，或换一个分类与主题。</p>
+        <button type="button" class="kitchenReset" data-kitchen-reset>清除全部筛选</button>
+      </div>
+      <button type="button" class="kitchenMore" data-kitchen-more hidden>加载更多物品</button>
+      <noscript><p class="note">当前浏览器未启用脚本，全部物品已按资料包顺序列出。可使用浏览器自带的页内查找定位名称、材料或备注。</p></noscript>
+    </section>
+  </div>
+
+  <section class="kitchenGuides" aria-labelledby="cooking-guides">
+    <div class="sectionhead"><h2 id="cooking-guides"><Icon name="terminal" size={21}/>继续读料理指南</h2></div>
+    <div class="guideLinks">
+      {cooking.map((guide) => (
+        <a href={link(`/wiki/${guide.slug}/`)}><img src={icon(guide.icon)} alt=""/><span><strong>{guide.title}</strong><small>{guide.summary}</small></span><Icon name="arrow" size={16}/></a>
+      ))}
+    </div>
+  </section>
+</article>
+<script>
+  import '../scripts/kitchen';
+</script>

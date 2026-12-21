@@ -1,0 +1,143 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCatalog, sitePath, buildIndex } from '../src/lib/catalog.ts';
+import { search } from '../src/lib/search.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const catalog = loadCatalog('.');
+test('eight categories and stable links', () => {
+  assert.equal(catalog.categories.length, 8);
+  assert.equal(sitePath('/wiki/farm/', '/server/'), '/server/wiki/farm/');
+  assert.equal(
+    catalog.articles.some((a) => a.slug === 'farm' && a.sections.some((s) => s.id === 'cooking-pot')),
+    true,
+  );
+});
+test('real article index resolves each kitchen task', () => {
+  const index = buildIndex(catalog);
+  for (const [q, slug] of Object.entries({
+    厨锅合成: 'farm',
+    炖锅合成: 'farm',
+    红烧鱼: 'kaleido',
+    '啤酒 发酵': 'brew',
+    捕蟹笼: 'crab',
+    香煎龙蛋: 'end',
+    玉米粒: 'corn',
+    '烤架 翻面': 'bbq',
+  }))
+    assert.ok(
+      search(index, q)
+        .slice(0, 3)
+        .some((r) => r.url.includes(`/wiki/${slug}/#`)),
+      q,
+    );
+  for (const q of ['/cer', '/cer search', '/cer hand', '/cer target', '/cer craft', '/cer items', '/cer open [界面包名]', '/home']) assert.ok(search(index, q)[0].commands.includes(q), q);
+});
+test('original artwork and cooking data', () => {
+  const files = JSON.parse(readFileSync('docs/migration/assets.json', 'utf8')).assets;
+  for (const [file, entry] of Object.entries<any>(files)) {
+    const buf = readFileSync('public/media/' + (file.startsWith('java-') ? 'vanilla/' : '') + file);
+    assert.equal(createHash('sha1').update(buf).digest('hex'), entry.sha1);
+    if (file === 'farm-hero.png')
+      assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], [1920, 823]);
+  }
+  assert.deepEqual(
+    catalog.articles.filter((a) => a.topic === 'cooking').map((a) => a.sections.length),
+    [4, 4, 4, 4, 5, 4, 4],
+  );
+});
+test('the approval group number lands on the connection prerequisite', () => {
+  const index = buildIndex(catalog);
+  const [hit] = search(index, '1093799569');
+  assert.equal(hit.url, '/wiki/join/#connect');
+  assert.match(hit.text, /1093799569.*通过审核.*连接服务器/);
+  assert.doesNotMatch(index.find((r) => r.url === '/wiki/join/')!.text, /1093799569/);
+});
+test('inline formatting preserves continuous phrases without joining blocks', () => {
+  const index = buildIndex(catalog);
+  assert.equal(search(index, '远古残骸作为货币')[0]?.url, '/wiki/rules/#trade');
+  const article = {
+    ...catalog.articles[0],
+    intro:
+      '<p>甲<a href="#">乙</a><em>丙</em></p><p>丁<br>戊</p><table><tr><td>己</td><td>庚</td></tr></table>',
+  };
+  const rows = buildIndex({ ...catalog, articles: [article] });
+  assert.match(rows.find((r) => r.url === `/wiki/${article.slug}/`)!.text, /甲乙丙 丁 戊 己 庚/);
+});
+test('cooking topic and aliases resolve under the base path and scope section searches', () => {
+  const index = buildIndex(catalog, '/server/');
+  const url = '/server/topic/cooking/';
+  assert.equal(index.filter((r) => r.url === url).length, 1);
+  for (const query of ['厨房与料理', '厨房', '料理', '烹饪']) {
+    const [topic] = search(index, query);
+    assert.equal(topic?.url, url, query);
+    assert.equal(topic.title, '厨房与料理');
+  }
+  for (const article of catalog.articles.filter((a) => a.topic === 'cooking')) {
+    for (const s of article.sections) {
+      const row = index.find((r) => r.url === `/server/wiki/${article.slug}/#${s.id}`);
+      assert.equal(row?.path, `特色内容 · 厨房与料理 · ${article.title}`);
+    }
+  }
+  assert.equal(search(index, '厨房与料理 炖锅合成')[0]?.url, '/server/wiki/farm/#cooking-pot');
+  assert.ok(!index.find((r) => r.url === '/server/wiki/join/#connect')!.path.includes('厨房与料理'));
+});
+
+test('kitchen library is structured, illustrated and connected to global search', () => {
+  const library = catalog.cooking;
+  assert.ok(library.items.length >= 600);
+  assert.equal(library.packs.length, 7);
+  assert.ok(library.categories.length >= 6);
+  for (const item of library.items) {
+    assert.ok(item.id && item.slug && item.name && item.category && item.pack);
+    assert.ok(item.icon && existsSync('public' + item.icon), item.id + ' icon');
+    for (const recipe of item.recipes) {
+      assert.ok(recipe.method && recipe.ingredients.length > 0, `${item.id} / ${recipe.id}`);
+      assert.ok(recipe.steps.length > 0, `${item.id} / ${recipe.id} steps`);
+    }
+  }
+  const index = buildIndex(catalog);
+  for (const [query, slug] of [
+    ['红烧鱼', 'kaleidoscopecookery-braised-fish'],
+    ['Braised Fish', 'kaleidoscopecookery-braised-fish'],
+    ['番茄牛腩汤', 'kaleidoscopecookery-tomato-beef-brisket-soup'],
+    ['水下呼吸', 'kaleidoscopecookery-braised-fish'],
+  ] as const) {
+    assert.ok(search(index, query).some((row) => row.url === `/cooking/item/${slug}/`), query);
+  }
+  assert.ok(
+    search(index, '生鳕鱼').some((row) => row.url === '/cooking/item/kaleidoscopecookery-braised-fish/'),
+    'ingredient name should find recipe products',
+  );
+  assert.ok(
+    search(index, '酒桶 发酵').some((row) => row.url.startsWith('/cooking/item/brewinandchewin-')),
+    'method should find recipe products',
+  );
+});
+
+test('MC Encyclopedia recipes lead, and items without tables expose acquisition methods', () => {
+  const items = catalog.cooking.items;
+  const applePie = items.find((item) => item.id === 'farmersdelight:apple_pie')!;
+  assert.equal(applePie.recipes.length, 1);
+  assert.equal(applePie.recipes[0].source, 'mcmod');
+  assert.equal(applePie.recipes[0].method, '工作台合成');
+  assert.ok(applePie.recipes[0].ingredients.some((x) => x.name === '苹果' && x.count === 3));
+
+  const braisedFish = items.find((item) => item.id === 'kaleidoscopecookery:braised_fish')!;
+  assert.equal(braisedFish.recipes.length, 2);
+  assert.ok(braisedFish.recipes.every((r) => r.source === 'mcmod' && !r.notes.some((n) => /移除/.test(n))));
+
+  const beer = items.find((item) => item.id === 'brewinandchewin:beer')!;
+  assert.equal(beer.recipes.length, 0);
+  assert.equal(beer.acquisitionStatus, 'found');
+  assert.ok(beer.acquisition.some((line) => /小麦/.test(line) && /常温/.test(line)));
+
+  const crayfishClaw = items.find((item) => item.id === 'crabbersdelight:crab_claw')!;
+  assert.equal(crayfishClaw.acquisitionStatus, 'none');
+  assert.equal(crayfishClaw.acquisitionNote, '当前服务器暂无获取方式。');
+  assert.match(crayfishClaw.description, /当前服务器暂无获取方式/);
+
+  for (const item of items.filter((x) => !x.recipes.length && x.acquisitionStatus === 'found')) {
+    assert.ok(item.acquisition.length > 0, item.id);
+  }
+});

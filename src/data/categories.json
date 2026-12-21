@@ -1,0 +1,10 @@
+[
+  { "id": "start", "title": "新手指南", "summary": "入服流程与生存起步" },
+  { "id": "rules", "title": "服务器规则", "summary": "行为规范与交易规则" },
+  { "id": "mechanics", "title": "玩法与机制", "summary": "红石规范与特殊机制" },
+  { "id": "commands", "title": "指令大全", "summary": "游戏指令与 QQ 群指令" },
+  { "id": "features", "title": "特色内容", "summary": "料理、装备与冒险" },
+  { "id": "community", "title": "玩家社区", "summary": "公会招新与组织登记" },
+  { "id": "support", "title": "赞助说明", "summary": "头衔购买与线路说明" },
+  { "id": "faq", "title": "常见问题", "summary": "版本兼容与疑难解答" }
+]

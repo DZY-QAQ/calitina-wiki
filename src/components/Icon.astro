@@ -1,0 +1,13 @@
+---
+const paths={
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+ moon:'M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ open:'M6 18 18 6M7 6h11v11',menu:'M3 5h18M3 12h18M3 19h18',close:'M5 5l14 14M5 19 19 5',
+ arrow:'m9 6 6 6-6 6',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ terminal:'M4 5l7 7-7 7m9 0h8',copy:'M8 10a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2ZM15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1',
+ chain:'M9 15l6-6M8 9 6 11a5 5 0 0 0 7 7l2-2m1-1 2-2a5 5 0 0 0-7-7L9 8'};
+interface Props{name:keyof typeof paths;size?:number}
+const {name,size=20}=Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>

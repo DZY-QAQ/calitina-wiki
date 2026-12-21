@@ -1,0 +1,8 @@
+---
+import Site from '../../layouts/Site.astro';
+import CookingLibrary from '../../components/CookingLibrary.astro';
+export function getStaticPaths(){return [{params:{topic:'cooking'}}]}
+---
+<Site title="厨房与料理" desc="Calitina 厨房与料理物品资料库：按分类浏览、搜索物品、材料、配方和备注。" active="cooking">
+ <div class="wrap"><CookingLibrary/></div>
+</Site>

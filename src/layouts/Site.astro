@@ -1,0 +1,48 @@
+---
+import {categories,icon,link,guide,destination} from '../lib/site';
+import Icon from '../components/Icon.astro';
+import '../styles/site.css';
+interface Props {title:string;desc:string;active?:string}
+const {title,desc,active}=Astro.props;
+const nav=[['home','首页','/'],['start','新手指南','/category/start/'],['cooking','厨房与料理','/topic/cooking/'],['commands','指令速查','/wiki/commands/'],['faq','常见问题','/wiki/faq/']];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+ <meta name="description" content={desc}/><link rel="icon" href={icon('java-grass')}/>
+ <title>{title} · Calitina Wiki</title>
+ <script is:inline>
+  try{document.documentElement.classList.toggle('night',(localStorage.getItem('theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'night':'light'))==='night')}catch{}
+ </script>
+ <noscript><style>.actions button,button[data-copy],button[data-find],button.share{display:none!important}</style></noscript>
+</head>
+<body class:list={{isHome:active==='home'}}>
+<header><div class="wrap bar">
+ <a class="brand" href={link('/')}><img src={icon('java-grass')} width="35" height="35" alt=""/><span>Calitina <b>Wiki</b></span></a>
+ <nav class="links" aria-label="主导航">{nav.map(([id,label,url])=><a class:list={{active:active===id}} href={link(url)}>{label}</a>)}</nav>
+ <div class="actions">
+  <button class="ib find" aria-label="站内搜索" data-find><Icon name="search"/></button>
+  <button class="ib theme" aria-label="切换深色模式"><Icon name="moon"/><Icon name="sun"/></button>
+  <a class="src" href={guide} target="_blank" rel="noreferrer">腾讯文档 <Icon name="open" size={16}/></a>
+  <button class="ib menu" aria-label="打开分类菜单"><Icon name="menu"/></button>
+ </div>
+</div></header>
+<main><slot/></main>
+<footer class="wrap"><div class="strip"><span>Calitina Wiki · 卡莉蒂娜服务器游玩指南</span><a href={guide} target="_blank" rel="noreferrer">查看原文 ↗</a></div><p class="footnote">玩家社区维护的非官方指南，与 Mojang 或 Microsoft 无隶属关系。</p></footer>
+<dialog class="sheet" aria-label="分类菜单">
+ <div class="navrow"><strong>全部分类</strong><button class="ib" aria-label="关闭菜单" data-close><Icon name="close"/></button></div>
+ <nav class="side">{categories.map(c=><a href={destination(c.id)}><img src={icon('java-'+c.id)} alt=""/>{c.title}</a>)}<a href={link('/topic/cooking/')}><img src={icon('java-cookbook')} alt=""/>厨房与料理</a></nav>
+</dialog>
+<dialog class="search" aria-label="搜索维基" data-index={link('/search.json')}>
+ <div class="query"><Icon name="search"/><input type="search" role="combobox" aria-label="关键词"
+  aria-autocomplete="list" aria-controls="search-options" aria-expanded="false" autofocus placeholder="搜索玩法、物品、配方或指令…" autocomplete="off"/><button class="ib" data-close aria-label="关闭搜索"><Icon name="close"/></button></div>
+ <div class="results">
+  <p id="search-message" hidden></p>
+  <div id="search-options" role="listbox" aria-label="搜索结果" hidden></div>
+ </div>
+ <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</dialog>
+<div role="status" class="pop" hidden></div>
+<script>import '../scripts/reader.ts';</script>
+</body></html>

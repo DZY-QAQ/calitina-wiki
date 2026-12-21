@@ -1,0 +1,29 @@
+---
+import {articles,cooking,icon,link} from '../lib/site';
+import type {Category} from '../lib/catalog';
+import Site from '../layouts/Site.astro';
+import Nav from './Nav.astro';
+import Icon from './Icon.astro';
+import Command from './Command.astro';
+interface Props{category:Category;topic?:boolean}
+const {category:c,topic=false}=Astro.props;
+const features=c.id==='features';
+const title=topic?'厨房与料理':c.title;
+const pages=articles.filter(a=>a.category===c.id&&!a.topic);
+const groups=[...(features?[{id:'kitchen',label:topic?'七项料理指南':'厨房与料理',items:cooking}]:[]),...(!topic?[{id:'articles',label:features?'装备与冒险':'条目一览',items:pages}]:[])];
+---
+<Site title={title} desc={c.summary} active={topic?'cooking':c.id}>
+ <div class="reader wrap">
+  <Nav category={c.id} current={topic?'cooking':undefined}/>
+  <article>
+   <div class="crumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/>{topic&&<><a href={link('/category/features/')}>特色内容</a><Icon name="arrow" size={14}/></>}{title}</div>
+   <h1 class="headline"><img src={icon(topic?'java-cookbook':'java-'+c.id)} alt=""/>{title}</h1>
+   <p class="summary">{topic?'从一块切菜板开始，选一道你想做的菜。':features?'种一片菜园，打造必杀武器，或穿上看不见的盔甲。':c.summary}</p>
+   {groups.map(g=><section><h2 id={g.id}>{g.id==='kitchen'&&!topic?<a href={link('/topic/cooking/')}>厨房与料理 ›</a>:g.label}</h2>
+    <div class="foodIndex">{g.items.map(a=><a href={link(`/wiki/${a.slug}/`)}><img src={icon(a.icon)} alt=""/><span><strong>{a.title}</strong><small>{a.summary}</small></span><Icon name="arrow" size={17}/></a>)}</div>
+   </section>)}
+   {topic&&<><h2 id="lookup">本服怎么查配方？</h2><p>打开带界面的厨具，例如炖锅，就能查看对应做法。也可以在游戏聊天框输入以下指令。</p><div class="table"><Command id="cer"/><Command id="cer-search"/></div><p><a href={link('/wiki/commands/#cooking')}>查看 CER 全部玩家指令与操作说明</a></p><p>如果方块显示为紫黑色，请先<a href={link('/wiki/faq/#missing-textures')}>检查资源包</a>。</p></>}
+  </article>
+  {(groups.length>1||topic)&&<nav class="chapters" aria-label="本页目录"><h3>本页目录</h3>{groups.map(g=><a href={'#'+g.id}>{g.label}</a>)}{topic&&<a href="#lookup">查询配方</a>}</nav>}
+ </div>
+</Site>

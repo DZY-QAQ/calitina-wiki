@@ -1,0 +1,15 @@
+---
+import {articles,categories,icon,link,destination} from '../lib/site';
+import Icon from './Icon.astro';
+interface Props{category:string;current?:string}
+const {category,current}=Astro.props;
+const pages=articles.filter(a=>a.category===category);
+---
+<nav class="side foodSide" aria-label="分类导航">
+ <a href={link('/#categories')} class="allcat"><Icon name="grid" size={17}/>全部分类</a>
+ {(!current||pages.length===1)?categories.map(c=><a href={destination(c.id)} class:list={{active:c.id===category}}><img src={icon('java-'+c.id)} alt=""/>{c.title}</a>):<>
+  <a href={link(`/category/${category}/`)}><img src={icon('java-'+category)} alt=""/>{categories.find(c=>c.id===category)!.title}</a>
+  {category==='features'&&<a class="allcat" href={link('/topic/cooking/')}>厨房与料理<Icon name="arrow" size={14}/></a>}
+  {pages.map(a=><a class:list={{active:a.slug===current}} href={link(`/wiki/${a.slug}/`)}><img src={icon(a.icon)} alt=""/>{a.title}</a>)}
+ </>}
+</nav>
