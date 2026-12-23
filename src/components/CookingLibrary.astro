@@ -1,11 +1,20 @@
 ---
 import { cookingLibrary, cooking, icon, link } from '../lib/site';
-import { recipeMaterialSummary, searchableCookingText } from '../lib/cooking';
+import { searchableCookingText, usedByCookingItems } from '../lib/cooking';
+import { kaleidoNotice, presentCookingCard } from '../lib/cooking-display';
 import Icon from './Icon.astro';
 
 const { categories, packs, items } = cookingLibrary;
 const totalRecipes = items.reduce((n, item) => n + item.recipes.length, 0);
-const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((r) => r.source !== 'mcmod').length;
+const cards = items.map((item) => ({
+  item,
+  view: presentCookingCard(item, { usedBy: usedByCookingItems(cookingLibrary, item).map((x) => x.name) }),
+}));
+const notice = kaleidoNotice();
+const examples = [
+  { query: '番茄', action: '能做什么' },
+  { query: '炒饭', action: '需要什么' },
+];
 ---
 <article class="kitchenHub" data-kitchen>
   <div class="crumb kitchenCrumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/><a href={link('/category/features/')}>特色内容</a><Icon name="arrow" size={14}/><span>厨房与料理</span></div>
@@ -14,7 +23,7 @@ const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((
     <div class="kitchenHeroCopy">
       <p class="kitchenEyebrow">CALITINA · KITCHEN INDEX</p>
       <h1 class="headline kitchenTitle"><img src={icon('java-cookbook')} alt=""/>厨房与料理</h1>
-      <p class="kitchenLead">查物品、看材料、对步骤。收录七套料理玩法的物品、获取方式与用途说明。</p>
+      <p class="kitchenLead">查菜名看要哪些材料，查食材看能做什么菜。这里收录七套料理玩法的物品、获取方式与做法步骤。</p>
       <div class="kitchenStats" aria-label="资料库概况">
         <span><b>{items.length}</b><small>件物品</small></span>
         <span><b>{totalRecipes}</b><small>条做法</small></span>
@@ -26,13 +35,38 @@ const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((
 
   <div class="kitchenLookup">
     <label class="kitchenSearch">
-      <span class="sr-only">搜索物品、材料、配方或备注</span>
+      <span class="sr-only">搜索成品或食材，例如番茄、炒饭、红烧鱼</span>
       <Icon name="search" size={21}/>
-      <input type="search" data-kitchen-search placeholder="搜索物品、材料、配方或备注…" autocomplete="off" spellcheck="false"/>
-      <button type="button" data-kitchen-clear hidden aria-label="清空资料库搜索"><Icon name="close" size={17}/></button>
+      <input type="search" data-kitchen-search placeholder="搜番茄看能做什么，搜炒饭看需要什么" autocomplete="off" spellcheck="false"/>
+      <button type="button" data-kitchen-clear hidden aria-label="清空搜索"><Icon name="close" size={17}/></button>
     </label>
-    <p class="kitchenLookupHint">支持中文名、英文名、物品 ID、材料、做法和备注。<a href={link('/wiki/commands/#cooking')}>游戏内查配方 <Icon name="arrow" size={14}/></a></p>
+    <div class="kitchenLookupHint" data-kitchen-examples>
+      <span>试试搜：</span>
+      {examples.map((example) => (
+        <a href={link(`/topic/cooking/?q=${encodeURIComponent(example.query)}`)} data-kitchen-example={example.query} aria-label={`搜索${example.query}，看${example.action}`}>
+          <b>{example.query}</b> · 看{example.action}
+        </a>
+      ))}
+      <span class="kitchenLookupTip">也可以搜英文名；游戏里输入 <code>/cer</code> 查本服配方。<a href={link('/wiki/commands/#cooking')}>查配方指南 <Icon name="arrow" size={14}/></a></span>
+    </div>
   </div>
+
+  <aside class="kitchenNotice" data-kitchen-notice="kaleidoscope" role="note" aria-label="森罗厨房本服提示">
+    <span class="kitchenNoticeIcon" aria-hidden="true"><img src={icon('java-kaleido')} alt=""/></span>
+    <div>
+      <strong>{notice.title}</strong>
+      <p>{notice.text} <a href={link(notice.href)}>{notice.linkLabel} <Icon name="arrow" size={14}/></a></p>
+    </div>
+  </aside>
+
+  <section class="kitchenGuides kitchenGuidesTop" aria-labelledby="cooking-guides">
+    <div class="sectionhead"><h2 id="cooking-guides"><Icon name="terminal" size={21}/>第一次做菜？先看七篇入门教程</h2></div>
+    <div class="guideLinks">
+      {cooking.map((guide) => (
+        <a href={link(`/wiki/${guide.slug}/`)}><img src={icon(guide.icon)} alt=""/><span><strong>{guide.title}</strong><small>{guide.summary}</small></span><Icon name="arrow" size={16}/></a>
+      ))}
+    </div>
+  </section>
 
   <div class="kitchenCats" role="group" aria-label="按分类浏览">
     <button type="button" class="kitchenChip active" data-kitchen-cat="all" aria-pressed="true">全部 <span>{items.length}</span></button>
@@ -81,28 +115,25 @@ const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((
       </div>
 
       <div class="kitchenCards" data-kitchen-cards>
-        {items.map((item) => {
-          const local = localRecipeCount(item);
-          const materials = recipeMaterialSummary(item);
-          return (
-            <a class="dishCard" href={link(`/cooking/item/${item.slug}/`)}
-              data-category={item.category} data-pack={item.pack} data-name={item.name}
-              data-recipes={item.recipes.length} data-search={searchableCookingText(item)}>
-              <div class="dishCardTop">
-                <span class="dishIcon"><img src={link(item.icon)} alt="" width="44" height="44" loading="lazy" decoding="async"/></span>
-                <span class="dishTitle"><strong>{item.name}</strong><small>{item.english || item.id}</small></span>
-              </div>
-              <div class="dishBadges"><span>{item.categoryLabel}</span><span class="packTag">{item.packName}</span></div>
-              <p>{item.summary}</p>
-              <div class="dishMeta">
-                {item.recipes.length > 0 ? (
-                  <><span>{local > 0 ? `${local} 条配方` : `${item.recipes.length} 条资料做法`}</span>{materials && <small>主料：{materials}</small>}</>
-                ) : item.acquisitionStatus === 'none' ? <span>当前暂无获取方式</span> : item.acquisitionStatus === 'found' ? <span>已记录获得方式</span> : <span>获取方式待确认</span>}
-                <Icon name="arrow" size={16}/>
-              </div>
-            </a>
-          );
-        })}
+        {cards.map(({ item, view }) => (
+          <a class="dishCard" href={link(`/cooking/item/${item.slug}/`)}
+            data-category={item.category} data-pack={item.pack} data-name={item.name}
+            data-recipes={item.recipes.length} data-search={searchableCookingText(item)}
+            data-kaleido={view.kaleidoBadge ? 'true' : undefined}>
+            <div class="dishCardTop">
+              <span class="dishIcon"><img src={link(item.icon)} alt="" width="44" height="44" loading="lazy" decoding="async"/></span>
+              <span class="dishTitle"><strong>{item.name}</strong>{view.english && <small>{view.english}</small>}</span>
+            </div>
+            <div class="dishBadges"><span>{item.categoryLabel}</span><span class="packTag">{item.packName}</span>{view.kaleidoBadge && <span class="dishStatusTag">{view.kaleidoBadge}</span>}</div>
+            <p>{view.summary}</p>
+            <div class="dishMeta">
+              {item.recipes.length > 0 ? (
+                <><span>{view.metaLabel}</span>{view.materials && <small>主料：{view.materials}</small>}</>
+              ) : <span>{view.metaLabel}</span>}
+              <Icon name="arrow" size={16}/>
+            </div>
+          </a>
+        ))}
       </div>
 
       <div class="kitchenEmpty" data-kitchen-empty hidden>
@@ -112,18 +143,9 @@ const localRecipeCount = (item: (typeof items)[number]) => item.recipes.filter((
         <button type="button" class="kitchenReset" data-kitchen-reset>清除全部筛选</button>
       </div>
       <button type="button" class="kitchenMore" data-kitchen-more hidden>加载更多物品</button>
-      <noscript><p class="note">当前浏览器未启用脚本，全部物品已按资料包顺序列出。可使用浏览器自带的页内查找定位名称、材料或备注。</p></noscript>
+      <noscript><p class="note">当前浏览器未启用脚本，全部物品已按主题顺序列出。可使用浏览器自带的页内查找定位菜名或材料。</p></noscript>
     </section>
   </div>
-
-  <section class="kitchenGuides" aria-labelledby="cooking-guides">
-    <div class="sectionhead"><h2 id="cooking-guides"><Icon name="terminal" size={21}/>继续读料理指南</h2></div>
-    <div class="guideLinks">
-      {cooking.map((guide) => (
-        <a href={link(`/wiki/${guide.slug}/`)}><img src={icon(guide.icon)} alt=""/><span><strong>{guide.title}</strong><small>{guide.summary}</small></span><Icon name="arrow" size={16}/></a>
-      ))}
-    </div>
-  </section>
 </article>
 <script>
   import '../scripts/kitchen';

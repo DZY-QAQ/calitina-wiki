@@ -3,6 +3,8 @@ import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import Command from '../components/Command.astro';
 import {icon,link,categories,cooking,destination} from '../lib/site';
+import {updates} from '../data/updates';
+const latest=updates[0];
 const hot=[['入服流程','/wiki/join/#connect'],['设置家','/wiki/commands/#home'],['红石规范','/wiki/redstone/'],['厨房与料理','/topic/cooking/']];
 ---
 <Site title="卡莉蒂娜服务器游玩指南" desc="Calitina 服务器入服、规则、生存玩法、料理和指令速查。" active="home">
@@ -15,6 +17,9 @@ const hot=[['入服流程','/wiki/join/#connect'],['设置家','/wiki/commands/#
   </div></div>
  </section>
  <div class="wrap">
+  <a class="latest" href={link('/updates/#v'+latest.date)}>
+    <strong>更新日志</strong><time datetime={latest.date}>{latest.date}</time><span>{latest.title}</span><Icon name="arrow" size={18}/>
+  </a>
   <div class="sectionhead" id="categories"><h2><Icon name="grid" size={22}/>浏览分类</h2></div>
   <nav class="cats" aria-label="浏览分类">{categories.map(c=><a class="cat" href={destination(c.id)}><img src={icon('java-'+c.id)} alt="" width="46" height="46"/><div><strong>{c.title}</strong><small>{c.summary}</small></div><Icon name="arrow" size={17}/></a>)}</nav>
   <section class="cookQuick"><b>厨房与料理</b><div>{cooking.map(a=><a href={link(`/wiki/${a.slug}/`)}><img src={icon(a.icon)} alt=""/>{a.title}</a>)}</div><a href={link('/topic/cooking/')}>全部 <Icon name="arrow" size={15}/></a></section>
@@ -22,3 +27,13 @@ const hot=[['入服流程','/wiki/join/#connect'],['设置家','/wiki/commands/#
   <div class="table">{['sethome','home','warp','co-i'].map(id=><Command id={id}/>)}</div>
  </div>
 </Site>
+<style>
+  .latest{display:grid;align-items:center;grid-template-columns:auto auto 1fr auto;gap:14px;background:var(--card);padding:14px 18px;border:1px solid var(--line);border-radius:12px;margin-top:22px}
+  .latest:hover{border-color:var(--ring)}
+  strong{color:var(--green)}
+  time{font-size:14px;color:var(--muted)}
+  @media(max-width:610px){
+    .latest{grid-template-columns:auto 1fr auto;gap:4px 12px;padding:12px}
+    .latest span{grid-area:2/1/3/4}
+  }
+</style>

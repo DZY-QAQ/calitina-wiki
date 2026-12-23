@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { updates } from '../data/updates.ts';
 import { parse } from 'yaml';
 import { marked } from 'marked';
 import type { SearchRecord } from './search.ts';
-import { loadCookingLibrary, searchableCookingText, type CookingLibrary } from './cooking.ts';
+import { loadCookingLibrary, searchableCookingText, usedByCookingItems, type CookingLibrary } from './cooking.ts';
+import { cookingSearchPreview } from './cooking-display.ts';
 
 export type Category = { id: string; title: string; summary: string };
 export type Command = {
@@ -13,6 +15,8 @@ export type Command = {
   channel: string;
   sourceId: string;
   parameterHelp?: string;
+  optionalArgument?: string;
+  permission?: string;
 };
 export type Section = {
   id: string;
@@ -133,7 +137,10 @@ export function loadCatalog(root: string, base = '/'): Catalog {
           html
             .replace(
               /::command\[([\w-]+)\]/g,
-              (_, k) => ` ${byId.get(k)!.syntax} ${byId.get(k)!.description} `,
+              (_, k) => {
+                const cmd = byId.get(k)!;
+                return ` ${cmd.syntax} ${cmd.description} ${cmd.permission ?? ''} `;
+              },
             )
             .replace('::example[cooking-pot]', ingredients),
         );
@@ -197,7 +204,7 @@ export function buildIndex(catalog: Catalog, base = '/'): SearchRecord[] {
     }
   }
   for (const item of catalog.cooking.items) {
-    rows.push({
+    const row: SearchRecord & { preview?: string } = {
       url: sitePath(`/cooking/item/${item.slug}/`, base),
       title: item.name,
       path: `特色内容 · 厨房与料理 · ${item.categoryLabel}`,
@@ -206,6 +213,20 @@ export function buildIndex(catalog: Catalog, base = '/'): SearchRecord[] {
       ),
       commands: [],
       text: searchableCookingText(item),
+      preview: cookingSearchPreview(item, { usedBy: usedByCookingItems(catalog.cooking, item).map((entry) => entry.name) }),
+    };
+    rows.push(row);
+  }
+  rows.push({
+    url: sitePath('/updates/', base), title: '服务器更新日志', path: '服务器',
+    aliases: ['更新日志', '更新公告', '服务器更新'], text: updates.map(u => u.title).join(' '), commands: [],
+  });
+  for (const u of updates) {
+    const [year, month, day] = u.date.split('-');
+    rows.push({
+      url: sitePath('/updates/#v' + u.date, base), title: u.date + ' · ' + u.title,
+      path: '服务器更新日志', aliases: [u.date, [year.slice(2), Number(month), Number(day)].join('.')],
+      text: [...u.changes.map(c => c.label + ' ' + c.text), u.tip?.title, u.tip?.text].join(' '), commands: [],
     });
   }
   return rows;

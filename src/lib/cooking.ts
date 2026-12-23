@@ -179,12 +179,17 @@ export function relatedCookingItems(library: CookingLibrary, item: CookingItem) 
       }
     }
   }
-  const usedBy = [...(index.uses.get(item.id) || [])]
-    .map((id) => index.byId.get(id)!)
-    .filter(Boolean)
-    .sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name, 'zh-CN'));
+  const usedBy = usedByCookingItems(library, item);
   const peers = library.items
     .filter((other) => other.id !== item.id && other.pack === item.pack && other.category === item.category)
     .sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name, 'zh-CN'));
   return { materials, usedBy, peers };
+}
+
+export function usedByCookingItems(library: CookingLibrary, item: CookingItem): CookingItem[] {
+  const index = indexFor(library);
+  return [...(index.uses.get(item.id) || [])]
+    .map((id) => index.byId.get(id)!)
+    .filter(Boolean)
+    .sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name, 'zh-CN'));
 }

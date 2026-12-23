@@ -30,6 +30,8 @@ sources:
 
 从采集野生作物到切配、煎制和炖煮，先做一块切菜板，再搭一个能煮汤的灶台。
 
+小刀还能用来战斗，详见[背刺附魔](/wiki/enchantments/#backstabbing)。
+
 ## 种番茄、洋葱和水稻 {#crops}
 
 先留一块有光照的耕地，再找一处水边。番茄、卷心菜用种子种，洋葱可以直接种下。番茄成熟后右键采收，留着植株就能再收一茬。
@@ -84,7 +86,7 @@ sources:
 - [末地乐事](/wiki/end/)：本服下调了香煎龙蛋数值。参阅[原模组介绍](https://www.mcmod.cn/class/6298.html)。
 - [饮酒作乐](/wiki/brew/)：用酒桶发酵和熟成。参阅[原模组介绍](https://www.mcmod.cn/class/6829.html)。
 - [装箱乐事（Crate Delight）](https://www.mcmod.cn/class/13206.html)：在本服配方书中查装箱方式。
-- [蟹农乐事](/wiki/crab/)与[烧烤乐事](/wiki/bbq/)均已添加，也可以试试[玉米乐事](/wiki/corn/)和[森罗厨房](/wiki/kaleido/)。
+- [蟹农乐事](/wiki/crab/)与[烧烤乐事](/wiki/bbq/)均已添加，也可以试试[玉米乐事](/wiki/corn/)和[森罗厨房](/wiki/kaleido/)（本服食物暂时没有效果）。
 
 ![末地乐事](/media/guide/farm-1.webp) ![饮酒作乐](/media/guide/farm-3.webp) ![装箱乐事](/media/guide/farm-5.webp) ![蟹农乐事](/media/guide/farm-7.webp)
 

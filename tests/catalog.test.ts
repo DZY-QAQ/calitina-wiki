@@ -201,3 +201,29 @@ test('all displayed recipe fields are localized Chinese without raw tag strings'
     }
   }
 });
+
+test('login mode and item protection commands are searchable and copy without optional arguments', () => {
+  const index = buildIndex(catalog);
+  for (const syntax of ['/premium', '/freemium', '/premium help', '/freemium help', '/anticlonetool lock', '/anticlonetool unlock']) {
+    const matches = catalog.commands.filter(c => c.syntax === syntax);
+    assert.equal(matches.length, 1);
+    const command = matches[0];
+    const anchor = syntax.startsWith('/anticlonetool') ? 'copy-lock' : 'premium';
+    assert.ok(search(index, syntax).some(r => r.url === '/wiki/commands/#' + anchor && r.commands.includes(syntax)));
+    if (syntax.endsWith(' help')) assert.equal(command.optionalArgument, 'query');
+    else if (anchor === 'premium') assert.equal(command.permission, 'authme.player.' + syntax.slice(1));
+  }
+});
+
+test('feature enchantments cover the server, knives and all 17 DNT loot entries', () => {
+  const rows = buildIndex(catalog, '/calitina-wiki/');
+  const root = '/calitina-wiki/wiki/enchantments/#';
+  for (const [query, anchor] of Object.entries({
+    超耐久: 'super-durability', 不详宝库: 'super-durability', 被刺: 'backstabbing', 背刺: 'backstabbing',
+    DNT附魔: 'dnt', 空中杀手: 'weapons', 引力: 'ranged', 光合作用: 'gear', 迅猛翱翔: 'flight',
+  })) assert.equal(search(rows, query)[0].url, root + anchor, query);
+  const page = catalog.articles.find(a => a.slug === 'enchantments')!;
+  assert.equal(page.category, 'features');
+  assert.equal(page.sections.reduce((n,s) => n + (s.html.match(/<td><strong>/g) ?? []).length, 0), 17);
+  assert.match(page.sections[0].text, /不祥宝库.*5%.*铁砧.*保留/);
+});

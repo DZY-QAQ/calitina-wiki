@@ -12,6 +12,8 @@ if (root) {
     resetBar: root.querySelector<HTMLButtonElement>('[data-kitchen-reset-bar]')!,
     catButtons: Array.from(root.querySelectorAll<HTMLButtonElement>('[data-kitchen-cat]')),
     packButtons: Array.from(root.querySelectorAll<HTMLButtonElement>('[data-kitchen-pack]')),
+    exampleLinks: Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-kitchen-example]')),
+    resultBar: root.querySelector<HTMLElement>('.kitchenResultBar')!,
   };
   const cards = Array.from(inputs.cards.querySelectorAll<HTMLAnchorElement>('.dishCard')).map((el, index) => ({
     el,
@@ -185,6 +187,18 @@ if (root) {
     state.limit += pageSize;
     apply(false);
   });
+  inputs.exampleLinks.forEach((example) =>
+    example.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      state.q = example.dataset.kitchenExample || '';
+      state.limit = pageSize;
+      inputs.search.value = state.q;
+      apply();
+      inputs.search.focus({ preventScroll: true });
+      inputs.resultBar.scrollIntoView({ block: 'start' });
+    }),
+  );
   inputs.resetButtons.forEach((button) =>
     button.addEventListener('click', () => {
       state.q = '';

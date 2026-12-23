@@ -3417,3 +3417,485 @@ html.night .methodBadge {
     transform: none;
   }
 }
+
+/* Kitchen new-player affordances */
+.kitchenHub,
+.kitchenDetail {
+  --kitchen-warn-bg: #fff7e6;
+  --kitchen-warn-line: #e2b45d;
+  --kitchen-warn-ink: #8a4b00;
+}
+html.night .kitchenHub,
+html.night .kitchenDetail {
+  --kitchen-warn-bg: #352b18;
+  --kitchen-warn-line: #7a5c26;
+  --kitchen-warn-ink: #ffd58a;
+}
+.kitchenLookupHint b {
+  font-weight: 750;
+}
+.kitchenLookupHint [data-kitchen-example] {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 600;
+}
+.kitchenLookupHint [data-kitchen-example]:hover {
+  border-color: var(--ring);
+  background: var(--tint);
+}
+.kitchenLookupTip {
+  color: var(--muted);
+  font-size: 12px;
+}
+.kitchenLookupTip code {
+  color: var(--green);
+  font: 600 11.5px Consolas, monospace;
+}
+.kitchenNotice,
+.kaleidoNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--kitchen-warn-line);
+  border-radius: 12px;
+  background: var(--kitchen-warn-bg);
+  color: var(--ink);
+}
+.kitchenNotice {
+  margin-top: 16px;
+}
+.kaleidoNotice {
+  margin-top: 18px;
+}
+.kitchenNoticeIcon,
+.kaleidoNoticeIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--kitchen-warn-line);
+  border-radius: 9px;
+  background: var(--card);
+}
+.kitchenNoticeIcon img,
+.kaleidoNoticeIcon img {
+  image-rendering: pixelated;
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+.kitchenNotice > div,
+.kaleidoNotice > div {
+  min-width: 0;
+}
+.kitchenNotice strong,
+.kaleidoNotice strong {
+  display: block;
+  color: var(--kitchen-warn-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.kitchenNotice p,
+.kaleidoNotice p {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.kitchenNotice a,
+.kaleidoNotice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.kitchenGuidesTop {
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+.kitchenGuidesTop .sectionhead {
+  margin: 0 0 12px;
+}
+.kitchenGuidesTop .sectionhead h2 {
+  gap: 8px;
+}
+.dishBadges .dishStatusTag {
+  border-color: var(--kitchen-warn-line);
+  background: var(--kitchen-warn-bg);
+  color: var(--kitchen-warn-ink);
+}
+.dishNoticePill {
+  border-color: var(--kitchen-warn-line) !important;
+  background: var(--kitchen-warn-bg) !important;
+  color: var(--kitchen-warn-ink) !important;
+  font-weight: 700;
+}
+.relatedItem[data-kaleido="true"] small {
+  color: var(--kitchen-warn-ink);
+}
+.kitchenResultBar {
+  scroll-margin-top: 86px;
+}
+.dishQuickStart {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  scroll-margin-top: 88px;
+}
+.quickFacts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.quickFact {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.quickFact:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+.quickFact:last-child {
+  padding-bottom: 2px;
+}
+.quickFact dt {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.quickFact dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.quickFact dd p {
+  margin: 0;
+}
+.quickFact dd p + p {
+  margin-top: 4px;
+}
+.quickStatus {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.dishQuickStart[data-acquisition-status="unavailable"] .quickStatus,
+.dishQuickStart[data-acquisition-status="unrecorded"] .quickStatus {
+  border: 1px solid var(--kitchen-warn-line);
+  background: var(--kitchen-warn-bg);
+  color: var(--kitchen-warn-ink);
+}
+.quickMaterials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quickMaterials li {
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.quickNote {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.quickSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: quick-step;
+}
+.quickSteps li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  counter-increment: quick-step;
+}
+.quickSteps li:before {
+  content: counter(quick-step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.statNotice {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  border: 1px dashed var(--kitchen-warn-line);
+  border-radius: 9px;
+  background: var(--kitchen-warn-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.quickLinks a,
+.cerFallback a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.quickLinks a:hover,
+.cerFallback a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cerFallback {
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.cerFallback code {
+  color: var(--green);
+  font: 600 11.5px Consolas, monospace;
+  white-space: nowrap;
+}
+.acquisitionUnrecorded {
+  border-style: dashed;
+}
+.dishMoreCopy,
+.dishArchive {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.dishMoreCopy summary,
+.dishArchive summary {
+  padding: 11px 13px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.dishArchive {
+  border-color: var(--kitchen-warn-line);
+  background: var(--kitchen-warn-bg);
+}
+.dishArchive summary {
+  color: var(--kitchen-warn-ink);
+}
+.dishMoreCopy .dishCopy,
+.dishArchive .dishCopy {
+  padding: 0 13px 12px;
+}
+.recipeMaterials li > span:last-child {
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.recipeMaterials strong,
+.recipeHead h3,
+.craftResult span,
+.dishHeroCopy h1,
+.dishEnglish,
+.dishSummary,
+.acquisitionHead h3,
+.acquisitionList li,
+.quickFact dd {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.choiceTag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+@media (max-width: 610px) {
+  .kitchenLookupHint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 8px;
+  }
+  .kitchenLookupHint [data-kitchen-example] {
+    margin-left: 0;
+    padding: 4px 9px;
+  }
+  .kitchenLookupTip {
+    flex: 1 1 100%;
+    margin-top: 2px;
+    line-height: 1.75;
+  }
+  .kitchenNotice,
+  .kaleidoNotice {
+    gap: 10px;
+    padding: 11px 12px;
+  }
+  .kitchenNoticeIcon,
+  .kaleidoNoticeIcon {
+    width: 33px;
+    height: 33px;
+  }
+  .kitchenNoticeIcon img,
+  .kaleidoNoticeIcon img {
+    width: 25px;
+    height: 25px;
+  }
+  .guideLinks {
+    display: flex;
+    gap: 8px;
+    margin: 0 -2px;
+    padding: 2px 2px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .guideLinks a {
+    flex: 0 0 78%;
+    min-height: 62px;
+    padding: 10px 11px;
+    scroll-snap-align: start;
+  }
+  .guideLinks small {
+    display: block;
+    margin-top: 3px;
+    overflow: visible;
+    white-space: normal;
+    line-height: 1.5;
+    text-overflow: clip;
+  }
+  .dishTitle strong {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .dishTitle small,
+  .relatedItem strong,
+  .relatedItem small,
+  .dishPager strong {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+  .dishCard .dishMeta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    white-space: normal;
+  }
+  .dishCard .dishMeta > span {
+    order: 1;
+  }
+  .dishCard .dishMeta svg {
+    order: 2;
+    margin-left: auto;
+  }
+  .dishCard .dishMeta small {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+  .dishQuickStart {
+    margin-bottom: 22px;
+    padding: 15px 14px;
+  }
+  .quickFact {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  .quickFact dt {
+    font-size: 12px;
+  }
+  .quickFact dd {
+    font-size: 13px;
+  }
+  .dishQuickPills span {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dishHeroCopy {
+    flex: 1;
+  }
+  .dishHeroCopy h1 {
+    font-size: clamp(22px, 7vw, 27px);
+  }
+  .acquisitionHead h3 {
+    font-size: 16px;
+  }
+  .dishSectionTitle {
+    flex-wrap: wrap;
+  }
+}

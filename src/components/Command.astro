@@ -6,7 +6,7 @@ const cmd=commands.find(c=>c.id===Astro.props.id)!;
 const label=cmd.parameterHelp?'复制模板':'复制指令';
 ---
 <div class="row">
-  <div><code>{cmd.syntax}</code></div>
-  <div>{cmd.description}{cmd.parameterHelp&&<small>{cmd.parameterHelp}</small>}</div>
+  <div><code>{cmd.syntax}{cmd.optionalArgument && ` [${cmd.optionalArgument}]`}</code></div>
+  <div>{cmd.description}{cmd.permission && <small>所需权限：{cmd.permission}</small>}{cmd.parameterHelp&&<small>{cmd.parameterHelp}</small>}</div>
   <button class="ib" data-copy={cmd.syntax} aria-label={`${label} ${cmd.syntax}`} title={label}><Icon name="copy" size={17}/>{cmd.parameterHelp&&<span>模板</span>}</button>
 </div>

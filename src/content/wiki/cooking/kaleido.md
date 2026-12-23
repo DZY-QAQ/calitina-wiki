@@ -4,7 +4,7 @@ category: features
 topic: cooking
 title: 森罗厨房
 english: Kaleidoscope Cookery
-summary: 炒锅翻炒、高汤锅炖煮、蒸笼与茶壶
+summary: 本服森罗物语的食物暂时没有效果
 scope: 森罗厨房插件玩法参考
 order: 10
 icon: java-kaleido
@@ -17,6 +17,8 @@ sources:
   - name: 插件文档 · 示例菜谱、配比与摆盘
     url: https://github.com/Nicoppara/KaleidoscopeCookery_Plugin/blob/648f69025a1defce3d4754917691a565af6c1a67/docs/CONFIGURATION.zh-CN.md
 ---
+
+> 本服森罗物语的食物暂时没有效果。来源：[2026-12-06 更新公告](/updates/#v2026-12-06)。
 
 想炒一盘鱼，还是炖一锅番茄牛腩汤？先选厨具，再备好食材和盛具。
 

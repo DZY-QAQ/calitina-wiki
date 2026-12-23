@@ -7,6 +7,8 @@ order: 10
 icon: "java-commands"
 aliases: ["指令大全", "指令速查", "设置家", "查熊"]
 sectionAliases:
+  premium: ["AuthMe", "正版认证", "关闭免密", "恢复密码登录", "/premium help [query]", "/freemium help [query]"]
+  copy-lock: ["AntiCloneTool", "物品防复制", "锁定物品", "解锁物品", "复制锁定"]
   cooking: ["食材配方表", "农夫乐事", "查配方", "CER", "CraftEngineRecipe"]
 sources: [{"name":"CraftEngineRecipe 官方说明","url":"https://github.com/che11111/CraftEngineRecipe/blob/main/README.md"}, {"name": "服务器指令", "url": "https://docs.qq.com/aio/DWnB0dkF5SnJjRG1s?p=OMC5evt7kQIIGDvKoOTJnL"}, {"name": "农夫乐事", "url": "https://docs.qq.com/aio/DWnB0dkF5SnJjRG1s?p=tcIgOtxlNdcyY2MHyl4GQM"}]
 ---
@@ -19,13 +21,27 @@ sources: [{"name":"CraftEngineRecipe 官方说明","url":"https://github.com/che
 
 ::command[l]
 
-::command[premium]
-
 ::command[logout]
 
 ::command[email-add]
 
 ::command[changepass]
+
+## 正版免密与密码登录 {#premium}
+
+第一次进服，请先[绑定并注册账号](/wiki/join/#connect)。想用正版账号免密进服，选 `/premium`；想改回密码登录，先确认自己还记得服务器密码，再用 `/freemium`。
+
+::command[premium]
+
+::command[freemium]
+
+**查看帮助**：下面的 `[query]` 是可选的查询词。直接复制就能查看帮助；要查具体内容，在指令末尾加一个空格和关键词即可，不用输入方括号。
+
+::command[premium-help]
+
+::command[freemium-help]
+
+权限名不用输入聊天框。如果游戏提示权限不足，请联系管理员。
 
 ## 传送与设置家 {#home}
 
@@ -125,7 +141,15 @@ sources: [{"name":"CraftEngineRecipe 官方说明","url":"https://github.com/che
 
 ::command[co-i]
 
-假人操作见[假人指令](/wiki/bots/#bot-commands)；袭击模式和物品锁定见[服务器特殊机制](/wiki/mechanics/#raids)。
+## 物品防复制：锁定与解锁 {#copy-lock}
+
+先把要保护的**地图画、成书或锻造模板**拿在手里，再输入锁定指令。想允许其他玩家复制时，请拿着同一件物品解锁。
+
+::command[anticlonetool-lock]
+
+::command[anticlonetool-unlock]
+
+相关玩法：[物品复制锁定](/wiki/mechanics/#copy-lock) · [假人指令](/wiki/bots/#bot-commands) · [袭击模式](/wiki/mechanics/#raids)
 
 ## QQ 群指令 {#qq}
 

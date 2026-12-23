@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import { link } from '../lib/site';
+import { updates } from '../data/updates';
+---
+<Site title="服务器更新日志" desc="查看每次更新的玩法变化、版本支持和进服注意事项。" active="updates">
+  <div class="wrap releases">
+    <div class="crumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/>更新日志</div>
+    <h1>服务器更新日志</h1>
+    {updates.length > 1 && <nav aria-label="按日期查看">{updates.map(u => <a href={'#v'+u.date}>{u.date}</a>)}</nav>}
+    {updates.map(u => (
+      <article id={'v'+u.date}>
+        <a class="date" href={'#v'+u.date}><time datetime={u.date}>{u.date}</time><Icon name="chain" size={16}/></a>
+        <h2>{u.title}</h2>
+        <ul>
+          {u.changes.map(c => <li>
+            <b>{c.label}</b>
+            {c.href ? <a href={link(c.href)}>{c.text}<Icon name="arrow" size={16}/></a> : <span>{c.text}</span>}
+          </li>)}
+        </ul>
+        {u.tip && <aside><strong>{u.tip.title}</strong><p>{u.tip.text}</p></aside>}
+      </article>
+    ))}
+  </div>
+</Site>
+<style>
+  .releases{max-width:930px;padding-block:28px 56px}
+  h1{font-size:clamp(25px,4vw,34px);margin:14px 0 20px}
+  nav{display:flex;gap:14px;flex-wrap:wrap;color:var(--green)}
+  article{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(16px,3vw,32px)}
+  .date{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700}
+  h2{padding:0;border:0;text-wrap:balance;font-size:clamp(19px,3vw,24px);margin:6px 0 14px;line-height:1.4}
+  ul{padding:0;list-style:none}
+  li{margin:0;padding:0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.4em 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--line)}
+  li b{text-align:center;background:var(--tint);color:var(--green);font-size:14px;border-radius:6px;padding:2px}
+  li a,li span{padding:12px 0}
+  li a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  li a:hover{text-decoration:underline}
+  aside{background:var(--tint);border-radius:10px;padding:16px;line-height:1.8}
+  strong{color:var(--green)}
+  p{margin:4px 0 0}
+</style>

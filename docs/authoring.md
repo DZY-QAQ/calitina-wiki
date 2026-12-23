@@ -40,7 +40,7 @@ sources:
 
 ## 添加或修改指令
 
-在 `src/data/commands.json` 查找或添加一条记录。`id` 不重复，`syntax` 是要复制的原始内容，`description` 是用途，`channel` 区分游戏与 QQ 群，`sourceId` 记录来源。需要玩家替换参数时加 `parameterHelp`。在章节内部单独一行写 `::command[指令id]`，前后保留空行。首页常用指令 ID 在 `src/pages/index.astro`。
+在 `src/data/commands.json` 查找或添加一条记录。`id` 不重复，`syntax` 是要复制的原始内容，`description` 是用途，`channel` 区分游戏与 QQ 群，`sourceId` 记录来源。需要玩家替换参数时加 `parameterHelp`。可省略的末尾参数用 `optionalArgument`（如 `query`），页面显示方括号，复制时只复制基础指令。权限节点填在 `permission`，不随指令复制。在章节内部单独一行写 `::command[指令id]`，前后保留空行。首页常用指令 ID 在 `src/pages/index.astro`。
 
 插件示例 `::example[cooking-pot]` 从 `src/data/cooking-pot.json` 读九格数据，数量自动统计；这不是单独的配方页。游戏内实测前不要把默认配方改成「本服固定」。
 
@@ -49,3 +49,7 @@ sources:
 1. 对照腾讯原文或服主公告，核对条件、比较符、例外、单位、指令参数、外链及图片；把本服已确认的变更写在相关段落旁。
 2. 更新 `docs/migration/ledger.json` 的去向、核对日期和差异原因。已核对写 `verified`，明确暂缓写 `deferred`，缺资料写 `blocked`。新增来源时适当更新来源基线测试；不要只改测试绕过漏页。
 3. `npm run check`、`npm run build`、`npm run e2e`；打开直达链接，检查手机目录、搜索、亮暗主题和复制。按 README 发布完整目录。
+
+## 服务器更新日志
+
+在 `src/data/updates.ts` 的数组中增加一项即可。日期用 `YYYY-MM-DD`，同一天的改动合并成一篇；日期也是分享链接的锚点，不要随意改动。每条改动写短标签和玩家需要知道的变化，可用 `href` 指向站内操作说明（以 / 开头，不写部署前缀）。需要玩家操作时填写 `tip`，说明默认行为、步骤和前提。首页、日志页和搜索按日期自动更新。若指令或支持版本变了，还要同步维护 commands.json 和 FAQ 等现行指南。

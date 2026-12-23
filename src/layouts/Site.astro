@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import '../styles/site.css';
 interface Props {title:string;desc:string;active?:string}
 const {title,desc,active}=Astro.props;
-const nav=[['home','首页','/'],['start','新手指南','/category/start/'],['cooking','厨房与料理','/topic/cooking/'],['commands','指令速查','/wiki/commands/'],['faq','常见问题','/wiki/faq/']];
+const nav=[['home','首页','/'],['start','新手指南','/category/start/'],['cooking','厨房与料理','/topic/cooking/'],['commands','指令速查','/wiki/commands/'],['faq','常见问题','/wiki/faq/'],['updates','更新日志','/updates/']];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -32,7 +32,7 @@ const nav=[['home','首页','/'],['start','新手指南','/category/start/'],['c
 <footer class="wrap"><div class="strip"><span>Calitina Wiki · 卡莉蒂娜服务器游玩指南</span><a href={guide} target="_blank" rel="noreferrer">查看原文 ↗</a></div><p class="footnote">玩家社区维护的非官方指南，与 Mojang 或 Microsoft 无隶属关系。</p></footer>
 <dialog class="sheet" aria-label="分类菜单">
  <div class="navrow"><strong>全部分类</strong><button class="ib" aria-label="关闭菜单" data-close><Icon name="close"/></button></div>
- <nav class="side">{categories.map(c=><a href={destination(c.id)}><img src={icon('java-'+c.id)} alt=""/>{c.title}</a>)}<a href={link('/topic/cooking/')}><img src={icon('java-cookbook')} alt=""/>厨房与料理</a></nav>
+ <nav class="side">{categories.map(c=><a href={destination(c.id)}><img src={icon('java-'+c.id)} alt=""/>{c.title}</a>)}<a href={link('/topic/cooking/')}><img src={icon('java-cookbook')} alt=""/>厨房与料理</a><a href={link('/updates/')}><img src={icon('java-start')} alt=""/>更新日志</a></nav>
 </dialog>
 <dialog class="search" aria-label="搜索维基" data-index={link('/search.json')}>
  <div class="query"><Icon name="search"/><input type="search" role="combobox" aria-label="关键词"
@@ -45,4 +45,11 @@ const nav=[['home','首页','/'],['start','新手指南','/category/start/'],['c
 </dialog>
 <div role="status" class="pop" hidden></div>
 <script>import '../scripts/reader.ts';</script>
+<style>
+  @media (min-width:831px) and (max-width:1100px) {
+    .bar {gap:18px}
+    .links {gap:14px}
+    .actions .src {display:none}
+  }
+</style>
 </body></html>

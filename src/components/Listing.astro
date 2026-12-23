@@ -18,7 +18,7 @@ const groups=[...(features?[{id:'kitchen',label:topic?'七项料理指南':'厨�
   <article>
    <div class="crumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/>{topic&&<><a href={link('/category/features/')}>特色内容</a><Icon name="arrow" size={14}/></>}{title}</div>
    <h1 class="headline"><img src={icon(topic?'java-cookbook':'java-'+c.id)} alt=""/>{title}</h1>
-   <p class="summary">{topic?'从一块切菜板开始，选一道你想做的菜。':features?'种一片菜园，打造必杀武器，或穿上看不见的盔甲。':c.summary}</p>
+   <p class="summary">{topic?'从一块切菜板开始，选一道你想做的菜。':features?'查找料理做法、特色附魔和装备，准备下一次冒险。':c.summary}</p>
    {groups.map(g=><section><h2 id={g.id}>{g.id==='kitchen'&&!topic?<a href={link('/topic/cooking/')}>厨房与料理 ›</a>:g.label}</h2>
     <div class="foodIndex">{g.items.map(a=><a href={link(`/wiki/${a.slug}/`)}><img src={icon(a.icon)} alt=""/><span><strong>{a.title}</strong><small>{a.summary}</small></span><Icon name="arrow" size={17}/></a>)}</div>
    </section>)}

@@ -86,7 +86,13 @@ sources:
 
 ## 锁定地图画、成书和锻造模板 {#copy-lock}
 
-手持要保护的地图画、成书或锻造模板，输入 `/anticlonetool lock` 即可锁定手中的物品。锁定后，其他玩家无法复制该物品，只有锁定者本人可以解锁。
+把地图画、成书或锻造模板拿在手里，输入下方指令。锁定后，其他玩家就无法复制这件物品。
+
+::command[anticlonetool-lock]
+
+想让朋友复制时，由**原来锁定它的玩家**拿着这件物品解锁。
+
+::command[anticlonetool-unlock]
 
 ## 合成修改 {#crafting}
 

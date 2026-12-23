@@ -18,9 +18,34 @@
   {
     "id": "premium",
     "syntax": "/premium",
-    "description": "申请通过后启用正版模式，登录免密（前提：正版）",
-    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
-    "channel": "游戏内"
+    "description": "开启正版免密登录。通过 Mojang 正版账号验证后，进服无需再输入服务器密码。",
+    "sourceId": "server-owner-commands",
+    "channel": "游戏内",
+    "permission": "authme.player.premium"
+  },
+  {
+    "id": "premium-help",
+    "syntax": "/premium help",
+    "description": "查看开启正版免密登录的详细帮助。",
+    "sourceId": "server-owner-commands",
+    "channel": "游戏内",
+    "optionalArgument": "query"
+  },
+  {
+    "id": "freemium",
+    "syntax": "/freemium",
+    "description": "关闭正版免密登录，恢复使用服务器密码登录。",
+    "sourceId": "server-owner-commands",
+    "channel": "游戏内",
+    "permission": "authme.player.freemium"
+  },
+  {
+    "id": "freemium-help",
+    "syntax": "/freemium help",
+    "description": "查看恢复密码登录的详细帮助。",
+    "sourceId": "server-owner-commands",
+    "channel": "游戏内",
+    "optionalArgument": "query"
   },
   {
     "id": "logout",
@@ -300,9 +325,23 @@
   },
   {
     "id": "co-i",
-    "syntax": "/co i",
+    "syntax": "/coi",
     "description": "开启检查器：左键查方块放置者，右键查是否被使用；再次输入关闭。开启期间不能放置/使用方块，请先关闭再操作",
-    "sourceId": "OMC5evt7kQIIGDvKoOTJnL",
+    "sourceId": "updates-2026-12-06",
+    "channel": "游戏内"
+  },
+  {
+    "id": "anticlonetool-lock",
+    "syntax": "/anticlonetool lock",
+    "description": "锁定手中的物品，防止其他玩家复制。",
+    "sourceId": "server-owner-commands",
+    "channel": "游戏内"
+  },
+  {
+    "id": "anticlonetool-unlock",
+    "syntax": "/anticlonetool unlock",
+    "description": "解除手中物品的复制锁。只有锁定者本人可以解锁。",
+    "sourceId": "server-owner-commands",
     "channel": "游戏内"
   },
   {

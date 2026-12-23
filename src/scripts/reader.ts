@@ -63,19 +63,24 @@ function list() {
     const a = document.createElement('a'),
       title = document.createElement('b'),
       desc = document.createElement('small');
-    const at = Math.max(0, r.text.toLowerCase().indexOf(q.toLowerCase().split(/\s/)[0]) - 14);
     a.id = `search-option-${i}`;
     a.tabIndex = -1;
     a.setAttribute('role', 'option');
     a.setAttribute('aria-selected', 'false');
     a.href = r.url;
     title.textContent = r.title;
-    desc.textContent =
-      r.path +
-      ' · ' +
-      (at ? '…' : '') +
-      r.text.slice(at, at + 58) +
-      (at + 58 < r.text.length ? '…' : '');
+    const preview = (r as SearchRecord & { preview?: string }).preview;
+    if (preview) {
+      desc.textContent = `${r.path} · ${preview.length > 78 ? `${preview.slice(0, 78)}…` : preview}`;
+    } else {
+      const at = Math.max(0, r.text.toLowerCase().indexOf(q.toLowerCase().split(/\s/)[0]) - 14);
+      desc.textContent =
+        r.path +
+        ' · ' +
+        (at ? '…' : '') +
+        r.text.slice(at, at + 58) +
+        (at + 58 < r.text.length ? '…' : '');
+    }
     a.append(title, desc);
     listbox.append(a);
   });

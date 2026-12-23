@@ -3,27 +3,39 @@ import Site from '../../../layouts/Site.astro';
 import Icon from '../../../components/Icon.astro';
 import { cookingLibrary, link } from '../../../lib/site';
 import { relatedCookingItems, type CookingRef } from '../../../lib/cooking';
+import {
+  cookingRefName,
+  isKaleidoDietary,
+  presentCookingItem,
+} from '../../../lib/cooking-display';
 
 export function getStaticPaths() {
   return cookingLibrary.items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
 const { materials, usedBy, peers } = relatedCookingItems(cookingLibrary, item);
+const view = presentCookingItem(item, { usedBy: usedBy.map((x) => x.name) });
 const siblings = cookingLibrary.items.filter((x) => x.pack === item.pack && x.category === item.category);
 const position = siblings.findIndex((x) => x.id === item.id);
 const previous = siblings[position - 1];
 const next = siblings[position + 1];
-const paragraphs = item.description.split('\n').map((x) => x.trim()).filter(Boolean);
 const libraryBack = `/topic/cooking/?cat=${item.category}&pack=${item.pack}`;
-const refLabel = (ref?: CookingRef) =>
-  !ref ? '' : ref.options?.length ? ref.options.map((x) => x.name).join(' / ') : ref.name;
-const refCount = (ref: CookingRef) => ref.count > 1 ? ` × ${ref.count}` : '';
+const refLabel = (ref?: CookingRef) => (ref ? cookingRefName(ref) : '');
+const refCount = (ref: CookingRef) => (ref.count > 1 ? ` × ${ref.count}` : '');
 const methodSummary = item.recipes.length
-  ? [...new Set(item.recipes.map((recipe) => recipe.method))].slice(0, 3).join('、')
-  : item.acquisitionStatus === 'none' ? '当前暂无获取方式'
-    : item.acquisitionStatus === 'found' ? '获得方式见下方' : '待确认';
+  ? [...new Set(item.recipes.map((recipe) => recipe.method))].join('、')
+  : view.acquisition.label;
+const hasUsage = view.usage.length > 0 || Boolean(view.archive);
+const visibleUsage = view.usage.slice(0, 4);
+const moreUsage = view.usage.slice(4);
+const stepNumber = (base: number) => (hasUsage ? base : base - 1);
+const relatedHint = (related: (typeof cookingLibrary.items)[number]) =>
+  isKaleidoDietary(related) ? ' · 暂时没有效果' : '';
+const noRecipeMaterialNote = '见下方配方。';
+const noToolNote = '见下方做法。';
+const noStepNote = '见下方做法。';
 ---
-<Site title={`${item.name} · 厨房与料理`} desc={`${item.name}：${item.summary}`} active="cooking">
+<Site title={`${item.name} · 厨房与料理`} desc={`${item.name}：${view.summary}`} active="cooking">
  <div class="wrap kitchenDetailWrap">
   <article class="kitchenDetail">
    <div class="crumb kitchenCrumb"><a href={link('/')}>首页</a><Icon name="arrow" size={14}/><a href={link('/topic/cooking/')}>厨房与料理</a><Icon name="arrow" size={14}/><a href={link(libraryBack)}>{item.categoryLabel}</a><Icon name="arrow" size={14}/><span>{item.name}</span></div>
@@ -34,26 +46,100 @@ const methodSummary = item.recipes.length
      <div class="dishBadges"><a href={link(`/topic/cooking/?cat=${item.category}`)}>{item.categoryLabel}</a><a class="packTag" href={link(`/topic/cooking/?pack=${item.pack}`)}>{item.packName}</a>{item.sourceCategory && <span>{item.sourceCategory}</span>}</div>
      <h1>{item.name}</h1>
      {item.english && <p class="dishEnglish">{item.english}</p>}
-     <p class="dishSummary">{item.summary}</p>
+     <p class="dishSummary">{view.summary}</p>
      <div class="dishQuickPills">
-      {item.nutrition != null && <span><b>{item.nutrition}</b> 饥饿值</span>}
-      {item.saturation != null && <span><b>{item.saturation}</b> 饱和度</span>}
-      {item.recipes.length > 0 && <span><b>{item.recipes.length}</b> 条做法</span>}
-      {item.recipes.length === 0 && item.acquisitionStatus !== 'recipe' && <span>获得方式见下方</span>}
+      {view.stats.nutrition != null && <span><b>{view.stats.nutrition}</b> 饥饿值</span>}
+      {view.stats.saturation != null && <span><b>{view.stats.saturation}</b> 饱和度</span>}
+      {item.recipes.length > 0 && <span><b>{item.recipes.length}</b> 种做法</span>}
       <span><b>{item.stackSize}</b> 最大堆叠</span>
      </div>
     </div>
    </header>
 
+   {view.notice && (
+    <aside class="kaleidoNotice" data-kitchen-notice="kaleidoscope" role="note" aria-label="森罗厨房本服提示">
+     <span class="kaleidoNoticeIcon" aria-hidden="true"><img src={link(item.icon)} alt="" width="32" height="32"/></span>
+     <div>
+      <strong>{view.notice.title}</strong>
+      <p>{view.notice.text} <a href={link(view.notice.href)}>{view.notice.linkLabel} <Icon name="arrow" size={14}/></a></p>
+     </div>
+    </aside>
+   )}
+
    <div class="dishDetailGrid">
     <div class="dishMain">
-     <section class="dishSection" id="usage">
-      <div class="dishSectionTitle"><h2>用途与说明</h2><span>01</span></div>
-      <div class="dishCopy">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+     <section class="dishQuickStart" id="quick-start" aria-labelledby="quick-start-title" data-kitchen-quick data-acquisition-status={view.acquisition.kind}>
+      <div class="dishSectionTitle"><h2 id="quick-start-title">新手速览</h2><span>先看这里</span></div>
+      <dl class="quickFacts">
+       <div class="quickFact quickFactObtain">
+        <dt>怎么获得</dt>
+        <dd><span class="quickStatus">{view.quick.obtainLabel}</span><p>{view.quick.obtain}</p></dd>
+       </div>
+       {item.recipes.length > 0 && (
+        <>
+         <div class="quickFact">
+          <dt>工具 / 设备</dt>
+          <dd>{view.quick.tools.length > 0 ? <p>{view.quick.tools.join('、')}</p> : <p>{noToolNote}</p>}</dd>
+         </div>
+         <div class="quickFact">
+          <dt>准备材料</dt>
+          <dd>
+           {view.quick.materials.length > 0 ? (
+            <>
+             <ul class="quickMaterials">{view.quick.materials.map((material) => <li>{material}</li>)}</ul>
+             {view.quick.materialsNote && <p class="quickNote">{view.quick.materialsNote}</p>}
+            </>
+           ) : <p>{noRecipeMaterialNote}</p>}
+          </dd>
+         </div>
+         <div class="quickFact">
+          <dt>按顺序</dt>
+          <dd>
+           {view.quick.steps.length > 0 ? (
+            <>
+             {view.quick.stepsNote && <p class="quickNote">{view.quick.stepsNote}</p>}
+             <ol class="quickSteps">{view.quick.steps.map((step) => <li>{step}</li>)}</ol>
+            </>
+           ) : <p>{noStepNote}</p>}
+          </dd>
+         </div>
+        </>
+       )}
+       {view.quick.uses.length > 0 && (
+        <div class="quickFact quickFactUses">
+         <dt>能做什么</dt>
+         <dd>{view.quick.uses.map((use) => <p>{use}</p>)}</dd>
+        </div>
+       )}
+      </dl>
+      {view.stats.note && <p class="statNotice" role="note">{view.stats.note}</p>}
+      <div class="quickLinks">
+       <a href="#recipes">看完整做法与获取方式 <Icon name="arrow" size={14}/></a>
+       <a href={link('/wiki/commands/#cooking')}>游戏内输入 /cer 查配方 <Icon name="arrow" size={14}/></a>
+      </div>
      </section>
 
+     {hasUsage && (
+      <section class="dishSection" id="usage">
+       <div class="dishSectionTitle"><h2>用途与说明</h2><span>01</span></div>
+       {visibleUsage.length > 0 && <div class="dishCopy">{visibleUsage.map((paragraph) => <p>{paragraph}</p>)}</div>}
+       {moreUsage.length > 0 && (
+        <details class="dishMoreCopy">
+         <summary>展开其余 {moreUsage.length} 条说明</summary>
+         <div class="dishCopy">{moreUsage.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </details>
+       )}
+       {view.archive && (
+        <details class="dishArchive">
+         <summary>{view.archive.label}</summary>
+         <div class="dishCopy archiveCopy">{view.archive.lines.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </details>
+       )}
+      </section>
+     )}
+
      <section class="dishSection" id="recipes">
-      <div class="dishSectionTitle"><h2>合成与制作</h2><span>02</span></div>
+      <div class="dishSectionTitle"><h2>{item.recipes.length > 0 ? '制作步骤' : '获取方式'}</h2><span>{String(stepNumber(2)).padStart(2, '0')}</span></div>
       {item.recipes.length > 0 ? (
         <>
           <p class="dishSectionIntro">按制作方式列出所需材料、摆放与步骤；实际以游戏内配方书为准。</p>
@@ -91,13 +177,18 @@ const methodSummary = item.recipes.length
                       <h4>所需材料</h4>
                       <ul>
                         {recipe.ingredients.map((ref) => (
-                          <li>
+                          <li class={ref.options?.length ? 'hasOptions' : undefined}>
                             <span class="ingredientIcon">{ref.icon ? <img src={link(ref.icon)} alt="" width="28" height="28" loading="lazy"/> : <b>料</b>}</span>
-                            <span>{ref.customSlug ? <a href={link(`/cooking/item/${ref.customSlug}/`)}><strong>{refLabel(ref)}</strong></a> : <strong>{refLabel(ref)}</strong>}{ref.count > 1 && <em> × {ref.count}</em>}</span>
+                            <span>
+                              {ref.customSlug ? <a href={link(`/cooking/item/${ref.customSlug}/`)}><strong>{refLabel(ref)}</strong></a> : <strong>{refLabel(ref)}</strong>}
+                              {ref.options?.length ? <small class="choiceTag">任选一种</small> : null}
+                              {ref.role === 'carrier' && <small class="roleTag">盛具</small>}
+                              {ref.count > 1 && <em> × {ref.count}</em>}
+                            </span>
                           </li>
                         ))}
                         {recipe.tool && (
-                          <li><span class="ingredientIcon">{recipe.tool.icon ? <img src={link(recipe.tool.icon)} alt="" width="28" height="28" loading="lazy"/> : <b>具</b>}</span><span><small class="roleTag">工具</small><strong>{refLabel(recipe.tool)}</strong></span></li>
+                          <li><span class="ingredientIcon">{recipe.tool.icon ? <img src={link(recipe.tool.icon)} alt="" width="28" height="28" loading="lazy"/> : <b>具</b>}</span><span><small class="roleTag">工具</small><strong>{refLabel(recipe.tool)}</strong>{recipe.tool.count > 1 && <em> × {recipe.tool.count}</em>}</span></li>
                         )}
                         {recipe.container && (
                           <li><span class="ingredientIcon">{recipe.container.icon ? <img src={link(recipe.container.icon)} alt="" width="28" height="28" loading="lazy"/> : <b>器</b>}</span><span><small class="roleTag">容器</small><strong>{refLabel(recipe.container)}</strong>{recipe.container.count > 1 && <em> × {recipe.container.count}</em>}</span></li>
@@ -115,46 +206,50 @@ const methodSummary = item.recipes.length
             })}
           </div>
         </>
-      ) : item.acquisitionStatus === 'none' ? (
-        <div class="acquisitionCard acquisitionNone" id="acquisition">
-          <div class="acquisitionHead"><span class="methodBadge">暂无获取方式</span><div><h3>当前服务器暂无获取途径</h3></div></div>
-          <p class="acquisitionNote">{item.acquisitionNote || '当前服务器暂无获取方式。'}</p>
+      ) : view.acquisition.kind === 'unavailable' ? (
+        <div class="acquisitionCard acquisitionNone" id="acquisition" data-acquisition-status="unavailable">
+          <div class="acquisitionHead"><span class="methodBadge">目前无法获得</span><div><h3>当前服务器暂无获取途径</h3></div></div>
+          <p class="acquisitionNote">{view.acquisition.note || '当前服务器暂无获取方式。'}</p>
+          <p class="cerFallback">这是服务器暂未开放的获取途径；如后续开放，请以游戏内 <code>/cer</code> 或物品说明为准。<a href={link('/wiki/commands/#cooking')}>查看 /cer 配方查询指南 <Icon name="arrow" size={14}/></a></p>
+        </div>
+      ) : view.acquisition.kind === 'unrecorded' ? (
+        <div class="acquisitionCard acquisitionUnrecorded" id="acquisition" data-acquisition-status="unrecorded">
+          <div class="acquisitionHead"><span class="methodBadge">暂未收录</span><div><h3>暂未收录获得方法</h3></div></div>
+          <p class="acquisitionNote">{view.acquisition.note}</p>
+          <p class="cerFallback">可以这样在游戏里核对：输入 <code>/cer</code> 打开配方书并搜索「{item.name}」；若手里已有成品，输入 <code>/cer hand</code> 查看制作配方。<a href={link('/wiki/commands/#cooking')}>查看 /cer 配方查询指南 <Icon name="arrow" size={14}/></a></p>
         </div>
       ) : (
-        <div class="acquisitionCard" id="acquisition">
-          <div class="acquisitionHead"><span class="methodBadge">获得方式</span><div><h3>如何获得 {item.name}</h3></div></div>
-          {item.acquisition.length > 0 ? (
-            <ul class="acquisitionList">{item.acquisition.map((line) => <li>{line}</li>)}</ul>
-          ) : (
-            <p class="acquisitionPending">暂未查到稳定获取方式，已标记为待服主确认。</p>
-          )}
+        <div class="acquisitionCard" id="acquisition" data-acquisition-status="found">
+          <div class="acquisitionHead"><span class="methodBadge">{view.acquisition.label}</span><div><h3>{view.acquisition.title}</h3></div></div>
+          <ul class="acquisitionList">{view.acquisition.lines.map((line) => <li>{line}</li>)}</ul>
+          <p class="cerFallback">游戏内输入 <code>/cer</code> 搜索「{item.name}」可核对本服配方与获取条件。<a href={link('/wiki/commands/#cooking')}>查看 /cer 配方查询指南 <Icon name="arrow" size={14}/></a></p>
         </div>
       )}
      </section>
 
      <section class="dishSection" id="related">
-      <div class="dishSectionTitle"><h2>相关物品</h2><span>03</span></div>
+      <div class="dishSectionTitle"><h2>相关物品</h2><span>{String(stepNumber(3)).padStart(2, '0')}</span></div>
       {materials.length > 0 && (
-        <div class="relatedGroup"><h3>这件物品的配方需要</h3><div class="relatedGrid">
-          {materials.slice(0, 10).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.categoryLabel}</small></span><Icon name="arrow" size={15}/></a>)}
+        <div class="relatedGroup"><h3>制作这件物品需要</h3><div class="relatedGrid">
+          {materials.slice(0, 10).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)} data-kaleido={isKaleidoDietary(related) ? 'true' : undefined}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.categoryLabel}{relatedHint(related)}</small></span><Icon name="arrow" size={15}/></a>)}
         </div></div>
       )}
       {usedBy.length > 0 && (
         <div class="relatedGroup"><h3>可用于制作</h3><div class="relatedGrid">
-          {usedBy.slice(0, 10).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.categoryLabel}</small></span><Icon name="arrow" size={15}/></a>)}
+          {usedBy.slice(0, 10).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)} data-kaleido={isKaleidoDietary(related) ? 'true' : undefined}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.categoryLabel}{relatedHint(related)}</small></span><Icon name="arrow" size={15}/></a>)}
         </div></div>
       )}
       {peers.length > 0 && (
         <div class="relatedGroup"><h3>同类物品</h3><div class="relatedGrid">
-          {peers.slice(0, 6).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.recipes.length} 条做法</small></span><Icon name="arrow" size={15}/></a>)}
+          {peers.slice(0, 6).map((related) => <a class="relatedItem" href={link(`/cooking/item/${related.slug}/`)} data-kaleido={isKaleidoDietary(related) ? 'true' : undefined}><img src={link(related.icon)} alt="" width="36" height="36" loading="lazy"/><span><strong>{related.name}</strong><small>{related.packName} · {related.recipes.length} 种做法{relatedHint(related)}</small></span><Icon name="arrow" size={15}/></a>)}
         </div></div>
       )}
      </section>
 
      <section class="dishSection" id="notes">
-      <div class="dishSectionTitle"><h2>备注</h2><span>04</span></div>
-      {item.effects.length > 0 && <div class="effectList">{item.effects.map((effect) => <span><b>{effect.name}</b>{effect.level && effect.level > 1 ? ` ${effect.level} 级` : ''}{effect.seconds ? ` · ${Math.round(effect.seconds)} 秒` : ''}{effect.chance != null ? ` · ${Math.round(effect.chance * 100)}% 概率` : ''}</span>)}</div>}
-      <ul class="noteList">{item.notes.map((note) => <li>{note}</li>)}</ul>
+      <div class="dishSectionTitle"><h2>备注与提示</h2><span>{String(stepNumber(4)).padStart(2, '0')}</span></div>
+      {view.effects.length > 0 && <div class="effectList">{view.effects.map((effect) => <span><b>{effect.name}</b>{effect.level && effect.level > 1 ? ` ${effect.level} 级` : ''}{effect.seconds ? ` · ${Math.round(effect.seconds)} 秒` : ''}{effect.chance != null ? ` · ${Math.round(effect.chance * 100)}% 概率` : ''}</span>)}</div>}
+      <ul class="noteList">{view.notes.map((note) => <li>{note}</li>)}</ul>
       <div class="dishSources">
         <a href={link(item.guideUrl)}>{item.packName}料理指南 <Icon name="arrow" size={14}/></a>
       </div>
@@ -170,20 +265,19 @@ const methodSummary = item.recipes.length
       <div class="factCard">
         <h2>物品速览</h2>
         <dl>
-          <div><dt>资料分类</dt><dd>{item.categoryLabel}</dd></div>
+          <div><dt>分类</dt><dd>{item.categoryLabel}</dd></div>
           <div><dt>所属主题</dt><dd><a href={link(item.guideUrl)}>{item.packName}</a></dd></div>
-          <div><dt>资料库编号</dt><dd><code>{item.id}</code></dd></div>
           <div><dt>制作方式</dt><dd>{methodSummary}</dd></div>
-          {item.nutrition != null && <div><dt>饥饿值</dt><dd>{item.nutrition}</dd></div>}
-          {item.saturation != null && <div><dt>饱和度</dt><dd>{item.saturation}</dd></div>}
-          {item.stackSize && <div><dt>最大堆叠</dt><dd>{item.stackSize}</dd></div>}
+          {view.stats.nutrition != null && <div><dt>饥饿值</dt><dd>{view.stats.nutrition}</dd></div>}
+          {view.stats.saturation != null && <div><dt>饱和度</dt><dd>{view.stats.saturation}</dd></div>}
+          <div><dt>最大堆叠</dt><dd>{item.stackSize}</dd></div>
         </dl>
       </div>
       <div class="sourceCard">
-        <h3>使用提示</h3>
-        <p>配方、材料与数值请以游戏内配方书和物品提示为准。资料整理日期：{cookingLibrary.generatedAt}。</p>
+        <h3>游戏内核对</h3>
+        <p>配方、材料与数值以游戏内配方书和物品提示为准。资料整理日期：{cookingLibrary.generatedAt}。</p>
         <a href={link('/wiki/commands/#cooking')}>游戏内 /cer 查配方 <Icon name="arrow" size={14}/></a>
-        <a href={link(libraryBack)}>返回{libraryBack.includes('cat=') ? item.categoryLabel : '厨房与料理'}资料库 <Icon name="arrow" size={14}/></a>
+        <a href={link(libraryBack)}>返回{item.categoryLabel}资料库 <Icon name="arrow" size={14}/></a>
       </div>
     </aside>
    </div>
